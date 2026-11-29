@@ -8,80 +8,81 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="shell">
-    <header class="topbar">
+  <header class="hero" id="hero">
+    <div class="topbar">
       <div class="brand">
-        <img class="brand-logo" src="assets/c44-logo.svg" alt="Channel44" />
-        <div>
-          <div class="brand-title">CHANNEL<span>44</span></div>
-          <div class="brand-sub" id="statusSub">Live Home Dashboard · AZ</div>
-        </div>
+        <img src="assets/c44-logo.svg" alt="Channel44" />
+        <div class="brand-name">CHANNEL<span>44</span></div>
       </div>
-      <div class="top-right">
-        <div class="pill" id="wxPill">
-          <div class="wx-temp" id="wxTemp">--°</div>
-          <div class="wx-meta"><div id="wxDesc">Chandler, AZ</div><div id="wxHiLo">Loading…</div></div>
-        </div>
-        <div class="pill">
-          <div>
-            <div class="clock-time" id="clockTime">--:--</div>
-            <div class="clock-date" id="clockDate">---</div>
-          </div>
-        </div>
-        <button class="icon-btn focusable" id="openBreakBtn" tabindex="0">▶ Commercials</button>
-        <button class="icon-btn focusable" id="openSettingsBtn" tabindex="0">⚙ Settings</button>
+      <div class="top-meta">
+        <div class="meta-group"><span class="wx" id="wxTemp">--°</span><span class="wx-sub" id="wxHiLo">Chandler, AZ</span></div>
+        <div class="clock" id="clockTime">--:--</div>
+        <button class="top-btn focusable" id="openBreakBtn" tabindex="0">▶ Commercials</button>
+        <button class="top-btn focusable" id="openSettingsBtn" tabindex="0">⚙ Settings</button>
       </div>
-    </header>
-    <section class="dock-wrap">
-      <div class="section-label">Apps &amp; Inputs</div>
-      <div class="dock" id="appDock"></div>
+    </div>
+    <div class="hero-body">
+      <div class="hero-kicker" id="heroKicker">UP NEXT ON CHANNEL44</div>
+      <h1 class="hero-title" id="heroTitle">Loading live schedule…</h1>
+      <div class="hero-sub" id="heroSub">Live fights, Ohio State, Ravens, 76ers, The Rundown AI, and your Home Lab.</div>
+      <div class="hero-actions">
+        <button class="btn-gold focusable" id="heroPrimaryBtn" tabindex="0">Watch / Open</button>
+        <button class="btn-glass focusable" id="heroBreakBtn" tabindex="0">Play Channel44 Break</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="rails">
+    <section class="rail-section" data-rail="0">
+      <div class="rail-head"><div class="rail-title">Your Apps</div><div class="rail-sub">Scroll left &amp; right · D-pad ready</div></div>
+      <div class="rail" id="railApps"></div>
     </section>
-    <main class="grid">
-      <section class="card">
-        <div class="card-head"><div class="card-title"><span class="dot"></span>The Rundown AI — Top Stories</div><div class="card-meta" id="aiMeta">Updating…</div></div>
-        <div class="list" id="aiList"></div>
-      </section>
-      <section class="card">
-        <div class="card-head"><div class="card-title"><span class="dot"></span>Upcoming Fights</div><div class="chips" id="fightFilters"></div></div>
-        <div class="list" id="fightList"></div>
-      </section>
-      <section class="card">
-        <div class="card-head"><div class="card-title"><span class="dot"></span>My Teams · OSU · Ravens · 76ers</div><div class="card-meta" id="teamsMeta">AZ Time</div></div>
-        <div class="list" id="teamList"></div>
-      </section>
-      <section class="card">
-        <div class="card-head"><div class="card-title"><span class="dot"></span>Home Lab &amp; Channel44 Breaks</div><div class="card-meta" id="labMeta">Home Assistant Ready</div></div>
-        <div class="lab-grid" id="labGrid"></div>
-        <div class="spotlight">
-          <div>
-            <div class="section-label" style="color:var(--gold)">Channel44 Commercials</div>
-            <div style="font-size:14px;font-weight:700;margin-top:4px">Choose your own breaks instead of LG ads</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:2px" id="spotMeta">1 bumper ready · Add clips in Settings</div>
-          </div>
-          <button class="btn-primary focusable" id="playSpotBtn" tabindex="0">Play Break</button>
-        </div>
-      </section>
-    </main>
-  </div>
+
+    <section class="rail-section" data-rail="1">
+      <div class="rail-head">
+        <div class="rail-title">Upcoming Fights</div>
+        <div class="chips" id="fightFilters"></div>
+      </div>
+      <div class="rail" id="railFights"></div>
+    </section>
+
+    <section class="rail-section" data-rail="2">
+      <div class="rail-head"><div class="rail-title">My Teams · Ohio State · Ravens · 76ers</div><div class="rail-sub">All times AZ</div></div>
+      <div class="rail" id="railTeams"></div>
+    </section>
+
+    <section class="rail-section" data-rail="3">
+      <div class="rail-head"><div class="rail-title">The Rundown AI — Top Stories</div><div class="rail-sub" id="aiMeta">Auto-refreshed every 4h</div></div>
+      <div class="rail" id="railAI"></div>
+    </section>
+
+    <section class="rail-section" data-rail="4">
+      <div class="rail-head"><div class="rail-title">Home Lab &amp; Channel44 Commercials</div><div class="rail-sub" id="labMeta">Ready for Home Assistant</div></div>
+      <div class="rail" id="railLab"></div>
+    </section>
+  </main>
+
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
       <h2>Channel44 Settings</h2>
       <div class="field"><label>BIA Academy URL</label><input id="cfgBiaUrl" placeholder="https://..." /></div>
-      <div class="field"><label>Home Lab / Home Assistant JSON URL (temp, lights, Tesla)</label><input id="cfgLabUrl" placeholder="http://192.168.68.x:8123/..." /></div>
+      <div class="field"><label>Home Lab / Home Assistant JSON URL (house temp, lights, Tesla)</label><input id="cfgLabUrl" placeholder="http://192.168.68.x:8123/..." /></div>
       <div class="field"><label>Custom Commercials (one YouTube or MP4 URL per line)</label><textarea id="cfgClips" rows="4" placeholder="https://www.youtube.com/watch?v=..."></textarea></div>
       <div class="modal-actions">
-        <button class="btn-ghost focusable" id="closeSettingsBtn" tabindex="0">Cancel</button>
-        <button class="btn-primary focusable" id="saveSettingsBtn" tabindex="0">Save</button>
+        <button class="btn-glass focusable" id="closeSettingsBtn" tabindex="0">Cancel</button>
+        <button class="btn-gold focusable" id="saveSettingsBtn" tabindex="0">Save</button>
       </div>
     </div>
   </div>
+
   <div class="break-overlay" id="breakOverlay">
     <div class="break-stage" id="breakStage"></div>
-    <div style="display:flex;gap:12px">
-      <button class="btn-ghost focusable" id="nextBreakBtn" tabindex="0">Next Clip</button>
-      <button class="btn-primary focusable" id="closeBreakBtn" tabindex="0">Back to Channel44</button>
+    <div style="display:flex;gap:14px">
+      <button class="btn-glass focusable" id="nextBreakBtn" tabindex="0">Next Clip</button>
+      <button class="btn-gold focusable" id="closeBreakBtn" tabindex="0">Back to Channel44</button>
     </div>
   </div>
+
   <div class="toast" id="toast"></div>
   <script src="app.js"></script>
 </body>

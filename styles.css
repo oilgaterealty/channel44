@@ -1,76 +1,108 @@
 ﻿:root {
-  --bg: #07090d; --surface: rgba(18, 22, 30, 0.86); --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16); --gold: #f5b800; --gold-soft: rgba(245, 184, 0, 0.14);
-  --text: #f3f5f8; --muted: #939eae; --ok: #22c55e; --live: #ef4444; --radius: 20px;
+  --bg: #050608; --card: #12151e; --gold: #f5b800; --text: #f5f7fa; --muted: #98a2b3; --live: #ef4444;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  height: 100%; color: var(--text); overflow-x: hidden;
-  background: radial-gradient(1200px 680px at 15% -10%, rgba(245, 184, 0, 0.09), transparent 60%), radial-gradient(900px 600px at 90% 0%, rgba(99, 102, 241, 0.07), transparent 55%), var(--bg);
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--text); min-height: 100vh; overflow-y: auto; overflow-x: hidden;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-.shell { max-width: 1760px; margin: 0 auto; padding: 24px 36px 32px; display: flex; flex-direction: column; gap: 22px; min-height: 100vh; }
-.focusable { outline: none; transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease; cursor: pointer; }
-.focusable:focus, .focusable:hover { border-color: var(--gold) !important; box-shadow: 0 0 0 2px var(--gold), 0 12px 32px rgba(0,0,0,.55); transform: translateY(-2px) scale(1.015); }
-.topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+
+/* tvOS Full-Bleed Top Shelf (10-Foot UI + 60px safe margins) */
+.hero {
+  position: relative; min-height: 52vh; padding: 44px 64px 48px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: radial-gradient(1100px 640px at 80% 18%, var(--hero-glow, rgba(245,184,0,0.28)), transparent 65%),
+              linear-gradient(180deg, #0c1018 0%, #050608 100%);
+  transition: background 0.4s ease;
+}
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 16px; }
-.brand-logo { width: 58px; height: 48px; filter: drop-shadow(0 4px 14px rgba(245,184,0,.25)); }
-.brand-title { font-size: 28px; font-weight: 800; letter-spacing: .12em; color: #fff; line-height: 1; }
-.brand-title span { color: var(--gold); }
-.brand-sub { font-size: 12px; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; margin-top: 4px; }
-.top-right { display: flex; align-items: center; gap: 14px; }
-.pill { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); backdrop-filter: blur(14px); }
-.wx-temp { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.wx-meta { font-size: 12px; color: var(--muted); line-height: 1.2; }
-.clock-time { font-size: 25px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.clock-date { font-size: 12px; color: var(--muted); text-align: right; }
-.icon-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 14px; padding: 11px 15px; font-size: 13px; font-weight: 700; }
-.dock-wrap { display: flex; flex-direction: column; gap: 10px; }
-.section-label { font-size: 11px; text-transform: uppercase; letter-spacing: .16em; color: var(--muted); font-weight: 700; }
-.dock { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 12px; }
-.app-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px 10px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-decoration: none; color: var(--text); min-height: 94px; }
-.app-badge { width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; color: #fff; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
-.app-name { font-size: 12px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.app-sub { font-size: 10px; color: var(--muted); margin-top: -4px; }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; flex: 1; }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; backdrop-filter: blur(18px); min-height: 315px; }
-.card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.card-title { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); }
-.card-meta { font-size: 12px; color: var(--muted); }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { background: rgba(255,255,255,.05); border: 1px solid var(--border); color: var(--muted); border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; }
-.chip.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
-.list { display: flex; flex-direction: column; gap: 9px; }
-.row { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06); border-radius: 14px; padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none; color: inherit; }
-.row-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
-.tag { font-size: 10px; font-weight: 800; padding: 5px 8px; border-radius: 8px; letter-spacing: .06em; background: rgba(245,184,0,.16); color: var(--gold); white-space: nowrap; flex-shrink: 0; }
-.row-title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.row-sub { font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.row-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; text-align: right; }
-.countdown { font-size: 12px; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
-.live-pill { background: var(--live); color: #fff; font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 6px; }
-.watch-btn { background: rgba(255,255,255,.08); border: 1px solid var(--border-strong); color: #fff; border-radius: 10px; padding: 6px 10px; font-size: 11px; font-weight: 700; white-space: nowrap; }
-.lab-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.stat-box { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06); border-radius: 14px; padding: 13px 14px; }
-.stat-k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
-.stat-v { font-size: 17px; font-weight: 700; margin-top: 5px; }
-.stat-s { font-size: 11px; color: var(--muted); margin-top: 3px; }
-.spotlight { margin-top: auto; background: linear-gradient(135deg, rgba(245,184,0,.12), rgba(255,255,255,.03)); border: 1px solid rgba(245,184,0,.28); border-radius: 16px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-.modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.82); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; z-index: 50; padding: 24px; }
+.brand img { width: 60px; height: 50px; }
+.brand-name { font-size: 28px; font-weight: 800; letter-spacing: .14em; }
+.brand-name span { color: var(--gold); }
+.top-meta { display: flex; align-items: center; gap: 22px; }
+.meta-group { display: flex; align-items: center; gap: 12px; font-variant-numeric: tabular-nums; }
+.wx { font-size: 22px; font-weight: 700; }
+.wx-sub { font-size: 16px; color: var(--muted); font-weight: 500; }
+.clock { font-size: 30px; font-weight: 700; letter-spacing: .02em; }
+.top-btn {
+  background: rgba(255,255,255,0.10); border: none; color: #fff; backdrop-filter: blur(18px);
+  padding: 13px 22px; border-radius: 999px; font-size: 16px; font-weight: 700;
+}
+
+.hero-body { max-width: 960px; margin-top: 36px; display: flex; flex-direction: column; gap: 14px; }
+.hero-kicker { font-size: 16px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.hero-title { font-size: clamp(38px, 4.6vw, 62px); font-weight: 800; line-height: 1.06; letter-spacing: -0.025em; }
+.hero-sub { font-size: 22px; color: rgba(245,247,250,0.78); line-height: 1.4; max-width: 780px; font-weight: 500; }
+.hero-actions { display: flex; gap: 16px; margin-top: 14px; flex-wrap: wrap; }
+.btn-gold { background: #fff; color: #050608; border: none; border-radius: 999px; padding: 16px 32px; font-size: 18px; font-weight: 800; }
+.btn-glass { background: rgba(255,255,255,0.14); color: #fff; border: none; border-radius: 999px; padding: 16px 28px; font-size: 18px; font-weight: 700; backdrop-filter: blur(20px); }
+
+/* True tvOS Focus Lift: soft specular sheen + deep floating shadow, no harsh wireframe */
+.focusable { outline: none; cursor: pointer; transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease, background .22s ease; }
+.focusable:focus, .focusable:hover {
+  transform: scale(1.07);
+  box-shadow: 0 28px 60px rgba(0,0,0,0.85), 0 0 0 2px rgba(255,255,255,0.85), inset 0 1px 0 rgba(255,255,255,0.45);
+  z-index: 5;
+}
+.btn-gold:focus, .btn-gold:hover { background: var(--gold); color: #050608; }
+
+/* Scrolling tvOS Shelves */
+.rails { padding: 28px 0 96px; display: flex; flex-direction: column; gap: 44px; }
+.rail-section { display: flex; flex-direction: column; gap: 16px; }
+.rail-head { padding: 0 64px; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.rail-title { font-size: 26px; font-weight: 700; letter-spacing: -0.015em; color: #fff; }
+.rail-sub { font-size: 16px; color: var(--muted); font-weight: 500; }
+.chips { display: flex; gap: 10px; flex-wrap: wrap; }
+.chip { background: rgba(255,255,255,0.08); border: none; color: var(--muted); padding: 9px 18px; border-radius: 999px; font-size: 15px; font-weight: 700; }
+.chip.active { background: #fff; color: #050608; }
+
+.rail { display: flex; gap: 26px; overflow-x: auto; padding: 18px 64px 28px; scroll-snap-type: x proximity; scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }
+
+/* Glossy tvOS App Icons (16:10 rounded-rect, 250x150+ target) */
+.app-card {
+  flex: 0 0 248px; height: 148px; border-radius: 24px; border: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  color: #fff; text-decoration: none; scroll-snap-align: start; position: relative; overflow: hidden;
+  box-shadow: 0 14px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.24);
+}
+.app-mark { font-size: 34px; font-weight: 900; letter-spacing: .04em; text-shadow: 0 6px 18px rgba(0,0,0,0.45); }
+.app-label { font-size: 17px; font-weight: 700; opacity: 0.95; }
+.app-tiny { font-size: 13px; opacity: 0.78; font-weight: 600; }
+
+/* 16:9 tvOS Shelf Cards (10-foot legible) */
+.media-card {
+  flex: 0 0 420px; min-height: 236px; border-radius: 24px;
+  background: linear-gradient(160deg, #171c28 0%, #0e1118 100%);
+  border: none; padding: 26px 28px; display: flex; flex-direction: column;
+  justify-content: space-between; gap: 14px; color: var(--text); text-decoration: none;
+  scroll-snap-align: start; position: relative; overflow: hidden;
+  box-shadow: 0 16px 36px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.14);
+}
+.media-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: var(--accent, var(--gold)); }
+.mc-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mc-badge { font-size: 13px; font-weight: 800; letter-spacing: .08em; padding: 6px 12px; border-radius: 10px; background: rgba(255,255,255,0.10); color: #fff; }
+.mc-cd { font-size: 18px; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
+.mc-live { background: var(--live); color: #fff; font-size: 13px; font-weight: 800; padding: 5px 11px; border-radius: 8px; }
+.mc-title { font-size: 25px; font-weight: 700; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mc-sub { font-size: 17px; color: var(--muted); line-height: 1.38; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mc-foot { display: flex; align-items: center; justify-content: space-between; font-size: 15px; color: var(--muted); padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); font-weight: 600; }
+.mc-net { color: #fff; font-weight: 700; }
+
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(18px); display: none; align-items: center; justify-content: center; z-index: 50; padding: 24px; }
 .modal-backdrop.open { display: flex; }
-.modal { background: #10141d; border: 1px solid var(--border-strong); border-radius: 22px; width: 100%; max-width: 660px; padding: 26px 28px; display: flex; flex-direction: column; gap: 15px; }
-.field { display: flex; flex-direction: column; gap: 6px; }
-.field label { font-size: 12px; color: var(--muted); font-weight: 600; }
-.field input, .field textarea { background: #080a0f; border: 1px solid var(--border-strong); color: #fff; border-radius: 12px; padding: 10px 14px; font-size: 14px; font-family: inherit; }
-.modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
-.btn-primary { background: var(--gold); color: #090b0f; border: none; border-radius: 12px; padding: 10px 18px; font-weight: 800; font-size: 13px; }
-.btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border-strong); border-radius: 12px; padding: 10px 16px; font-weight: 600; font-size: 13px; }
-.break-overlay { position: fixed; inset: 0; background: #050608; z-index: 60; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 32px; }
+.modal { background: #121620; border-radius: 28px; width: 100%; max-width: 720px; padding: 32px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 30px 80px rgba(0,0,0,0.8); }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label { font-size: 15px; color: var(--muted); font-weight: 700; }
+.field input, .field textarea { background: #07090d; border: 1px solid rgba(255,255,255,0.16); color: #fff; border-radius: 14px; padding: 14px 16px; font-size: 16px; font-family: inherit; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 12px; }
+.break-overlay { position: fixed; inset: 0; background: #040507; z-index: 60; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 40px; }
 .break-overlay.open { display: flex; }
-.break-stage { width: 100%; max-width: 1280px; aspect-ratio: 16/9; background: #0d1017; border: 1px solid rgba(245,184,0,.35); border-radius: 22px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.break-stage { width: 100%; max-width: 1440px; aspect-ratio: 16/9; background: #0b0e14; border-radius: 28px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .break-stage iframe, .break-stage video { width: 100%; height: 100%; border: 0; }
-.break-bumper { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
-.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #141923; border: 1px solid var(--gold); color: #fff; padding: 11px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s ease; z-index: 70; }
+.toast { position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%); background: rgba(20,25,35,0.95); backdrop-filter: blur(14px); color: #fff; padding: 14px 24px; border-radius: 999px; font-size: 16px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s ease; z-index: 70; }
 .toast.show { opacity: 1; }
-@media (max-width: 1200px) { .dock { grid-template-columns: repeat(5, minmax(0, 1fr)); } .grid { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .hero, .rail-head { padding-left: 20px; padding-right: 20px; } .rail { padding-left: 20px; padding-right: 20px; } .app-card { flex: 0 0 180px; height: 112px; } .media-card { flex: 0 0 300px; min-height: 190px; } }
