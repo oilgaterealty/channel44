@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T21:05:22.797Z",
+  "updatedAt": "2026-11-29T21:39:54.276Z",
   "aiNews": [
     {
       "source": "The Rundown AI",
@@ -68,31 +68,6 @@
   ],
   "teams": [
     {
-      "team": "Baltimore Ravens",
-      "sport": "NFL",
-      "badge": "BAL",
-      "color": "#7B4FA2",
-      "selfAbbr": "BAL",
-      "oppAbbr": "HOU",
-      "oppName": "Texans",
-      "homeAway": "away",
-      "selfLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
-      "oppLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png",
-      "title": "@ Texans",
-      "fullTitle": "Baltimore Ravens at Houston Texans",
-      "date": "2026-11-29T18:00Z",
-      "ts": 1795975200000,
-      "state": "in",
-      "liveScore": "BAL 23 - 23 HOU (End of 4th)",
-      "network": "CBS",
-      "watch": {
-        "appId": "com.webos.app.browser",
-        "appLabel": "CBS",
-        "webUrl": null
-      },
-      "url": "https://www.espn.com/nfl/game?gameId=401873085"
-    },
-    {
       "team": "Ohio State Buckeyes",
       "sport": "NCAAB",
       "badge": "OSU",
@@ -112,8 +87,8 @@
       "network": "BTN",
       "watch": {
         "appId": "com.webos.app.browser",
-        "appLabel": "BTN",
-        "webUrl": null
+        "appLabel": "FOX Sports Live",
+        "webUrl": "https://www.foxsports.com/live"
       },
       "url": "https://www.espn.com/mens-college-basketball/game/_/gameId/401916320/lipscomb-ohio-state"
     },
@@ -137,8 +112,8 @@
       "network": "DAZN MEM",
       "watch": {
         "appId": "com.webos.app.browser",
-        "appLabel": "DAZN MEM",
-        "webUrl": null
+        "appLabel": "DAZN",
+        "webUrl": "https://www.dazn.com/"
       },
       "url": "https://www.espn.com/nba/game/_/gameId/401910069/grizzlies-76ers"
     },
@@ -162,8 +137,8 @@
       "network": "NBA TV",
       "watch": {
         "appId": "com.webos.app.browser",
-        "appLabel": "NBA TV",
-        "webUrl": null
+        "appLabel": "NBA Watch",
+        "webUrl": "https://www.nba.com/watch"
       },
       "url": "https://www.espn.com/nba/game/_/gameId/401910077/nuggets-76ers"
     },
@@ -187,8 +162,8 @@
       "network": "BTN",
       "watch": {
         "appId": "com.webos.app.browser",
-        "appLabel": "BTN",
-        "webUrl": null
+        "appLabel": "FOX Sports Live",
+        "webUrl": "https://www.foxsports.com/live"
       },
       "url": "https://www.espn.com/mens-college-basketball/game/_/gameId/401921878/ohio-state-nebraska"
     },
@@ -237,8 +212,8 @@
       "network": "BTN",
       "watch": {
         "appId": "com.webos.app.browser",
-        "appLabel": "BTN",
-        "webUrl": null
+        "appLabel": "FOX Sports Live",
+        "webUrl": "https://www.foxsports.com/live"
       },
       "url": "https://www.espn.com/mens-college-basketball/game/_/gameId/401921881/maryland-ohio-state"
     },
@@ -262,8 +237,8 @@
       "network": "Fox",
       "watch": {
         "appId": "com.webos.app.browser",
-        "appLabel": "Fox",
-        "webUrl": null
+        "appLabel": "FOX Sports Live",
+        "webUrl": "https://www.foxsports.com/live"
       },
       "url": "https://www.espn.com/nfl/game/_/gameId/401873116/buccaneers-ravens"
     },
@@ -287,10 +262,35 @@
       "network": "CBS",
       "watch": {
         "appId": "com.webos.app.browser",
-        "appLabel": "CBS",
-        "webUrl": null
+        "appLabel": "Paramount+ Live TV",
+        "webUrl": "https://www.paramountplus.com/live-tv/"
       },
       "url": "https://www.espn.com/nfl/game/_/gameId/401873128/ravens-steelers"
+    },
+    {
+      "team": "Baltimore Ravens",
+      "sport": "NFL",
+      "badge": "BAL",
+      "color": "#7B4FA2",
+      "selfAbbr": "BAL",
+      "oppAbbr": "CLE",
+      "oppName": "Browns",
+      "homeAway": "home",
+      "selfLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
+      "oppLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png",
+      "title": "vs Browns",
+      "fullTitle": "Cleveland Browns at Baltimore Ravens",
+      "date": "2026-12-27T18:00Z",
+      "ts": 1798394400000,
+      "state": "pre",
+      "liveScore": null,
+      "network": "CBS",
+      "watch": {
+        "appId": "com.webos.app.browser",
+        "appLabel": "Paramount+ Live TV",
+        "webUrl": "https://www.paramountplus.com/live-tv/"
+      },
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873149/browns-ravens"
     }
   ],
   "fights": [
@@ -302,8 +302,8 @@
       "network": "DAZN / BKFC App",
       "watch": {
         "appId": "com.webos.app.browser",
-        "appLabel": "DAZN / BKFC App",
-        "webUrl": null
+        "appLabel": "DAZN",
+        "webUrl": "https://www.dazn.com/"
       },
       "url": "https://www.bkfc.com/events"
     },
@@ -315,8 +315,8 @@
       "network": "Paramount+",
       "watch": {
         "appId": "com.webos.app.browser",
-        "appLabel": "Paramount+",
-        "webUrl": null
+        "appLabel": "Paramount+ Live TV",
+        "webUrl": "https://www.paramountplus.com/live-tv/"
       },
       "url": "https://www.espn.com/mma/fightcenter/_/id/600062700/league/ufc"
     },
@@ -328,8 +328,8 @@
       "network": "Bally Sports Live / TrillerTV",
       "watch": {
         "appId": "com.webos.app.browser",
-        "appLabel": "Bally Sports Live / TrillerTV",
-        "webUrl": null
+        "appLabel": "TrillerTV",
+        "webUrl": "https://www.trillertv.com/"
       },
       "url": "https://bkbbareknuckle.com/schedule/"
     },
@@ -341,8 +341,8 @@
       "network": "Bally Sports Live / TrillerTV",
       "watch": {
         "appId": "com.webos.app.browser",
-        "appLabel": "Bally Sports Live / TrillerTV",
-        "webUrl": null
+        "appLabel": "TrillerTV",
+        "webUrl": "https://www.trillertv.com/"
       },
       "url": "https://bkbbareknuckle.com/schedule/"
     },
@@ -354,8 +354,8 @@
       "network": "DAZN / BKFC App",
       "watch": {
         "appId": "com.webos.app.browser",
-        "appLabel": "DAZN / BKFC App",
-        "webUrl": null
+        "appLabel": "DAZN",
+        "webUrl": "https://www.dazn.com/"
       },
       "url": "https://www.bkfc.com/events"
     },
@@ -367,8 +367,8 @@
       "network": "Paramount+",
       "watch": {
         "appId": "com.webos.app.browser",
-        "appLabel": "Paramount+",
-        "webUrl": null
+        "appLabel": "Paramount+ Live TV",
+        "webUrl": "https://www.paramountplus.com/live-tv/"
       },
       "url": "https://www.espn.com/mma/fightcenter/_/id/600061401/league/ufc"
     },
@@ -381,8 +381,8 @@
       "network": "VICE TV / FloCombat / UFC Fight Pass",
       "watch": {
         "appId": "com.webos.app.browser",
-        "appLabel": "VICE / Fight Pass",
-        "webUrl": "https://www.lfa.com/event/lfa-248/"
+        "appLabel": "UFC Fight Pass",
+        "webUrl": "https://ufcfightpass.com/"
       },
       "url": "https://www.lfa.com/event/lfa-248/"
     },
@@ -394,8 +394,8 @@
       "network": "Bally Sports Live / TrillerTV",
       "watch": {
         "appId": "com.webos.app.browser",
-        "appLabel": "Bally Sports Live / TrillerTV",
-        "webUrl": null
+        "appLabel": "TrillerTV",
+        "webUrl": "https://www.trillertv.com/"
       },
       "url": "https://bkbbareknuckle.com/schedule/"
     },
@@ -407,8 +407,8 @@
       "network": "Paramount+",
       "watch": {
         "appId": "com.webos.app.browser",
-        "appLabel": "Paramount+",
-        "webUrl": null
+        "appLabel": "Paramount+ Live TV",
+        "webUrl": "https://www.paramountplus.com/live-tv/"
       },
       "url": "https://www.espn.com/mma/fightcenter/_/id/600062421/league/ufc"
     },
@@ -420,8 +420,8 @@
       "network": "DAZN / BKFC App",
       "watch": {
         "appId": "com.webos.app.browser",
-        "appLabel": "DAZN / BKFC App",
-        "webUrl": null
+        "appLabel": "DAZN",
+        "webUrl": "https://www.dazn.com/"
       },
       "url": "https://www.bkfc.com/events"
     }

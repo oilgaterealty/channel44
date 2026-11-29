@@ -1,4 +1,4 @@
-﻿import fs from 'node:fs';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -17,14 +17,21 @@ async function getText(url, ms = 12000) {
 const getJson = async (u) => JSON.parse(await getText(u));
 const clean = (s) => String(s || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;|&#8217;/g, "'").replace(/&#8211;|&ndash;/g, '–').replace(/&#8212;|&mdash;/g, '—').replace(/\s+/g, ' ').trim();
 
-function mapWatch(net) {
+function mapWatch(net, fallbackUrl = null) {
   const n = String(net || '').toLowerCase();
-  if (n.includes('espn') || n.includes('abc') || n.includes('disney')) return { appId: 'com.disney.disneyplus-prod', appLabel: 'Disney+ / ESPN', webUrl: 'https://www.espn.com/watch/' };
+  if (n.includes('cbs') || n.includes('paramount')) return { appId: 'com.webos.app.browser', appLabel: 'Paramount+ Live TV', webUrl: 'https://www.paramountplus.com/live-tv/' };
+  if (n.includes('fox') || n.includes('fs1') || n.includes('fs2') || n.includes('btn') || n.includes('big ten')) return { appId: 'com.webos.app.browser', appLabel: 'FOX Sports Live', webUrl: 'https://www.foxsports.com/live' };
+  if (n.includes('nbc') || n.includes('peacock')) return { appId: 'com.webos.app.browser', appLabel: 'Peacock Sports', webUrl: 'https://www.peacocktv.com/sports' };
+  if (n.includes('espn') || n.includes('abc') || n.includes('disney')) return { appId: 'com.disney.disneyplus-prod', appLabel: 'ESPN Watch', webUrl: 'https://www.espn.com/watch/' };
   if (n.includes('prime') || n.includes('amazon')) return { appId: 'amazon', appLabel: 'Prime Video', webUrl: 'https://www.amazon.com/gp/video/storefront' };
+  if (n.includes('max') || n.includes('tnt') || n.includes('tbs') || n.includes('trutv')) return { appId: 'com.wbd.stream', appLabel: 'Max', webUrl: 'https://www.max.com/' };
+  if (n.includes('dazn')) return { appId: 'com.webos.app.browser', appLabel: 'DAZN', webUrl: 'https://www.dazn.com/' };
+  if (n.includes('fight pass') || n.includes('vice')) return { appId: 'com.webos.app.browser', appLabel: 'UFC Fight Pass', webUrl: 'https://ufcfightpass.com/' };
+  if (n.includes('triller') || n.includes('bally')) return { appId: 'com.webos.app.browser', appLabel: 'TrillerTV', webUrl: 'https://www.trillertv.com/' };
+  if (n.includes('nba')) return { appId: 'com.webos.app.browser', appLabel: 'NBA Watch', webUrl: 'https://www.nba.com/watch' };
   if (n.includes('netflix')) return { appId: 'netflix', appLabel: 'Netflix', webUrl: 'https://www.netflix.com/' };
-  if (n.includes('max') || n.includes('tnt') || n.includes('tbs')) return { appId: 'com.wbd.stream', appLabel: 'HBO Max', webUrl: 'https://www.max.com/' };
   if (n.includes('youtube')) return { appId: 'youtube.leanback.v4', appLabel: 'YouTube', webUrl: 'https://www.youtube.com/' };
-  return { appId: 'com.webos.app.browser', appLabel: net || 'Web', webUrl: null };
+  return { appId: 'com.webos.app.browser', appLabel: net || 'ESPN Watch', webUrl: fallbackUrl || 'https://www.espn.com/watch/' };
 }
 
 async function fetchRundownAI() {
@@ -55,7 +62,7 @@ async function fetchTeam(cfg) {
     const opp = comps.find((c) => String(c.id) !== String(cfg.teamId));
     const oppName = opp?.team?.shortDisplayName || opp?.team?.displayName || ev.shortName || ev.name;
     const liveScore = st.state === 'in' ? `${self?.team?.abbreviation || ''} ${self?.score?.displayValue ?? self?.score ?? ''} - ${opp?.score?.displayValue ?? opp?.score ?? ''} ${opp?.team?.abbreviation || ''} (${st.shortDetail || 'LIVE'})` : null;
-    const selfLogo = self?.team?.logos?.[0]?.href || null; const oppLogo = opp?.team?.logos?.[0]?.href || null; return { team: cfg.label, sport: cfg.sport, badge: cfg.badge, color: cfg.color, selfAbbr: self?.team?.abbreviation || cfg.badge, oppAbbr: opp?.team?.abbreviation || oppName.slice(0,4).toUpperCase(), oppName, homeAway: self?.homeAway || 'home', selfLogo, oppLogo, title: `${self?.homeAway === 'home' ? 'vs' : '@'} ${oppName}`, fullTitle: ev.name || ev.shortName, date: ev.date, ts, state: st.state || 'pre', liveScore, network, watch: mapWatch(network), url: ev.links?.[0]?.href || null };
+    const selfLogo = self?.team?.logos?.[0]?.href || null; const oppLogo = opp?.team?.logos?.[0]?.href || null; return { team: cfg.label, sport: cfg.sport, badge: cfg.badge, color: cfg.color, selfAbbr: self?.team?.abbreviation || cfg.badge, oppAbbr: opp?.team?.abbreviation || oppName.slice(0,4).toUpperCase(), oppName, homeAway: self?.homeAway || 'home', selfLogo, oppLogo, title: `${self?.homeAway === 'home' ? 'vs' : '@'} ${oppName}`, fullTitle: ev.name || ev.shortName, date: ev.date, ts, state: st.state || 'pre', liveScore, network, watch: mapWatch(network, ev.links?.[0]?.href || null), url: ev.links?.[0]?.href || null };
   }).filter((e) => !Number.isNaN(e.ts) && (e.state === 'in' || (e.state === 'pre' && e.ts >= now))).sort((a, b) => a.ts - b.ts).slice(0, 3);
 }
 
@@ -69,7 +76,7 @@ async function fetchEspnMma(league, label, defNet) {
     const comp = (ev.competitions || [])[0] || {};
     const bcast = (comp.broadcasts || []).flatMap((b) => b.names || []).filter(Boolean);
     const network = [...new Set(bcast)].join(' / ') || defNet;
-    return { promotion: label, title: ev.name || ev.shortName || `${label} Event`, date: ev.date, ts, network, watch: mapWatch(network), url: ev.links?.[0]?.href || null };
+    return { promotion: label, title: ev.name || ev.shortName || `${label} Event`, date: ev.date, ts, network, watch: mapWatch(network, ev.links?.[0]?.href || null), url: ev.links?.[0]?.href || null };
   }).filter((e) => !Number.isNaN(e.ts) && e.ts >= now).sort((a, b) => a.ts - b.ts).slice(0, 3);
 }
 
@@ -82,7 +89,7 @@ function parseLd(html, promotion, defNet, url) {
         if (!n || !String(n['@type'] || '').toLowerCase().includes('event')) continue;
         const ts = Date.parse(n.startDate);
         if (Number.isNaN(ts) || ts < now) continue;
-        out.push({ promotion, title: clean(n.name || `${promotion} Event`), date: new Date(ts).toISOString(), ts, network: defNet, watch: mapWatch(defNet), url: n.url || url });
+        out.push({ promotion, title: clean(n.name || `${promotion} Event`), date: new Date(ts).toISOString(), ts, network: defNet, watch: mapWatch(defNet, n.url || url), url: n.url || url });
       }
     } catch {}
   }
@@ -99,7 +106,7 @@ async function fetchRegexEvents(url, promotion, defNet, re, timeSuffix = ' 18:00
     if (Number.isNaN(ts) || ts < now || seen.has(title)) continue;
     seen.add(title);
     const network = promotion === 'ONE' ? (/Fight Night/i.test(title) ? 'Prime Video' : 'YouTube (ONE)') : defNet;
-    out.push({ promotion, title, date: new Date(ts).toISOString(), ts, network, watch: mapWatch(network), url });
+    out.push({ promotion, title, date: new Date(ts).toISOString(), ts, network, watch: mapWatch(network, url), url });
   }
   return out.sort((a, b) => a.ts - b.ts).slice(0, 3);
 }
@@ -118,7 +125,7 @@ async function fetchBoxing() {
     if (Number.isNaN(ts) || ts < now || seen.has(title) || !/vs\.?/i.test(title)) continue;
     seen.add(title);
     const network = m[3] ? m[3].trim() : 'DAZN / ESPN+ / Prime';
-    out.push({ promotion: 'BOXING', title, date: new Date(ts).toISOString(), ts, network, watch: mapWatch(network), url });
+    out.push({ promotion: 'BOXING', title, date: new Date(ts).toISOString(), ts, network, watch: mapWatch(network, url), url });
   }
   return out.sort((a, b) => a.ts - b.ts).slice(0, 3);
 }
@@ -131,7 +138,7 @@ async function fetchLfa() {
     const now = Date.now() - 12 * 3600000;
     const out = (d.events || []).map((e) => {
       const ts = Date.parse(e.utc_start_date || e.start_date);
-      return { promotion: 'LFA', title: clean(e.title), date: new Date(ts).toISOString(), ts, image: e.image?.url || null, network: 'VICE TV / FloCombat / UFC Fight Pass', watch: { appId: 'com.webos.app.browser', appLabel: 'VICE / Fight Pass', webUrl: e.url || 'https://www.lfa.com/events' }, url: e.url || 'https://www.lfa.com/events' };
+      return { promotion: 'LFA', title: clean(e.title), date: new Date(ts).toISOString(), ts, image: e.image?.url || null, network: 'VICE TV / FloCombat / UFC Fight Pass', watch: mapWatch('UFC Fight Pass / VICE', e.url || 'https://www.lfa.com/events'), url: e.url || 'https://www.lfa.com/events' };
     }).filter((e) => !Number.isNaN(e.ts) && e.ts >= now).sort((a, b) => a.ts - b.ts).slice(0, 3);
     if (out.length) return out;
   } catch {}
