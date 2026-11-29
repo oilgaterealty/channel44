@@ -1,198 +1,278 @@
-﻿const KEY = 'channel44_cfg_v1';
-let cfg = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
-let feeds = null, fightFilter = 'ALL', breakIdx = 0, heroAction = null;
+﻿(() => {
+  const STORE_KEY = 'channel44_settings_v2';
+  const loadSettings = () => { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { return {}; } };
+  let settings = Object.assign({ biaUrl: '', homeUrl: '', commercials: '' }, loadSettings());
 
-const APPS = [
-  { name: 'Netflix', mark: 'NETFLIX', bg: 'linear-gradient(135deg,#b91c1c,#450a0a)', appId: 'netflix', url: 'https://www.netflix.com/' },
-  { name: 'Disney+', tiny: 'ESPN Suite', mark: 'Disney+', bg: 'linear-gradient(135deg,#1d4ed8,#0c1e4a)', appId: 'com.disney.disneyplus-prod', url: 'https://www.disneyplus.com/' },
-  { name: 'HBO Max', mark: 'MAX', bg: 'linear-gradient(135deg,#1e40af,#090d1a)', appId: 'com.wbd.stream', url: 'https://play.max.com/' },
-  { name: 'Prime Video', mark: 'prime', bg: 'linear-gradient(135deg,#0284c7,#082f49)', appId: 'amazon', url: 'https://www.amazon.com/gp/video/storefront' },
-  { name: 'YouTube', mark: '▶ YT', bg: 'linear-gradient(135deg,#dc2626,#450a0a)', appId: 'youtube.leanback.v4', url: 'https://www.youtube.com/tv' },
-  { name: 'Spotify', mark: '♫', bg: 'linear-gradient(135deg,#16a34a,#052e16)', appId: 'spotify-beehive', url: 'https://open.spotify.com/' },
-  { name: 'BIA Academy', tiny: 'Custom App', mark: 'BIA', bg: 'linear-gradient(135deg,#d97706,#451a03)', isBia: true },
-  { name: 'LG Channels', mark: 'LG', bg: 'linear-gradient(135deg,#9f1239,#4c0519)', appId: 'com.webos.app.lgchannels' },
-  { name: 'Web Browser', mark: 'WEB', bg: 'linear-gradient(135deg,#334155,#0f172a)', appId: 'com.webos.app.browser', url: 'https://www.google.com/' },
-  { name: 'Downloader', tiny: 'Fire TV · HDMI 1', mark: 'DL', bg: 'linear-gradient(135deg,#ea580c,#431407)', appId: 'com.webos.app.hdmi1' },
-];
-
-const PROMO_COLORS = { UFC: '#ef4444', LFA: '#3b82f6', 'CAGE WARRIORS': '#f97316', BKFC: '#f5b800', BKB: '#eab308', ONE: '#facc15', BOXING: '#94a3b8' };
-const toast = (m) => { const e = document.getElementById('toast'); e.textContent = m; e.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => e.classList.remove('show'), 2500); };
-const fmtAz = (iso) => iso ? new Date(iso).toLocaleString('en-US', { timeZone: 'America/Phoenix', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' AZ' : 'TBD';
-function fmtCd(iso) {
-  const d = Date.parse(iso) - Date.now(); if (Number.isNaN(d)) return ''; if (d <= 0) return 'NOW';
-  const h = Math.floor(d / 3600000), days = Math.floor(h / 24);
-  return days >= 1 ? `${days}d ${h % 24}h` : `${h}h ${Math.floor((d % 3600000) / 60000)}m`;
-}
-function launch({ appId, url, label }) {
-  if (window.webOS?.service && appId) {
-    window.webOS.service.request('luna://com.webos.applicationManager', { method: 'launch', parameters: { id: appId } });
-    return toast(`Launching ${label || appId}…`);
-  }
-  if (url) { window.open(url, '_blank', 'noopener'); return; }
-  toast(`${label || 'App'} launches natively on LG webOS`);
-}
-function setHero({ kicker, title, sub, glow, btnText, action }) {
-  document.getElementById('heroKicker').textContent = kicker;
-  document.getElementById('heroTitle').textContent = title;
-  document.getElementById('heroSub').textContent = sub;
-  document.getElementById('hero').style.setProperty('--hero-glow', glow || 'rgba(245,184,0,0.28)');
-  document.getElementById('heroPrimaryBtn').textContent = btnText || 'Watch / Open';
-  heroAction = action;
-}
-function renderApps() {
-  const rail = document.getElementById('railApps'); rail.innerHTML = '';
-  APPS.forEach((a) => {
-    const b = document.createElement('button');
-    b.className = 'app-card focusable'; b.tabIndex = 0; b.style.background = a.bg;
-    const tiny = a.isBia ? (cfg.biaUrl ? 'Saved Link' : 'Set URL in ⚙') : (a.tiny || '');
-    b.innerHTML = `<div class="app-mark">${a.mark}</div><div class="app-label">${a.name}</div>${tiny ? `<div class="app-tiny">${tiny}</div>` : ''}`;
-    const go = () => {
-      if (a.isBia) { if (!cfg.biaUrl) { openSettings(); return toast('Paste your BIA Academy link once and Save'); } return launch({ url: cfg.biaUrl, label: 'BIA Academy' }); }
-      launch({ appId: a.appId, url: a.url, label: a.name });
-    };
-    b.onclick = go;
-    b.onfocus = b.onmouseenter = () => setHero({ kicker: 'APP LAUNCHER', title: a.name, sub: tiny || 'Press Enter to open on Channel44.', glow: 'rgba(245,184,0,0.25)', btnText: `Open ${a.name}`, action: go });
-    rail.appendChild(b);
-  });
-}
-const PROMOS = ['ALL', 'UFC', 'LFA', 'CAGE WARRIORS', 'BKFC', 'BKB', 'ONE', 'BOXING'];
-function renderFights() {
-  const filt = document.getElementById('fightFilters');
-  filt.innerHTML = PROMOS.map((p) => `<button class="chip focusable ${fightFilter === p ? 'active' : ''}" data-p="${p}" tabindex="0">${p === 'CAGE WARRIORS' ? 'CWFC' : p}</button>`).join('');
-  filt.querySelectorAll('button').forEach((b) => { b.onclick = () => { fightFilter = b.dataset.p; renderFights(); }; });
-  const all = feeds?.fights || [];
-  const items = fightFilter === 'ALL' ? all : all.filter((f) => f.promotion === fightFilter);
-  const rail = document.getElementById('railFights'); rail.innerHTML = '';
-  if (!items.length) { rail.innerHTML = `<div class="media-card"><div class="mc-title">No ${fightFilter} cards posted yet</div><div class="mc-sub">Auto-checks every 4 hours.</div></div>`; return; }
-  items.forEach((f, i) => {
-    const col = PROMO_COLORS[f.promotion] || '#f5b800';
-    const card = document.createElement('button');
-    card.className = 'media-card focusable'; card.tabIndex = 0; card.style.setProperty('--accent', col); card.style.textAlign = 'left';
-    card.innerHTML = `<div class="mc-top"><span class="mc-badge">${f.promotion}</span><span class="mc-cd">${fmtCd(f.date)}</span></div><div class="mc-title">${f.title}</div><div class="mc-foot"><span>${fmtAz(f.date)}</span><span class="mc-net">${f.watch?.appLabel || f.network}</span></div>`;
-    const go = () => launch({ appId: f.watch?.appId, url: f.watch?.webUrl || f.url, label: f.title });
-    card.onclick = go;
-    const preview = () => setHero({ kicker: `${f.promotion} · ${fmtCd(f.date)} AWAY`, title: f.title, sub: `${fmtAz(f.date)} · Watch on ${f.network}`, glow: `${col}44`, btnText: `Watch (${f.watch?.appLabel || 'Open'})`, action: go });
-    card.onfocus = card.onmouseenter = preview;
-    if (i === 0 && fightFilter === 'ALL') preview();
-    rail.appendChild(card);
-  });
-}
-
-function renderTeams() {
-  const rail = document.getElementById('railTeams'); rail.innerHTML = '';
-  (feeds?.teams || []).forEach((g) => {
-    const card = document.createElement('button');
-    card.className = 'media-card focusable'; card.tabIndex = 0; card.style.setProperty('--accent', g.color || '#f5b800'); card.style.textAlign = 'left';
-    card.innerHTML = `<div class="mc-top"><span class="mc-badge" style="background:${g.color}38">${g.badge} · ${g.sport}</span>${g.state === 'in' ? '<span class="mc-live">LIVE</span>' : `<span class="mc-cd">${fmtCd(g.date)}</span>`}</div><div class="mc-title">${g.team} ${g.title}</div><div class="mc-foot"><span>${g.liveScore || fmtAz(g.date)}</span><span class="mc-net">${g.network}</span></div>`;
-    const go = () => launch({ appId: g.watch?.appId, url: g.watch?.webUrl || g.url, label: g.team });
-    card.onclick = go;
-    card.onfocus = card.onmouseenter = () => setHero({ kicker: `${g.sport} · ${g.state === 'in' ? 'LIVE NOW' : fmtCd(g.date) + ' AWAY'}`, title: `${g.team} ${g.title}`, sub: g.liveScore || `${fmtAz(g.date)} · ${g.network}`, glow: `${g.color}44`, btnText: `Watch (${g.watch?.appLabel || g.network})`, action: go });
-    rail.appendChild(card);
-  });
-}
-
-function renderAI() {
-  const rail = document.getElementById('railAI'); rail.innerHTML = '';
-  const items = feeds?.aiNews || [];
-  document.getElementById('aiMeta').textContent = `${items.length} stories · feeds.json ready`;
-  items.forEach((it) => {
-    const card = document.createElement('a');
-    card.className = 'media-card focusable'; card.href = it.url; card.target = '_blank'; card.rel = 'noopener'; card.tabIndex = 0;
-    card.style.setProperty('--accent', '#f5b800');
-    card.innerHTML = `<div class="mc-top"><span class="mc-badge">THE RUNDOWN AI</span></div><div class="mc-title">${it.title}</div><div class="mc-sub">${it.summary || ''}</div>`;
-    card.onfocus = card.onmouseenter = () => setHero({ kicker: 'THE RUNDOWN AI', title: it.title, sub: it.summary || 'Open full story from The Rundown AI.', glow: 'rgba(245,184,0,0.28)', btnText: 'Read Story', action: () => window.open(it.url, '_blank', 'noopener') });
-    rail.appendChild(card);
-  });
-}
-
-async function renderLab() {
-  let cards = [
-    { k: 'HOUSE TEMP', v: 'Not Connected', s: 'Ready for Home Assistant thermostat', col: '#38bdf8' },
-    { k: 'LIGHTS', v: 'Not Connected', s: 'Ready for Home Assistant lighting', col: '#facc15' },
-    { k: 'TESLA LOCATION', v: 'Not Connected', s: 'Ready for TeslaMate / Fleet API', col: '#ef4444' },
+  const APPS = [
+    { id: 'netflix', name: 'Netflix', sub: 'webOS App', logo: 'assets/logos/netflix-wordmark.svg', accent: 'rgba(229,9,20,0.45)', appId: 'netflix', url: 'https://www.netflix.com/' },
+    { id: 'disney', name: 'Disney+ / ESPN', sub: 'Disney · ESPN', logo: 'assets/logos/disneyplus.svg', invert: true, accent: 'rgba(28,116,255,0.45)', appId: 'com.disney.disneyplus-prod', url: 'https://www.disneyplus.com/' },
+    { id: 'max', name: 'HBO Max', sub: 'webOS App', logo: 'assets/logos/max.svg', invert: true, accent: 'rgba(130,80,255,0.45)', appId: 'com.wbd.stream', url: 'https://www.max.com/' },
+    { id: 'prime', name: 'Prime Video', sub: 'webOS App', logo: 'assets/logos/primevideo.svg', invert: true, accent: 'rgba(0,168,225,0.45)', appId: 'amazon', url: 'https://www.amazon.com/gp/video/storefront' },
+    { id: 'youtube', name: 'YouTube', sub: '4K Leanback', logo: 'assets/logos/youtube.svg', accent: 'rgba(255,0,0,0.42)', appId: 'youtube.leanback.v4', url: 'https://www.youtube.com/tv' },
+    { id: 'spotify', name: 'Spotify', sub: 'Music', logo: 'assets/logos/spotify.svg', accent: 'rgba(30,215,96,0.42)', appId: 'spotify-beehive', url: 'https://open.spotify.com/' },
+    { id: 'bia', name: 'BIA Academy', sub: 'Custom Tile', logo: 'assets/logos/bia.svg', accent: 'rgba(245,191,79,0.5)', appId: 'com.webos.app.browser', isBia: true },
+    { id: 'lg', name: 'LG Channels', sub: 'Live Free TV', logo: 'assets/logos/lg.svg', accent: 'rgba(165,0,52,0.45)', appId: 'com.webos.app.lgchannels', url: 'https://www.lgchannels.com/' },
+    { id: 'browser', name: 'Web Browser', sub: 'LG Browser', logo: 'assets/logos/chrome.svg', accent: 'rgba(140,180,255,0.35)', appId: 'com.webos.app.browser', url: 'https://www.google.com/' },
+    { id: 'downloader', name: 'Downloader', sub: 'Fire TV · HDMI 1', logo: 'assets/logos/downloader.svg', accent: 'rgba(255,115,0,0.5)', appId: 'com.webos.app.hdmi1', url: null }
   ];
-  if (cfg.labUrl) {
-    try {
-      const d = await (await fetch(cfg.labUrl)).json();
-      cards = [
-        { k: 'HOUSE TEMP', v: d.temp || '—', s: d.thermostat || 'Indoor', col: '#38bdf8' },
-        { k: 'LIGHTS', v: String(d.lightsOn ?? '—'), s: d.lightsNote || 'Active rooms', col: '#facc15' },
-        { k: 'TESLA LOCATION', v: d.teslaLocation || '—', s: d.teslaBattery ? `${d.teslaBattery}% battery` : 'Connected', col: '#ef4444' },
-      ];
-      document.getElementById('labMeta').textContent = 'Home Lab Live';
-    } catch { document.getElementById('labMeta').textContent = 'Home Lab bridge offline'; }
-  }
-  const clips = (cfg.clips || []).filter(Boolean);
-  cards.push({ k: 'CHANNEL44 BREAKS', v: `${clips.length + 1} Clip(s) Ready`, s: 'Play your own commercials instead of LG ads', col: '#f5b800', isBreak: true });
-  const rail = document.getElementById('railLab'); rail.innerHTML = '';
-  cards.forEach((c) => {
-    const el = document.createElement('button');
-    el.className = 'media-card focusable'; el.tabIndex = 0; el.style.setProperty('--accent', c.col); el.style.textAlign = 'left';
-    el.innerHTML = `<div class="mc-top"><span class="mc-badge">${c.k}</span></div><div class="mc-title">${c.v}</div><div class="mc-sub">${c.s}</div>`;
-    el.onclick = () => c.isBreak ? playBreak() : openSettings();
-    rail.appendChild(el);
-  });
-}
 
-function updateClock() { document.getElementById('clockTime').textContent = new Date().toLocaleTimeString('en-US', { timeZone: 'America/Phoenix', hour: 'numeric', minute: '2-digit' }); }
-async function updateWeather() {
-  try {
-    const d = await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=33.3062&longitude=-111.8413&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min&temperature_unit=fahrenheit&timezone=America%2FPhoenix&forecast_days=1')).json();
-    document.getElementById('wxTemp').textContent = `${Math.round(d.current.temperature_2m)}°F`;
-    document.getElementById('wxHiLo').textContent = `Chandler · H ${Math.round(d.daily.temperature_2m_max[0])}° L ${Math.round(d.daily.temperature_2m_min[0])}°`;
-  } catch {}
-}
-function openSettings() {
-  document.getElementById('cfgBiaUrl').value = cfg.biaUrl || '';
-  document.getElementById('cfgLabUrl').value = cfg.labUrl || '';
-  document.getElementById('cfgClips').value = (cfg.clips || []).join('\n');
-  document.getElementById('settingsModal').classList.add('open');
-}
-function playBreak() {
-  const clips = [{ type: 'bumper' }, ...(cfg.clips || []).filter(Boolean).map((u) => ({ type: 'url', url: u }))];
-  const item = clips[breakIdx % clips.length];
-  const st = document.getElementById('breakStage');
-  if (item.type === 'bumper') {
-    st.innerHTML = `<div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px"><img src="assets/c44-logo.svg" style="width:160px"/><div style="font-size:40px;font-weight:800;letter-spacing:.16em">CHANNEL<span style="color:var(--gold)">44</span></div><div style="color:var(--muted);font-size:18px">Your screen. Your commercials. Add YouTube or MP4 clips in Settings.</div></div>`;
-  } else {
-    const yt = /(?:v=|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(item.url);
-    st.innerHTML = yt ? `<iframe src="https://www.youtube.com/embed/${yt[1]}?autoplay=1&rel=0" allow="autoplay; fullscreen"></iframe>` : `<video src="${item.url}" autoplay controls playsinline></video>`;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $('toast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
   }
-  document.getElementById('breakOverlay').classList.add('open');
-}
-document.getElementById('heroPrimaryBtn').onclick = () => heroAction && heroAction();
-document.getElementById('heroBreakBtn').onclick = playBreak;
-document.getElementById('openBreakBtn').onclick = playBreak;
-document.getElementById('openSettingsBtn').onclick = openSettings;
-document.getElementById('closeSettingsBtn').onclick = () => document.getElementById('settingsModal').classList.remove('open');
-document.getElementById('saveSettingsBtn').onclick = () => {
-  cfg = { biaUrl: document.getElementById('cfgBiaUrl').value.trim(), labUrl: document.getElementById('cfgLabUrl').value.trim(), clips: document.getElementById('cfgClips').value.split('\n').map((s) => s.trim()).filter(Boolean) };
-  localStorage.setItem(KEY, JSON.stringify(cfg));
-  document.getElementById('settingsModal').classList.remove('open');
-  renderApps(); renderLab(); toast('Saved');
-};
-document.getElementById('nextBreakBtn').onclick = () => { breakIdx++; playBreak(); };
-document.getElementById('closeBreakBtn').onclick = () => { document.getElementById('breakOverlay').classList.remove('open'); document.getElementById('breakStage').innerHTML = ''; };
-document.addEventListener('keydown', (e) => {
-  if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
-  if (e.key === 'Escape' || e.key === 'Backspace') { document.getElementById('settingsModal').classList.remove('open'); document.getElementById('breakOverlay').classList.remove('open'); document.getElementById('breakStage').innerHTML = ''; return; }
-  if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
-  const rows = [[...document.querySelectorAll('#hero .focusable')], ...[...document.querySelectorAll('.rail-section')].map((s) => [...s.querySelectorAll('.rail .focusable')])].filter((r) => r.length);
-  let rIdx = rows.findIndex((r) => r.includes(document.activeElement));
-  let cIdx = rIdx >= 0 ? rows[rIdx].indexOf(document.activeElement) : 0;
-  e.preventDefault();
-  if (rIdx === -1) { rows[1]?.[0]?.focus(); return; }
-  if (e.key === 'ArrowRight') cIdx = Math.min(rows[rIdx].length - 1, cIdx + 1);
-  if (e.key === 'ArrowLeft') cIdx = Math.max(0, cIdx - 1);
-  if (e.key === 'ArrowDown') { rIdx = Math.min(rows.length - 1, rIdx + 1); cIdx = Math.min(cIdx, rows[rIdx].length - 1); }
-  if (e.key === 'ArrowUp') { rIdx = Math.max(0, rIdx - 1); cIdx = Math.min(cIdx, rows[rIdx].length - 1); }
-  const target = rows[rIdx]?.[cIdx];
-  if (target) { target.focus(); target.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' }); }
-});
-(async () => {
-  updateClock(); setInterval(updateClock, 15000);
-  updateWeather(); setInterval(updateWeather, 900000);
-  renderApps(); renderLab();
-  try { feeds = await (await fetch('data/feeds.json?_=' + Date.now())).json(); } catch {}
-  renderFights(); renderTeams(); renderAI();
+  function formatAz(iso) {
+    if (!iso) return 'TBD';
+    try { return new Date(iso).toLocaleString('en-US', { timeZone: 'America/Phoenix', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' AZ'; } catch { return 'TBD'; }
+  }
+  function countdown(ts, state) {
+    if (state === 'in') return { text: 'LIVE NOW', live: true };
+    const diff = ts - Date.now();
+    if (Number.isNaN(diff) || diff <= 0) return { text: 'STARTING', live: true };
+    const hrs = Math.floor(diff / 3600000); const days = Math.floor(hrs / 24);
+    if (days >= 1) return { text: `IN ${days}D ${hrs % 24}H`, live: false };
+    const mins = Math.floor((diff % 3600000) / 60000);
+    return { text: hrs > 0 ? `IN ${hrs}H ${mins}M` : `IN ${mins}M`, live: false };
+  }
+  function launchTarget(appId, url, label) {
+    if (window.webOS && window.webOS.service && appId) {
+      window.webOS.service.request('luna://com.webos.applicationManager', {
+        method: 'launch', parameters: { id: appId },
+        onSuccess: () => toast(`Launching ${label}...`),
+        onFailure: () => { if (url) window.open(url, '_blank'); else toast(`Switch TV to ${label}`); }
+      });
+      return;
+    }
+    if (url) { toast(`Opening ${label}...`); window.open(url, '_blank', 'noopener'); }
+    else { toast(`${label} — switch input on TV remote`); }
+  }
+  function tickClock() {
+    const now = new Date();
+    $('clockTime').textContent = now.toLocaleTimeString('en-US', { timeZone: 'America/Phoenix', hour: 'numeric', minute: '2-digit' });
+    $('clockDate').textContent = now.toLocaleDateString('en-US', { timeZone: 'America/Phoenix', weekday: 'short', month: 'short', day: 'numeric' }).toUpperCase() + ' · AZ';
+  }
+  tickClock(); setInterval(tickClock, 15000);
+
+  let outsideTemp = null;
+  async function loadWeather() {
+    try {
+      const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=33.3062&longitude=-111.8413&current=temperature_2m&temperature_unit=fahrenheit&timezone=America%2FPhoenix');
+      const d = await r.json(); const t = Math.round(d.current?.temperature_2m);
+      outsideTemp = Number.isFinite(t) ? `${t}°F` : null;
+      if (outsideTemp) $('weatherPill').textContent = `Chandler · ${outsideTemp}`;
+    } catch {}
+  }
+
+  function renderApps() {
+    $('appsRail').innerHTML = APPS.map((a) => `
+      <button class="app-tile focusable" data-row="2" data-app="${a.id}" style="--accent:${a.accent}">
+        <div class="app-logo-wrap"><img src="${a.logo}" alt="${esc(a.name)}" class="app-logo ${a.invert ? 'invert-white' : ''}" /></div>
+        <div><div class="app-name">${esc(a.name)}</div><div class="app-sub">${esc(a.sub)}</div></div>
+      </button>
+    `).join('');
+    $('appsRail').querySelectorAll('.app-tile').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const a = APPS.find((x) => x.id === btn.dataset.app);
+        if (!a) return;
+        if (a.isBia) {
+          if (settings.biaUrl) launchTarget(a.appId, settings.biaUrl, 'BIA Academy');
+          else { toast('Set your BIA Academy URL in Settings'); openSettings(); }
+          return;
+        }
+        launchTarget(a.appId, a.url, a.name);
+      });
+    });
+  }
+  let spotlights = []; let spotIdx = 0;
+  function renderHero(item) {
+    if (!item) return;
+    $('heroEyebrow').textContent = item.eyebrow;
+    $('heroTitle').textContent = item.title;
+    $('heroDesc').textContent = item.desc;
+    $('heroMeta').innerHTML = (item.chips || []).map((c) => `<span class="meta-chip ${c.cls || ''}">${esc(c.text)}</span>`).join('');
+    $('heroArtImg').src = item.image || 'assets/c44-glass-hero.webp';
+    $('heroBackdrop').style.backgroundImage = `url('${item.image || 'assets/c44-glass-hero.webp'}')`;
+    $('heroPrimaryBtn').textContent = item.cta || 'Open Spotlight';
+    $('heroPrimaryBtn').onclick = () => launchTarget(item.appId, item.url, item.title);
+  }
+
+  function renderAi(items) {
+    $('aiRail').innerHTML = (items || []).map((it) => `
+      <button class="media-card focusable" data-row="3" data-url="${esc(it.url)}">
+        <div class="media-thumb">
+          <img src="${esc(it.image || 'assets/c44-glass-hero.webp')}" alt="" loading="lazy" onerror="this.src='assets/c44-glass-hero.webp'" />
+          <span class="media-badge">THE RUNDOWN AI</span>
+        </div>
+        <div class="media-body">
+          <div class="media-title">${esc(it.title)}</div>
+          <div class="media-desc">${esc(it.summary)}</div>
+          <div class="media-foot">${it.publishedAt ? formatAz(it.publishedAt) : 'Latest Issue'} · Read Story →</div>
+        </div>
+      </button>
+    `).join('');
+    $('aiRail').querySelectorAll('.media-card').forEach((c) => {
+      c.addEventListener('click', () => launchTarget('com.webos.app.browser', c.dataset.url, 'The Rundown AI'));
+    });
+  }
+
+  function renderTeams(items) {
+    $('teamsRail').innerHTML = (items || []).map((g, i) => {
+      const cd = countdown(g.ts, g.state);
+      return `
+        <button class="team-card focusable" data-row="4" data-idx="${i}">
+          <div class="card-top-row">
+            <span class="league-tag">${esc(g.sport)} · ${esc(g.team)}</span>
+            <span class="countdown-tag ${cd.live ? 'is-live' : ''}">${esc(cd.text)}</span>
+          </div>
+          <div class="team-arena">
+            <div class="team-crest">${g.selfLogo ? `<img src="${esc(g.selfLogo)}" alt="${esc(g.selfAbbr)}" loading="lazy" />` : ''}<span>${esc(g.selfAbbr || g.badge)}</span></div>
+            <div class="vs-pill">${g.homeAway === 'away' ? '@' : 'VS'}</div>
+            <div class="team-crest">${g.oppLogo ? `<img src="${esc(g.oppLogo)}" alt="${esc(g.oppAbbr)}" loading="lazy" />` : ''}<span>${esc(g.oppAbbr || 'OPP')}</span></div>
+          </div>
+          <div class="card-title">${esc(g.liveScore || g.fullTitle || g.title)}</div>
+          <div class="card-sub">${esc(formatAz(g.date))}</div>
+          <div class="card-watch"><span>${esc(g.network)}</span><span>Watch →</span></div>
+        </button>
+      `;
+    }).join('');
+    $('teamsRail').querySelectorAll('.team-card').forEach((c) => {
+      const g = items[Number(c.dataset.idx)];
+      c.addEventListener('click', () => launchTarget(g.watch?.appId, g.watch?.webUrl || g.url, g.team));
+    });
+  }
+
+  function promoVisual(promo) {
+    const p = String(promo || '').toUpperCase();
+    if (p === 'UFC') return `<img src="assets/logos/ufc.svg" alt="UFC" class="fight-promo-logo" />`;
+    if (p === 'BOXING') return `<img src="assets/logos/dazn.svg" alt="Boxing" class="fight-promo-logo" />`;
+    return `<div class="fight-promo-word">${esc(p)}</div>`;
+  }
+
+  function renderFights(items) {
+    $('fightsRail').innerHTML = (items || []).map((f, i) => {
+      const cd = countdown(f.ts, 'pre');
+      const bg = f.image ? `style="background-image:url('${esc(f.image)}')"` : '';
+      return `
+        <button class="fight-card focusable" data-row="5" data-idx="${i}">
+          <div class="fight-banner ${f.image ? 'has-poster' : ''}" ${bg}>
+            ${promoVisual(f.promotion)}
+            <span class="countdown-tag" style="position:relative;z-index:2">${esc(cd.text)}</span>
+          </div>
+          <div class="fight-body">
+            <div class="card-title">${esc(f.title)}</div>
+            <div class="card-sub">${esc(formatAz(f.date))}</div>
+            <div class="card-watch"><span>${esc(f.network)}</span><span>Open →</span></div>
+          </div>
+        </button>
+      `;
+    }).join('');
+    $('fightsRail').querySelectorAll('.fight-card').forEach((c) => {
+      const f = items[Number(c.dataset.idx)];
+      c.addEventListener('click', () => launchTarget(f.watch?.appId, f.watch?.webUrl || f.url, f.title));
+    });
+  }
+  async function renderHomeLab() {
+    let home = null;
+    if (settings.homeUrl) { try { home = await (await fetch(settings.homeUrl)).json(); } catch {} }
+    $('homelabRail').innerHTML = `
+      <button class="lab-card focusable" data-row="6" id="cardTesla">
+        <div class="lab-head"><img src="assets/logos/tesla.svg" alt="Tesla" class="lab-logo" /><span class="lab-pill ${home?.tesla ? 'ready' : ''}">${home?.tesla ? 'ONLINE' : 'NOT CONNECTED YET'}</span></div>
+        <div class="lab-value">${esc(home?.tesla?.battery || '--%')}</div>
+        <div class="card-sub">${esc(home?.tesla?.location || 'Link Home Assistant or TeslaMate JSON in Settings')}</div>
+      </button>
+      <button class="lab-card focusable" data-row="6" id="cardClimate">
+        <div class="lab-head"><span class="league-tag">HOUSE CLIMATE &amp; LIGHTS</span><span class="lab-pill ${home?.climate ? 'ready' : ''}">${home?.climate ? 'LIVE' : 'STANDBY'}</span></div>
+        <div class="lab-value">${esc(home?.climate?.insideTemp || outsideTemp || '--°F')}</div>
+        <div class="card-sub">${esc(home?.lights?.summary || 'Outside Chandler live · Connect Home Assistant for indoor sensors')}</div>
+      </button>
+      <button class="lab-card focusable" data-row="6" id="cardCommercials">
+        <div class="lab-head"><span class="league-tag">CHANNEL44 COMMERCIALS</span><span class="lab-pill ready">AD-FREE BREAK</span></div>
+        <div class="commercial-preview"><img src="assets/c44-glass-hero.webp" alt="Channel44 Bumper" /></div>
+        <div class="card-sub">Play your own clips + 3D smoked-glass C44 studio bumper instead of LG ads.</div>
+      </button>
+    `;
+    $('cardTesla').onclick = openSettings; $('cardClimate').onclick = openSettings; $('cardCommercials').onclick = openBreakMode;
+  }
+
+  async function loadFeeds() {
+    try {
+      const data = await (await fetch('data/feeds.json?t=' + Date.now())).json();
+      if (data.updatedAt) $('aiUpdated').textContent = `Updated ${formatAz(data.updatedAt)} · Free 4h auto-refresh`;
+      renderAi(data.aiNews); renderTeams(data.teams); renderFights(data.fights);
+      spotlights = [];
+      const liveGame = (data.teams || []).find((g) => g.state === 'in') || (data.teams || [])[0];
+      if (liveGame) spotlights.push({
+        eyebrow: liveGame.state === 'in' ? 'LIVE GAME · MY TEAMS' : `NEXT UP · ${liveGame.sport}`,
+        title: `${liveGame.team} ${liveGame.title}`,
+        desc: liveGame.liveScore || `${formatAz(liveGame.date)} · Broadcast on ${liveGame.network}`,
+        chips: [{ text: liveGame.sport, cls: 'gold' }, { text: liveGame.network }, { text: countdown(liveGame.ts, liveGame.state).text, cls: liveGame.state === 'in' ? 'live' : 'gold' }],
+        image: 'assets/c44-glass-hero.webp', cta: `Watch on ${liveGame.watch?.appLabel || liveGame.network}`,
+        appId: liveGame.watch?.appId, url: liveGame.watch?.webUrl || liveGame.url
+      });
+      if (data.aiNews?.[0]) spotlights.push({
+        eyebrow: 'THE RUNDOWN AI · TOP STORY', title: data.aiNews[0].title, desc: data.aiNews[0].summary,
+        chips: [{ text: 'AI News', cls: 'gold' }, { text: formatAz(data.aiNews[0].publishedAt) }],
+        image: data.aiNews[0].image || 'assets/c44-glass-hero.webp', cta: 'Read Top AI Story',
+        appId: 'com.webos.app.browser', url: data.aiNews[0].url
+      });
+      if (data.fights?.[0]) spotlights.push({
+        eyebrow: `NEXT FIGHT CARD · ${data.fights[0].promotion}`, title: data.fights[0].title,
+        desc: `${formatAz(data.fights[0].date)} · Watch on ${data.fights[0].network}`,
+        chips: [{ text: data.fights[0].promotion, cls: 'gold' }, { text: countdown(data.fights[0].ts, 'pre').text, cls: 'gold' }, { text: data.fights[0].network }],
+        image: data.fights[0].image || 'assets/c44-glass-hero.webp', cta: 'Open Fight Card',
+        appId: data.fights[0].watch?.appId, url: data.fights[0].watch?.webUrl || data.fights[0].url
+      });
+      renderHero(spotlights[0]);
+    } catch { toast('Feed refresh unavailable — showing cached stage'); }
+  }
+
+  function openSettings() { $('inputBiaUrl').value = settings.biaUrl || ''; $('inputHomeUrl').value = settings.homeUrl || ''; $('inputCommercials').value = settings.commercials || ''; $('settingsModal').hidden = false; $('inputBiaUrl').focus(); }
+  function closeSettings() { $('settingsModal').hidden = true; }
+  let breakList = []; let breakIdx = 0;
+  function renderBreakClip() {
+    const stage = $('breakStage'); const url = breakList[breakIdx];
+    if (!url) { stage.innerHTML = `<div class="bumper-card"><img src="assets/c44-glass-hero.webp" alt="Channel44" /><h2>CHANNEL 44 · 23 HOME LAB</h2><p class="card-sub">Add YouTube or MP4 clip URLs in Settings to play your own custom commercials here.</p></div>`; return; }
+    const yt = /(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/i.exec(url);
+    stage.innerHTML = yt ? `<iframe src="https://www.youtube.com/embed/${yt[1]}?autoplay=1&rel=0" allow="autoplay; fullscreen" allowfullscreen></iframe>` : `<video src="${esc(url)}" controls autoplay playsinline></video>`;
+  }
+  function openBreakMode() { breakList = String(settings.commercials || '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean); breakIdx = 0; $('breakOverlay').hidden = false; renderBreakClip(); $('breakExit').focus(); }
+  function closeBreakMode() { $('breakStage').innerHTML = ''; $('breakOverlay').hidden = true; }
+
+  $('btnSettings').onclick = openSettings; $('closeSettings').onclick = closeSettings;
+  $('saveSettings').onclick = () => { settings = { biaUrl: $('inputBiaUrl').value.trim(), homeUrl: $('inputHomeUrl').value.trim(), commercials: $('inputCommercials').value.trim() }; localStorage.setItem(STORE_KEY, JSON.stringify(settings)); closeSettings(); renderHomeLab(); toast('Channel44 settings saved'); };
+  $('btnBreak').onclick = openBreakMode; $('heroBreakBtn').onclick = openBreakMode; $('breakExit').onclick = closeBreakMode;
+  $('breakNext').onclick = () => { if (breakList.length) breakIdx = (breakIdx + 1) % breakList.length; renderBreakClip(); };
+  $('heroNextBtn').onclick = () => { if (spotlights.length) { spotIdx = (spotIdx + 1) % spotlights.length; renderHero(spotlights[spotIdx]); } };
+
+  document.addEventListener('keydown', (e) => {
+    if (!$('settingsModal').hidden || !$('breakOverlay').hidden) { if (e.key === 'Escape' || e.key === 'GoBack' || e.keyCode === 461) { closeSettings(); closeBreakMode(); } return; }
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+    const active = document.activeElement;
+    const rows = [...new Set([...document.querySelectorAll('.focusable[data-row]')].map((el) => Number(el.dataset.row)))].sort((a, b) => a - b);
+    if (!active || !active.classList.contains('focusable')) {
+      const first = document.querySelector('.focusable[data-row="2"]') || document.querySelector('.focusable');
+      if (first) { e.preventDefault(); first.focus(); first.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' }); }
+      return;
+    }
+    e.preventDefault();
+    const row = Number(active.dataset.row);
+    const inRow = [...document.querySelectorAll(`.focusable[data-row="${row}"]`)];
+    const idx = inRow.indexOf(active);
+    let next = null;
+    if (e.key === 'ArrowRight') next = inRow[Math.min(idx + 1, inRow.length - 1)];
+    if (e.key === 'ArrowLeft') next = inRow[Math.max(idx - 1, 0)];
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      const rIdx = rows.indexOf(row);
+      const targetRow = rows[e.key === 'ArrowDown' ? Math.min(rIdx + 1, rows.length - 1) : Math.max(rIdx - 1, 0)];
+      const candidates = [...document.querySelectorAll(`.focusable[data-row="${targetRow}"]`)];
+      const rect = active.getBoundingClientRect();
+      next = candidates.reduce((best, el) => { const d = Math.abs(el.getBoundingClientRect().left - rect.left); return (!best || d < best.d) ? { el, d } : best; }, null)?.el;
+    }
+    if (next) { next.focus(); next.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' }); }
+  });
+
+  renderApps(); loadWeather().then(renderHomeLab); loadFeeds();
 })();

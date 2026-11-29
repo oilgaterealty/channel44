@@ -32,9 +32,11 @@ async function fetchRundownAI() {
   const out = [];
   for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)) {
     if (out.length >= 8) break;
-    const tag = (k) => clean((new RegExp(`<${k}[^>]*>([\\s\\S]*?)<\\/${k}>`, 'i').exec(m[1]) || [])[1] || '');
+    const raw = m[1];
+    const tag = (k) => clean((new RegExp(`<${k}[^>]*>([\\s\\S]*?)<\\/${k}>`, 'i').exec(raw) || [])[1] || '');
+    const img = (/<enclosure[^>]+url=["']([^"']+)["']/i.exec(raw) || /<media:content[^>]+url=["']([^"']+)["']/i.exec(raw) || /<img[^>]+src=["'](https?:\/\/[^"']+)["']/i.exec(raw) || [])[1] || null;
     const title = tag('title');
-    if (title) out.push({ source: 'The Rundown AI', title, summary: tag('description').slice(0, 170), url: tag('link') || 'https://www.therundown.ai/', publishedAt: tag('pubDate') ? new Date(tag('pubDate')).toISOString() : null });
+    if (title) out.push({ source: 'The Rundown AI', title, summary: tag('description').slice(0, 170), image: img, url: tag('link') || 'https://www.therundown.ai/', publishedAt: tag('pubDate') ? new Date(tag('pubDate')).toISOString() : null });
   }
   return out;
 }
@@ -53,7 +55,7 @@ async function fetchTeam(cfg) {
     const opp = comps.find((c) => String(c.id) !== String(cfg.teamId));
     const oppName = opp?.team?.shortDisplayName || opp?.team?.displayName || ev.shortName || ev.name;
     const liveScore = st.state === 'in' ? `${self?.team?.abbreviation || ''} ${self?.score?.displayValue ?? self?.score ?? ''} - ${opp?.score?.displayValue ?? opp?.score ?? ''} ${opp?.team?.abbreviation || ''} (${st.shortDetail || 'LIVE'})` : null;
-    return { team: cfg.label, sport: cfg.sport, badge: cfg.badge, color: cfg.color, title: `${self?.homeAway === 'home' ? 'vs' : '@'} ${oppName}`, fullTitle: ev.name || ev.shortName, date: ev.date, ts, state: st.state || 'pre', liveScore, network, watch: mapWatch(network), url: ev.links?.[0]?.href || null };
+    const selfLogo = self?.team?.logos?.[0]?.href || null; const oppLogo = opp?.team?.logos?.[0]?.href || null; return { team: cfg.label, sport: cfg.sport, badge: cfg.badge, color: cfg.color, selfAbbr: self?.team?.abbreviation || cfg.badge, oppAbbr: opp?.team?.abbreviation || oppName.slice(0,4).toUpperCase(), oppName, homeAway: self?.homeAway || 'home', selfLogo, oppLogo, title: `${self?.homeAway === 'home' ? 'vs' : '@'} ${oppName}`, fullTitle: ev.name || ev.shortName, date: ev.date, ts, state: st.state || 'pre', liveScore, network, watch: mapWatch(network), url: ev.links?.[0]?.href || null };
   }).filter((e) => !Number.isNaN(e.ts) && (e.state === 'in' || (e.state === 'pre' && e.ts >= now))).sort((a, b) => a.ts - b.ts).slice(0, 3);
 }
 
@@ -129,7 +131,7 @@ async function fetchLfa() {
     const now = Date.now() - 12 * 3600000;
     const out = (d.events || []).map((e) => {
       const ts = Date.parse(e.utc_start_date || e.start_date);
-      return { promotion: 'LFA', title: clean(e.title), date: new Date(ts).toISOString(), ts, network: 'VICE TV / FloCombat / UFC Fight Pass', watch: { appId: 'com.webos.app.browser', appLabel: 'VICE / Fight Pass', webUrl: e.url || 'https://www.lfa.com/events' }, url: e.url || 'https://www.lfa.com/events' };
+      return { promotion: 'LFA', title: clean(e.title), date: new Date(ts).toISOString(), ts, image: e.image?.url || null, network: 'VICE TV / FloCombat / UFC Fight Pass', watch: { appId: 'com.webos.app.browser', appLabel: 'VICE / Fight Pass', webUrl: e.url || 'https://www.lfa.com/events' }, url: e.url || 'https://www.lfa.com/events' };
     }).filter((e) => !Number.isNaN(e.ts) && e.ts >= now).sort((a, b) => a.ts - b.ts).slice(0, 3);
     if (out.length) return out;
   } catch {}
