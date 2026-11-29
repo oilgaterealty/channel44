@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T08:18:26.251Z",
+  "updatedAt": "2026-11-29T19:35:27.110Z",
   "aiNews": [
     {
       "source": "The Rundown AI",
@@ -68,15 +68,15 @@
       "fullTitle": "Baltimore Ravens at Houston Texans",
       "date": "2026-11-29T18:00Z",
       "ts": 1795975200000,
-      "state": "pre",
-      "liveScore": null,
+      "state": "in",
+      "liveScore": "BAL 13 - 6 HOU (Halftime)",
       "network": "CBS",
       "watch": {
         "appId": "com.webos.app.browser",
         "appLabel": "CBS",
         "webUrl": null
       },
-      "url": "https://www.espn.com/nfl/game/_/gameId/401873085/ravens-texans"
+      "url": "https://www.espn.com/nfl/game?gameId=401873085"
     },
     {
       "team": "Ohio State Buckeyes",
@@ -313,8 +313,8 @@
     {
       "promotion": "LFA",
       "title": "LFA 248 – Costa vs. Hartshorn",
-      "date": "2026-12-18T15:00:00.000Z",
-      "ts": 1797606000000,
+      "date": "2026-12-18T08:00:00.000Z",
+      "ts": 1797580800000,
       "network": "VICE TV / FloCombat / UFC Fight Pass",
       "watch": {
         "appId": "com.webos.app.browser",
