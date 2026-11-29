@@ -1,0 +1,88 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Channel44</title>
+  <link rel="icon" type="image/svg+xml" href="assets/c44-logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="assets/c44-logo.svg" alt="Channel44" />
+        <div>
+          <div class="brand-title">CHANNEL<span>44</span></div>
+          <div class="brand-sub" id="statusSub">Live Home Dashboard · AZ</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="pill" id="wxPill">
+          <div class="wx-temp" id="wxTemp">--°</div>
+          <div class="wx-meta"><div id="wxDesc">Chandler, AZ</div><div id="wxHiLo">Loading…</div></div>
+        </div>
+        <div class="pill">
+          <div>
+            <div class="clock-time" id="clockTime">--:--</div>
+            <div class="clock-date" id="clockDate">---</div>
+          </div>
+        </div>
+        <button class="icon-btn focusable" id="openBreakBtn" tabindex="0">▶ Commercials</button>
+        <button class="icon-btn focusable" id="openSettingsBtn" tabindex="0">⚙ Settings</button>
+      </div>
+    </header>
+    <section class="dock-wrap">
+      <div class="section-label">Apps &amp; Inputs</div>
+      <div class="dock" id="appDock"></div>
+    </section>
+    <main class="grid">
+      <section class="card">
+        <div class="card-head"><div class="card-title"><span class="dot"></span>The Rundown AI — Top Stories</div><div class="card-meta" id="aiMeta">Updating…</div></div>
+        <div class="list" id="aiList"></div>
+      </section>
+      <section class="card">
+        <div class="card-head"><div class="card-title"><span class="dot"></span>Upcoming Fights</div><div class="chips" id="fightFilters"></div></div>
+        <div class="list" id="fightList"></div>
+      </section>
+      <section class="card">
+        <div class="card-head"><div class="card-title"><span class="dot"></span>My Teams · OSU · Ravens · 76ers</div><div class="card-meta" id="teamsMeta">AZ Time</div></div>
+        <div class="list" id="teamList"></div>
+      </section>
+      <section class="card">
+        <div class="card-head"><div class="card-title"><span class="dot"></span>Home Lab &amp; Channel44 Breaks</div><div class="card-meta" id="labMeta">Home Assistant Ready</div></div>
+        <div class="lab-grid" id="labGrid"></div>
+        <div class="spotlight">
+          <div>
+            <div class="section-label" style="color:var(--gold)">Channel44 Commercials</div>
+            <div style="font-size:14px;font-weight:700;margin-top:4px">Choose your own breaks instead of LG ads</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px" id="spotMeta">1 bumper ready · Add clips in Settings</div>
+          </div>
+          <button class="btn-primary focusable" id="playSpotBtn" tabindex="0">Play Break</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <h2>Channel44 Settings</h2>
+      <div class="field"><label>BIA Academy URL</label><input id="cfgBiaUrl" placeholder="https://..." /></div>
+      <div class="field"><label>Home Lab / Home Assistant JSON URL (temp, lights, Tesla)</label><input id="cfgLabUrl" placeholder="http://192.168.68.x:8123/..." /></div>
+      <div class="field"><label>Custom Commercials (one YouTube or MP4 URL per line)</label><textarea id="cfgClips" rows="4" placeholder="https://www.youtube.com/watch?v=..."></textarea></div>
+      <div class="modal-actions">
+        <button class="btn-ghost focusable" id="closeSettingsBtn" tabindex="0">Cancel</button>
+        <button class="btn-primary focusable" id="saveSettingsBtn" tabindex="0">Save</button>
+      </div>
+    </div>
+  </div>
+  <div class="break-overlay" id="breakOverlay">
+    <div class="break-stage" id="breakStage"></div>
+    <div style="display:flex;gap:12px">
+      <button class="btn-ghost focusable" id="nextBreakBtn" tabindex="0">Next Clip</button>
+      <button class="btn-primary focusable" id="closeBreakBtn" tabindex="0">Back to Channel44</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

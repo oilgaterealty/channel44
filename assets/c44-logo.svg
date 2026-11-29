@@ -1,0 +1,20 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <defs>
+    <linearGradient id="c44Slate" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#6B7280"/>
+      <stop offset="45%" stop-color="#374151"/>
+      <stop offset="100%" stop-color="#1F242D"/>
+    </linearGradient>
+    <linearGradient id="c44Gold" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#FFE047"/>
+      <stop offset="50%" stop-color="#F5B800"/>
+      <stop offset="100%" stop-color="#D98A00"/>
+    </linearGradient>
+  </defs>
+  <!-- Squared metallic C frame -->
+  <path d="M16 12 H214 V50 H66 V150 H214 V188 H16 Z" fill="url(#c44Slate)"/>
+  <!-- First 4 -->
+  <path d="M114 58 H140 L118 112 H144 V134 H134 V146 H109 V134 H82 V114 L114 58 Z" fill="url(#c44Gold)"/>
+  <!-- Second 4 -->
+  <path d="M180 58 H206 L184 112 H210 V134 H200 V146 H175 V134 H148 V114 L180 58 Z" fill="url(#c44Gold)"/>
+</svg>
