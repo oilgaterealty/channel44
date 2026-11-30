@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T21:39:54.276Z",
+  "updatedAt": "2026-11-30T01:40:04.318Z",
   "aiNews": [
     {
       "source": "The Rundown AI",
@@ -67,31 +67,6 @@
     }
   ],
   "teams": [
-    {
-      "team": "Ohio State Buckeyes",
-      "sport": "NCAAB",
-      "badge": "OSU",
-      "color": "#C8102E",
-      "selfAbbr": "OSU",
-      "oppAbbr": "LIP",
-      "oppName": "Lipscomb",
-      "homeAway": "home",
-      "selfLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png",
-      "oppLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/288.png",
-      "title": "vs Lipscomb",
-      "fullTitle": "Lipscomb Bisons at Ohio State Buckeyes",
-      "date": "2026-11-29T22:30Z",
-      "ts": 1795991400000,
-      "state": "pre",
-      "liveScore": null,
-      "network": "BTN",
-      "watch": {
-        "appId": "com.webos.app.browser",
-        "appLabel": "FOX Sports Live",
-        "webUrl": "https://www.foxsports.com/live"
-      },
-      "url": "https://www.espn.com/mens-college-basketball/game/_/gameId/401916320/lipscomb-ohio-state"
-    },
     {
       "team": "Philadelphia 76ers",
       "sport": "NBA",
@@ -216,6 +191,31 @@
         "webUrl": "https://www.foxsports.com/live"
       },
       "url": "https://www.espn.com/mens-college-basketball/game/_/gameId/401921881/maryland-ohio-state"
+    },
+    {
+      "team": "Ohio State Buckeyes",
+      "sport": "NCAAB",
+      "badge": "OSU",
+      "color": "#C8102E",
+      "selfAbbr": "OSU",
+      "oppAbbr": "ND",
+      "oppName": "Notre Dame",
+      "homeAway": "away",
+      "selfLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png",
+      "oppLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/87.png",
+      "title": "@ Notre Dame",
+      "fullTitle": "Ohio State Buckeyes at Notre Dame Fighting Irish",
+      "date": "2026-12-12T19:30Z",
+      "ts": 1797103800000,
+      "state": "pre",
+      "liveScore": null,
+      "network": "ACC Network",
+      "watch": {
+        "appId": "com.webos.app.browser",
+        "appLabel": "ACC Network",
+        "webUrl": "https://www.espn.com/mens-college-basketball/game/_/gameId/401916321/ohio-state-notre-dame"
+      },
+      "url": "https://www.espn.com/mens-college-basketball/game/_/gameId/401916321/ohio-state-notre-dame"
     },
     {
       "team": "Baltimore Ravens",
@@ -375,8 +375,8 @@
     {
       "promotion": "LFA",
       "title": "LFA 248 – Costa vs. Hartshorn",
-      "date": "2026-12-18T15:00:00.000Z",
-      "ts": 1797606000000,
+      "date": "2026-12-18T08:00:00.000Z",
+      "ts": 1797580800000,
       "image": "https://www.lfa.com/wp-content/uploads/2026/10/LFA-248-Standard-Poster-Web.png",
       "network": "VICE TV / FloCombat / UFC Fight Pass",
       "watch": {
