@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Channel44 · V3.5 Smoked-Glass TV OS</title>
+  <title>Channel44 &middot; V3.6 Smoked-Glass TV OS</title>
   <link rel="icon" href="assets/c44-glass-mark.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=35" />
+  <link rel="stylesheet" href="styles.css?v=36" />
 </head>
-<body data-version="3.5">
+<body data-version="3.6">
   <div class="ambient-stage" aria-hidden="true">
     <div class="ambient-wallpaper"></div>
     <div class="ambient-vignette"></div>
@@ -63,10 +63,7 @@
   <section class="usage-strip" aria-label="Model Lab Ranked Usage Left">
     <div class="usage-strip-label">USAGE LEFT</div>
     <div class="usage-strip-items" id="usageStripItems"></div>
-    <button class="hdmi-strip-btn focusable" data-row="1" id="btnHdmiStrip">
-      <img src="assets/logos/downloader.svg" alt="" class="hdmi-strip-icon" />
-      <span>Fire TV &middot; Downloader (HDMI 1) &rarr;</span>
-    </button>
+    <a href="#hdmi1" class="hdmi-strip-btn focusable" data-row="1" id="btnHdmiStrip" data-native-app="com.webos.app.hdmi1" data-native-input="HDMI_1" data-launch-label="Fire TV · Downloader (HDMI 1)"><img src="assets/logos/downloader.svg" alt="" class="hdmi-strip-icon" /><span>Fire TV &middot; Downloader (HDMI 1) &rarr;</span></a>
   </section>
 
   <main class="os-stage" id="osStage">
@@ -95,7 +92,18 @@
           <div class="quad-grid" id="overviewQuad"></div>
         </div>
 
-        <div class="dock-band" id="overviewDock" aria-label="App Dock"></div>
+        <div class="dock-band" id="overviewDock" aria-label="App Dock">
+          <a href="https://www.netflix.com/" class="dock-square focusable" data-row="3" data-native-app="netflix" data-launch-label="Netflix" title="Netflix" style="--accent:rgba(229,9,20,0.55)"><img src="assets/logos/netflix-wordmark.svg" alt="Netflix" class="dock-logo" /></a>
+          <a href="https://www.disneyplus.com/" class="dock-square focusable" data-row="3" data-native-app="com.disney.disneyplus-prod" data-launch-label="Disney+" title="Disney+" style="--accent:rgba(28,116,255,0.55)"><img src="assets/logos/disneyplus.svg" alt="Disney+" class="dock-logo invert-white" /></a>
+          <a href="https://www.max.com/" class="dock-square focusable" data-row="3" data-native-app="com.wbd.stream" data-launch-label="Max" title="Max" style="--accent:rgba(130,80,255,0.55)"><img src="assets/logos/max.svg" alt="Max" class="dock-logo invert-white" /></a>
+          <a href="https://www.amazon.com/gp/video/storefront" class="dock-square focusable" data-row="3" data-native-app="amazon" data-launch-label="Prime Video" title="Prime Video" style="--accent:rgba(0,168,225,0.55)"><img src="assets/logos/primevideo.svg" alt="Prime Video" class="dock-logo invert-white" /></a>
+          <a href="https://www.youtube.com/tv" class="dock-square focusable" data-row="3" data-native-app="youtube.leanback.v4" data-launch-label="YouTube" title="YouTube" style="--accent:rgba(255,0,0,0.52)"><img src="assets/logos/youtube.svg" alt="YouTube" class="dock-logo" /></a>
+          <a href="https://open.spotify.com/" class="dock-square focusable" data-row="3" data-native-app="spotify-beehive" data-launch-label="Spotify" title="Spotify" style="--accent:rgba(30,215,96,0.52)"><img src="assets/logos/spotify.svg" alt="Spotify" class="dock-logo" /></a>
+          <a href="https://www.brrrrinvestacademy.com/library" class="dock-square focusable" data-row="3" title="BIA Academy" style="--accent:rgba(245,184,0,0.65)"><img src="assets/logos/bia.png" alt="BIA Academy" class="dock-logo logo-bia" /></a>
+          <a href="https://www.lgchannels.com/" class="dock-square focusable" data-row="3" data-native-app="com.webos.app.lgchannels" data-launch-label="LG Channels" title="LG Channels" style="--accent:rgba(165,0,52,0.55)"><img src="assets/logos/lg.svg" alt="LG Channels" class="dock-logo" /></a>
+          <a href="https://www.google.com/" class="dock-square focusable" data-row="3" title="Web Browser" style="--accent:rgba(140,180,255,0.45)"><img src="assets/logos/chrome.svg" alt="Web Browser" class="dock-logo" /></a>
+          <a href="#hdmi1" class="dock-square focusable" data-row="3" data-native-app="com.webos.app.hdmi1" data-native-input="HDMI_1" data-launch-label="Fire TV · Downloader (HDMI 1)" title="Fire TV · Downloader (HDMI 1)" style="--accent:rgba(255,115,0,0.6)"><img src="assets/logos/downloader.svg" alt="Fire TV · Downloader (HDMI 1)" class="dock-logo" /></a>
+        </div>
 
         <div class="overview-bottom-band">
           <div class="glass-card bottom-pair-card">
@@ -207,14 +215,14 @@
         <div class="glass-card lab-panel">
           <div class="card-bar">
             <div class="card-bar-title">23 Home Lab &middot; 86&Prime; LG webOS Stage</div>
-            <span class="card-bar-meta">86UR8000AUA</span>
+            <span class="card-bar-meta" id="tvBridgeStatus">86UR8000AUA &middot; BRIDGE</span>
           </div>
           <div class="tv-hardware-box">
-            <div class="hw-row"><span>Primary Screen</span><strong>86&Prime; LG UR8000AUA &middot; Zero-Scroll 100vh V3.5</strong></div>
+            <div class="hw-row"><span>Primary Screen</span><strong>86&Prime; LG UR8000AUA &middot; Zero-Scroll 100vh V3.6</strong></div>
             <div class="hw-row"><span>Audio Output</span><strong>LG Sound Bar &middot; HDMI 3 (ARC)</strong></div>
             <div class="hw-row"><span>Fire TV Stick / Downloader</span><strong>HDMI 1 (com.webos.app.hdmi1)</strong></div>
             <div class="hw-actions">
-              <button class="action-pill gold focusable" data-row="3" id="btnLabHdmi1">Switch to Fire TV &middot; Downloader (HDMI 1) &rarr;</button>
+              <a href="#hdmi1" class="action-pill gold focusable" data-row="3" id="btnLabHdmi1" data-native-app="com.webos.app.hdmi1" data-native-input="HDMI_1" data-launch-label="Fire TV · Downloader (HDMI 1)">Switch to Fire TV &middot; Downloader (HDMI 1) &rarr;</a>
               <button class="action-pill focusable" data-row="3" id="btnRefreshNow">Refresh Live Feeds Now</button>
             </div>
           </div>
@@ -248,6 +256,6 @@
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=35"></script>
+  <script src="app.js?v=36"></script>
 </body>
 </html>

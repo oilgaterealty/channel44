@@ -4,6 +4,14 @@
   "aiNews": [
     {
       "source": "The Rundown AI",
+      "title": "The AI slowdown, round 2",
+      "summary": "PLUS: Talk to your AI with ChatGPT’s updated voices",
+      "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/33e99b67-3528-435e-a5e3-abbf8ddb939a/header-b2-lavender-mesh.png",
+      "url": "https://therundownai.beehiiv.com/p/the-ai-slowdown-round-2",
+      "publishedAt": "2026-12-01T11:00:00.000Z"
+    },
+    {
+      "source": "The Rundown AI",
       "title": "Encryption may be AI's next math target",
       "summary": "PLUS: Let Claude check and fix your code before it ships",
       "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/ce82f1ee-aeeb-45ec-ba2a-d7ca8c99230e/Cryptography_Breach__Cracked_Digital_Lock.png",
@@ -57,14 +65,6 @@
       "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/a2bb93b8-0709-4860-894e-87f1516dbbd4/c956b912-2ecb-4b3d-bb0b-5af81f610e0f.png",
       "url": "https://therundownai.beehiiv.com/p/anthropic-pulls-off-the-biggest-ipo-ever",
       "publishedAt": "2026-11-20T10:00:00.000Z"
-    },
-    {
-      "source": "The Rundown AI",
-      "title": "Google’s shipping spree continues with Neon",
-      "summary": "PLUS: Use AI to rework your LinkedIn profile",
-      "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/15033208-8b11-4382-8caf-cd5914c4a7c7/gemini4neon.png",
-      "url": "https://therundownai.beehiiv.com/p/google-shipping-spree-continues-with-neon",
-      "publishedAt": "2026-11-19T10:00:00.000Z"
     }
   ],
   "fleet": [
