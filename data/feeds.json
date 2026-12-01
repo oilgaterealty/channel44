@@ -1,5 +1,6 @@
 {
-  "updatedAt": "2026-11-30T14:38:58.430Z",
+  "version": "3.5",
+  "updatedAt": "2026-12-01T04:25:32.280Z",
   "aiNews": [
     {
       "source": "The Rundown AI",
@@ -64,6 +65,80 @@
       "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/15033208-8b11-4382-8caf-cd5914c4a7c7/gemini4neon.png",
       "url": "https://therundownai.beehiiv.com/p/google-shipping-spree-continues-with-neon",
       "publishedAt": "2026-11-19T10:00:00.000Z"
+    }
+  ],
+  "fleet": [
+    {
+      "id": "gemini-cli",
+      "name": "Gemini CLI",
+      "logo": "assets/logos/googlegemini.svg",
+      "version": "v0.71.1",
+      "publishedAt": "2026-11-24T03:50:24Z",
+      "summary": "Ships stable Gemini CLI runtime updates with MCP tool bridge stability fixes, faster streaming output, and session resume polish.",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.71.1"
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "logo": "assets/logos/claude.svg",
+      "version": "v2.1.333",
+      "publishedAt": "2026-11-30T22:30:49Z",
+      "summary": "Added REVIEW.md support to /code-review: local reviews now follow the root REVIEW.md on your repository's default branch.",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333"
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "logo": "assets/logos/opencode.svg",
+      "version": "v2.4.3",
+      "publishedAt": "2026-11-29T19:38:33.000Z",
+      "summary": "Automations in Desktop : Open Automations from the sidebar or Home to view scheduled and event-driven automations across your servers, see which session each one wakes, and pause, resume, or delete them.",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.3"
+    },
+    {
+      "id": "codex-cli",
+      "name": "Codex CLI",
+      "logo": "assets/logos/openai.svg",
+      "version": "v0.172.0",
+      "publishedAt": "2026-11-24T00:03:55Z",
+      "summary": "Follow thread links from search results and transcripts to open saved conversations and nested agents in the terminal.",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.172.0"
+    },
+    {
+      "id": "codebuff",
+      "name": "Freebuff / Codebuff",
+      "logo": "assets/logos/codebuff.png",
+      "version": "v1.0.688",
+      "publishedAt": "2026-05-24T20:18:18.000Z",
+      "summary": "Delivers Freebuff and Codebuff multi-agent terminal coding updates with faster parallel file edits and workspace context indexing.",
+      "url": "https://github.com/CodebuffAI/freebuff/releases/tag/v1.0.679"
+    },
+    {
+      "id": "kiro",
+      "name": "Kiro",
+      "logo": "assets/logos/kiro.ico",
+      "version": "v1.6.2",
+      "publishedAt": "2026-11-30T07:00:00.000Z",
+      "summary": "Memory Across Devices: This release lets your memories follow you to your other devices, lets you import and export them, and shows how often Kiro uses each one.",
+      "url": "https://kiro.dev/changelog/"
+    },
+    {
+      "id": "hermes",
+      "name": "Hermes",
+      "logo": "assets/logos/hermes.png",
+      "version": "v0.23.5",
+      "publishedAt": "2026-11-28T03:20:13Z",
+      "summary": "Patch release. This tag rolls up the ~338 PRs merged since v0.23.4 into a stable release for the GitHub release (CLI and installers), the Microsoft Store app, Docker and Hermes Cloud.",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.5"
+    },
+    {
+      "id": "grok-xai",
+      "name": "Grok / xAI",
+      "logo": "assets/logos/x.svg",
+      "version": "GROK-4.7",
+      "publishedAt": "2026-11-19T07:00:00.000Z",
+      "summary": "Grok 4.7 & Imagine 2.0: Retired legacy grok-build-0.1 and automatically routes image API requests to lower-cost grok-imagine-image-2.0-low.",
+      "url": "https://docs.x.ai/docs/release-notes"
     }
   ],
   "teams": [
@@ -141,56 +216,6 @@
         "webUrl": "https://www.amazon.com/gp/video/storefront"
       },
       "url": "https://www.espn.com/nba/game/_/gameId/401909450/76ers-hawks"
-    },
-    {
-      "team": "Ohio State Buckeyes",
-      "sport": "NCAAB",
-      "badge": "OSU",
-      "color": "#C8102E",
-      "selfAbbr": "OSU",
-      "oppAbbr": "MD",
-      "oppName": "Maryland",
-      "homeAway": "home",
-      "selfLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png",
-      "oppLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/120.png",
-      "title": "vs Maryland",
-      "fullTitle": "Maryland Terrapins at Ohio State Buckeyes",
-      "date": "2026-12-06T17:00Z",
-      "ts": 1796576400000,
-      "state": "pre",
-      "liveScore": null,
-      "network": "BTN",
-      "watch": {
-        "appId": "com.webos.app.browser",
-        "appLabel": "FOX Sports Live",
-        "webUrl": "https://www.foxsports.com/live"
-      },
-      "url": "https://www.espn.com/mens-college-basketball/game/_/gameId/401921881/maryland-ohio-state"
-    },
-    {
-      "team": "Ohio State Buckeyes",
-      "sport": "NCAAB",
-      "badge": "OSU",
-      "color": "#C8102E",
-      "selfAbbr": "OSU",
-      "oppAbbr": "ND",
-      "oppName": "Notre Dame",
-      "homeAway": "away",
-      "selfLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png",
-      "oppLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/87.png",
-      "title": "@ Notre Dame",
-      "fullTitle": "Ohio State Buckeyes at Notre Dame Fighting Irish",
-      "date": "2026-12-12T19:30Z",
-      "ts": 1797103800000,
-      "state": "pre",
-      "liveScore": null,
-      "network": "ACC Network",
-      "watch": {
-        "appId": "com.webos.app.browser",
-        "appLabel": "ACC Network",
-        "webUrl": "https://www.espn.com/mens-college-basketball/game/_/gameId/401916321/ohio-state-notre-dame"
-      },
-      "url": "https://www.espn.com/mens-college-basketball/game/_/gameId/401916321/ohio-state-notre-dame"
     },
     {
       "team": "Baltimore Ravens",
@@ -374,9 +399,9 @@
     },
     {
       "promotion": "LFA",
-      "title": "LFA 248 – Costa vs. Hartshorn",
-      "date": "2026-12-18T08:00:00.000Z",
-      "ts": 1797580800000,
+      "title": "LFA 248 - Costa vs. Hartshorn",
+      "date": "2026-12-18T15:00:00.000Z",
+      "ts": 1797606000000,
       "image": "https://www.lfa.com/wp-content/uploads/2026/10/LFA-248-Standard-Poster-Web.png",
       "network": "UFC Fight Pass / VICE TV",
       "watch": {
