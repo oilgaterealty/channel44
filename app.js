@@ -24,7 +24,7 @@
     { id: 'max', name: 'Max', logo: 'assets/logos/max.svg', invert: true, accent: 'rgba(130,80,255,0.55)', appId: 'com.wbd.stream', url: 'https://www.max.com/' },
     { id: 'prime', name: 'Prime Video', logo: 'assets/logos/primevideo.svg', invert: true, accent: 'rgba(0,168,225,0.55)', appId: 'amazon', url: 'https://www.amazon.com/gp/video/storefront' },
     { id: 'youtube', name: 'YouTube', logo: 'assets/logos/youtube.svg', accent: 'rgba(255,0,0,0.52)', appId: 'youtube.leanback.v4', url: 'https://www.youtube.com/tv' },
-    { id: 'spotify', name: 'Spotify', logo: 'assets/logos/spotify.svg', accent: 'rgba(30,215,96,0.52)', appId: 'spotify-beehive', url: 'https://open.spotify.com/' },
+    { id: 'spotify', name: 'Spotify', logo: 'assets/logos/spotify.svg', accent: 'rgba(30,215,96,0.52)', appId: 'com.webos.app.browser', url: 'https://open.spotify.com/' },
     { id: 'bia', name: 'BIA Academy', logo: 'assets/logos/bia.png', cls: 'logo-bia', accent: 'rgba(245,184,0,0.65)', appId: 'com.webos.app.browser', url: DEFAULT_BIA_URL },
     { id: 'lg', name: 'LG Channels', logo: 'assets/logos/lg.svg', accent: 'rgba(165,0,52,0.55)', appId: 'com.webos.app.lgchannels', url: 'https://www.lgchannels.com/' },
     { id: 'browser', name: 'Web Browser', logo: 'assets/logos/chrome.svg', accent: 'rgba(140,180,255,0.45)', appId: 'com.webos.app.browser', url: 'https://www.google.com/' },

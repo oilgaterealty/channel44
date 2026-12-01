@@ -11,7 +11,7 @@ const PORT = Number(process.env.C44_BRIDGE_PORT || 4444);
 
 const ALLOWED_APPS = new Set([
   'netflix', 'com.disney.disneyplus-prod', 'com.wbd.stream', 'amazon',
-  'youtube.leanback.v4', 'spotify-beehive', 'com.webos.app.lgchannels',
+  'youtube.leanback.v4', 'spotify-beehive', 'hulu', 'com.apple.appletv', 'com.tubitv.ott.tubi', 'com.plutotv.app', 'com.webos.app.lgchannels',
   'com.webos.app.hdmi1', 'com.webos.app.hdmi2', 'com.webos.app.hdmi3',
   'com.webos.app.browser', 'com.channel44.app'
 ]);
