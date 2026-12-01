@@ -1,6 +1,6 @@
 {
   "version": "3.5",
-  "updatedAt": "2026-12-01T04:25:32.280Z",
+  "updatedAt": "2026-12-01T06:14:09.270Z",
   "aiNews": [
     {
       "source": "The Rundown AI",
@@ -118,7 +118,7 @@
       "name": "Kiro",
       "logo": "assets/logos/kiro.ico",
       "version": "v1.6.2",
-      "publishedAt": "2026-11-30T07:00:00.000Z",
+      "publishedAt": "2026-11-30T00:00:00.000Z",
       "summary": "Memory Across Devices: This release lets your memories follow you to your other devices, lets you import and export them, and shows how often Kiro uses each one.",
       "url": "https://kiro.dev/changelog/"
     },
@@ -136,7 +136,7 @@
       "name": "Grok / xAI",
       "logo": "assets/logos/x.svg",
       "version": "GROK-4.7",
-      "publishedAt": "2026-11-19T07:00:00.000Z",
+      "publishedAt": "2026-11-19T00:00:00.000Z",
       "summary": "Grok 4.7 & Imagine 2.0: Retired legacy grok-build-0.1 and automatically routes image API requests to lower-cost grok-imagine-image-2.0-low.",
       "url": "https://docs.x.ai/docs/release-notes"
     }
@@ -400,8 +400,8 @@
     {
       "promotion": "LFA",
       "title": "LFA 248 - Costa vs. Hartshorn",
-      "date": "2026-12-18T15:00:00.000Z",
-      "ts": 1797606000000,
+      "date": "2026-12-18T08:00:00.000Z",
+      "ts": 1797580800000,
       "image": "https://www.lfa.com/wp-content/uploads/2026/10/LFA-248-Standard-Poster-Web.png",
       "network": "UFC Fight Pass / VICE TV",
       "watch": {
