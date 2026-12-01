@@ -118,31 +118,6 @@
       "url": "https://www.espn.com/nba/game/_/gameId/401910077/nuggets-76ers"
     },
     {
-      "team": "Ohio State Buckeyes",
-      "sport": "NCAAB",
-      "badge": "OSU",
-      "color": "#C8102E",
-      "selfAbbr": "OSU",
-      "oppAbbr": "NEB",
-      "oppName": "Nebraska",
-      "homeAway": "away",
-      "selfLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png",
-      "oppLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/158.png",
-      "title": "@ Nebraska",
-      "fullTitle": "Ohio State Buckeyes at Nebraska Cornhuskers",
-      "date": "2026-12-03T01:30Z",
-      "ts": 1796261400000,
-      "state": "pre",
-      "liveScore": null,
-      "network": "BTN",
-      "watch": {
-        "appId": "com.webos.app.browser",
-        "appLabel": "FOX Sports Live",
-        "webUrl": "https://www.foxsports.com/live"
-      },
-      "url": "https://www.espn.com/mens-college-basketball/game/_/gameId/401921878/ohio-state-nebraska"
-    },
-    {
       "team": "Philadelphia 76ers",
       "sport": "NBA",
       "badge": "PHI",
@@ -291,6 +266,31 @@
         "webUrl": "https://www.paramountplus.com/live-tv/"
       },
       "url": "https://www.espn.com/nfl/game/_/gameId/401873149/browns-ravens"
+    },
+    {
+      "team": "Ohio State Buckeyes",
+      "sport": "NCAAF",
+      "badge": "OSU",
+      "color": "#C8102E",
+      "selfAbbr": "OSU",
+      "oppAbbr": "MICH",
+      "oppName": "Michigan",
+      "homeAway": "home",
+      "selfLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png",
+      "oppLogo": "https://a.espncdn.com/i/teamlogos/ncaa/500/130.png",
+      "title": "vs Michigan",
+      "fullTitle": "Michigan Wolverines at Ohio State Buckeyes",
+      "date": "2026-11-28T17:00Z",
+      "ts": 1795885200000,
+      "state": "post",
+      "liveScore": "OSU 45 - 0 MICH (FINAL)",
+      "network": "Fox",
+      "watch": {
+        "appId": "com.webos.app.browser",
+        "appLabel": "FOX Sports Live",
+        "webUrl": "https://www.foxsports.com/live"
+      },
+      "url": "https://www.espn.com/college-football/game/_/gameId/401858540/michigan-ohio-state"
     }
   ],
   "fights": [
@@ -378,7 +378,7 @@
       "date": "2026-12-18T08:00:00.000Z",
       "ts": 1797580800000,
       "image": "https://www.lfa.com/wp-content/uploads/2026/10/LFA-248-Standard-Poster-Web.png",
-      "network": "VICE TV / FloCombat / UFC Fight Pass",
+      "network": "UFC Fight Pass / VICE TV",
       "watch": {
         "appId": "com.webos.app.browser",
         "appLabel": "UFC Fight Pass",
@@ -443,14 +443,9 @@
       "count": 3
     },
     {
-      "label": "Ohio State CFB",
+      "label": "Ohio State Football",
       "ok": true,
-      "count": 0
-    },
-    {
-      "label": "Ohio State MBB",
-      "ok": true,
-      "count": 3
+      "count": 1
     },
     {
       "label": "UFC",
@@ -486,6 +481,11 @@
       "label": "Major Boxing",
       "ok": true,
       "count": 0
+    },
+    {
+      "label": "8-Agent Fleet",
+      "ok": true,
+      "count": 8
     }
   ]
 }

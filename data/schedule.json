@@ -1,0 +1,277 @@
+{
+  "version": "3.5",
+  "timezone": "America/Phoenix",
+  "homeAndKids": {
+    "label": "Home & Kids · UP NEXT",
+    "events": [
+      {
+        "id": "mwf-morning-prep",
+        "days": [
+          1,
+          3,
+          5
+        ],
+        "start": "07:15",
+        "end": "08:00",
+        "displayTime": "7:15 – 8:00 AM",
+        "title": "Kids Morning Routine & Breakfast",
+        "cue": "MORNING",
+        "icon": "☀️"
+      },
+      {
+        "id": "tth-school-dropoff",
+        "days": [
+          2,
+          4
+        ],
+        "start": "07:35",
+        "end": "08:15",
+        "displayTime": "Back by 8:15 AM",
+        "title": "School Drop-Off · Back Home by 8:15 AM",
+        "cue": "SCHOOL RUN",
+        "icon": "🚗"
+      },
+      {
+        "id": "lunch-fuel",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": "11:15",
+        "end": "12:00",
+        "displayTime": "11:15 – 12:00 PM",
+        "title": "Lunch & Midday Fuel Break",
+        "cue": "LUNCH FUEL",
+        "icon": "🍽️"
+      },
+      {
+        "id": "afternoon-fuel",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": "14:00",
+        "end": "14:30",
+        "displayTime": "2:00 – 2:30 PM",
+        "title": "Afternoon Fuel & Reset Break",
+        "cue": "FUEL BREAK",
+        "icon": "⚡"
+      },
+      {
+        "id": "kids-pickup",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": "15:50",
+        "end": "16:25",
+        "displayTime": "3:50 PM",
+        "title": "Kids School Pickup & Snack",
+        "cue": "PICKUP",
+        "icon": "🎒"
+      },
+      {
+        "id": "mwf-sc",
+        "days": [
+          1,
+          3,
+          5
+        ],
+        "start": "17:30",
+        "end": "18:15",
+        "displayTime": "5:30 PM · M/W/F",
+        "title": "Strength & Conditioning (S&C)",
+        "cue": "S&C",
+        "icon": "🏋️"
+      },
+      {
+        "id": "muay-thai",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": "18:15",
+        "end": "20:00",
+        "displayTime": "6:15 – 8:00 PM",
+        "title": "Muay Thai · Sunshine's Gym",
+        "cue": "MUAY THAI",
+        "icon": "🥊"
+      },
+      {
+        "id": "evening-homelab",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "start": "20:15",
+        "end": "21:30",
+        "displayTime": "8:15 – 9:30 PM",
+        "title": "Family Dinner, Kids Wind-Down & Home Lab",
+        "cue": "HOME LAB",
+        "icon": "🏠"
+      },
+      {
+        "id": "wknd-morning",
+        "days": [
+          0,
+          6
+        ],
+        "start": "09:00",
+        "end": "11:30",
+        "displayTime": "9:00 – 11:30 AM",
+        "title": "Weekend Family Breakfast & Home Lab Projects",
+        "cue": "FAMILY",
+        "icon": "🏡"
+      },
+      {
+        "id": "wknd-lunch",
+        "days": [
+          0,
+          6
+        ],
+        "start": "12:00",
+        "end": "13:15",
+        "displayTime": "12:00 – 1:15 PM",
+        "title": "Weekend Lunch & Fuel",
+        "cue": "LUNCH",
+        "icon": "🍽️"
+      },
+      {
+        "id": "wknd-afternoon",
+        "days": [
+          0,
+          6
+        ],
+        "start": "15:00",
+        "end": "17:30",
+        "displayTime": "3:00 – 5:30 PM",
+        "title": "Kids Activities, Game Day & Recovery",
+        "cue": "GAME DAY",
+        "icon": "🏈"
+      }
+    ]
+  },
+  "oilgateRealty": {
+    "label": "Oilgate Realty",
+    "windows": {
+      "mwf": "8:00 AM – 4:10 PM",
+      "tth": "8:15 AM – 3:50 PM"
+    },
+    "blocks": [
+      {
+        "id": "tony-morning-ops",
+        "days": [
+          1,
+          3,
+          5
+        ],
+        "start": "08:00",
+        "end": "09:30",
+        "displayTime": "8:00 – 9:30 AM",
+        "title": "STR Ops, Guest Comms & Iron Legion Check",
+        "owner": "Tony · Pepper"
+      },
+      {
+        "id": "tony-morning-ops-tth",
+        "days": [
+          2,
+          4
+        ],
+        "start": "08:15",
+        "end": "09:30",
+        "displayTime": "8:15 – 9:30 AM",
+        "title": "STR Ops, Guest Comms & Iron Legion Check",
+        "owner": "Tony · Pepper"
+      },
+      {
+        "id": "tony-acquisitions",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": "09:30",
+        "end": "11:15",
+        "displayTime": "9:30 – 11:15 AM",
+        "title": "Acquisitions & Deal Underwriting Block",
+        "owner": "Tony · Erwin"
+      },
+      {
+        "id": "tony-rehab-leasing",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": "12:00",
+        "end": "14:00",
+        "displayTime": "12:00 – 2:00 PM",
+        "title": "Rehab, Leasing & Property Follow-Through",
+        "owner": "Chip & Jo · Benson"
+      },
+      {
+        "id": "tony-refi-closeout-mwf",
+        "days": [
+          1,
+          3,
+          5
+        ],
+        "start": "14:30",
+        "end": "16:10",
+        "displayTime": "2:30 – 4:10 PM",
+        "title": "Refi, Portfolio Ledger & EOD Closeout",
+        "owner": "Marty · Mr. Krabs"
+      },
+      {
+        "id": "tony-refi-closeout-tth",
+        "days": [
+          2,
+          4
+        ],
+        "start": "14:30",
+        "end": "15:50",
+        "displayTime": "2:30 – 3:50 PM",
+        "title": "Refi, Portfolio Ledger & Pre-Pickup Wrap",
+        "owner": "Marty · Mr. Krabs"
+      }
+    ],
+    "queue": [
+      {
+        "id": "q-charlotte",
+        "title": "2327 Charlotte St — Plan 1A/1B buyer-seller package & proforma sync",
+        "tag": "ACQUISITIONS"
+      },
+      {
+        "id": "q-reconciliation",
+        "title": "Monthly Property Reconciliation — Rent, mortgages & owner-paid utilities",
+        "tag": "PORTFOLIO"
+      },
+      {
+        "id": "q-akron-str",
+        "title": "Akron Vacation Rentals — Turnovers, dynamic pricing & guest check-ins",
+        "tag": "STR OPS"
+      }
+    ]
+  }
+}

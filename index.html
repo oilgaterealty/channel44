@@ -3,125 +3,251 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Channel44 &middot; 23 Home Lab</title>
+  <title>Channel44 · V3.5 Smoked-Glass TV OS</title>
   <link rel="icon" href="assets/c44-glass-mark.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=glass21" />
+  <link rel="stylesheet" href="styles.css?v=35" />
 </head>
-<body>
+<body data-version="3.5">
   <div class="ambient-stage" aria-hidden="true">
-    <div class="ambient-bg"></div>
+    <div class="ambient-wallpaper"></div>
+    <div class="ambient-vignette"></div>
     <div class="ambient-glow"></div>
-    <div class="ambient-grain"></div>
   </div>
 
   <header class="topbar">
-    <div class="brand-lockup">
-      <div class="brand-glass-badge">
-        <img src="assets/c44-glass-mark.webp" alt="Channel44" class="brand-mark" />
-      </div>
-      <div class="brand-copy">
-        <div class="brand-title">CHANNEL<span>44</span></div>
-        <div class="brand-sub">23 HOME LAB</div>
-      </div>
+    <div class="brand-wordmark-wrap">
+      <img src="assets/channel44-wordmark-alpha.webp" onerror="this.onerror=null;this.src='assets/channel44-wordmark.svg';" alt="CHANNEL44" class="brand-wordmark" />
     </div>
 
+    <nav class="tab-segmented" role="tablist" aria-label="Channel44 OS Sections">
+      <button class="seg-tab focusable is-active" role="tab" aria-selected="true" data-tab="overview" data-row="0">Overview</button>
+      <button class="seg-tab focusable" role="tab" aria-selected="false" data-tab="apps" data-row="0">Apps</button>
+      <button class="seg-tab focusable" role="tab" aria-selected="false" data-tab="sports" data-row="0">Sports</button>
+      <button class="seg-tab focusable" role="tab" aria-selected="false" data-tab="ai-updates" data-row="0">AI Updates</button>
+      <button class="seg-tab focusable" role="tab" aria-selected="false" data-tab="ai-usage" data-row="0">AI Usage</button>
+      <button class="seg-tab focusable" role="tab" aria-selected="false" data-tab="homelab" data-row="0">Home Lab</button>
+    </nav>
+
     <div class="topbar-status">
-      <div class="glass-pill weather-pill" id="weatherPill">Chandler &middot; --&deg;F</div>
-      <div class="glass-pill clock-pill">
-        <span id="clockTime">--:--</span>
-        <span class="clock-tz" id="clockDate">AZ</span>
+      <button class="status-pill tesla-pill focusable" data-row="0" id="btnTeslaTop" title="Tesla Status">
+        <img src="assets/logos/tesla.svg" alt="Tesla" class="tesla-top-icon" />
+        <span id="topTeslaPct">--%</span>
+      </button>
+
+      <div class="status-pill city-pill" title="Chandler, Arizona (America/Phoenix)">
+        <span class="city-code">CHANDLER</span>
+        <span class="city-temp" id="tempChandler">--&deg;F</span>
+        <span class="city-sep">&middot;</span>
+        <span class="city-clock" id="clockAz">--:--</span>
+        <span class="city-tz">AZ</span>
       </div>
-      <button class="glass-btn focusable" data-row="0" id="btnSettings">Settings</button>
+
+      <div class="status-pill city-pill" title="Akron, Ohio (America/New_York)">
+        <span class="city-code">AKRON</span>
+        <span class="city-temp" id="tempAkron">--&deg;F</span>
+        <span class="city-sep">&middot;</span>
+        <span class="city-clock" id="clockEt">--:--</span>
+        <span class="city-tz">ET</span>
+      </div>
+
+      <button class="status-pill fullscreen-btn focusable" data-row="0" id="btnFullscreen" title="Toggle Fullscreen (F)">
+        <span aria-hidden="true">&#x26F6;</span>
+        <span>Fullscreen</span>
+      </button>
     </div>
   </header>
 
-  <main class="tv-viewport" id="tvMain">
-    <section class="hero-shelf" id="heroShelf">
-      <div class="hero-card glass-panel">
-        <div class="hero-backdrop" id="heroBackdrop"></div>
-        <div class="hero-content">
-          <div class="hero-eyebrow" id="heroEyebrow">THE RUNDOWN AI &middot; SPOTLIGHT</div>
-          <h1 class="hero-title" id="heroTitle">Loading your live feeds&hellip;</h1>
-          <p class="hero-desc" id="heroDesc">The Rundown AI, Ravens, 76ers, Ohio State, and live fight cards &mdash; all in one smoked-glass TV stage.</p>
-          <div class="hero-meta" id="heroMeta"></div>
-          <div class="hero-actions">
-            <button class="glass-btn primary-gold focusable" data-row="1" id="heroPrimaryBtn">Open Spotlight</button>
-            <button class="glass-btn focusable" data-row="1" id="heroNextBtn">Next Highlight</button>
+  <section class="usage-strip" aria-label="Model Lab Ranked Usage Left">
+    <div class="usage-strip-label">USAGE LEFT</div>
+    <div class="usage-strip-items" id="usageStripItems"></div>
+    <button class="hdmi-strip-btn focusable" data-row="1" id="btnHdmiStrip">
+      <img src="assets/logos/downloader.svg" alt="" class="hdmi-strip-icon" />
+      <span>Fire TV &middot; Downloader (HDMI 1) &rarr;</span>
+    </button>
+  </section>
+
+  <main class="os-stage" id="osStage">
+    <section class="tab-panel is-active" id="panel-overview" role="tabpanel">
+      <div class="overview-grid">
+        <div class="overview-top-band">
+          <div class="glass-card schedule-card">
+            <div class="card-bar">
+              <div class="card-bar-title"><span class="live-dot"></span><span>Up Next &middot; Live Schedule</span></div>
+              <span class="card-bar-meta" id="scheduleDayMeta">LIVE AZ</span>
+            </div>
+            <div class="schedule-columns">
+              <div class="sched-col">
+                <div class="sched-col-head"><span class="sched-col-title" id="homeColTitle">Home &amp; Kids &middot; UP NEXT</span></div>
+                <div class="sched-list" id="homeSchedList"></div>
+              </div>
+              <div class="sched-col realty-col">
+                <div class="sched-col-head">
+                  <span class="sched-col-title" id="realtyColTitle">Oilgate Realty</span>
+                  <span class="sched-window-chip" id="realtyWindowChip">8:00&ndash;4:10 M/W/F &middot; 8:15&ndash;3:50 T/TH</span>
+                </div>
+                <div class="sched-list" id="realtySchedList"></div>
+              </div>
+            </div>
+          </div>
+          <div class="quad-grid" id="overviewQuad"></div>
+        </div>
+
+        <div class="dock-band" id="overviewDock" aria-label="App Dock"></div>
+
+        <div class="overview-bottom-band">
+          <div class="glass-card bottom-pair-card">
+            <div class="card-bar">
+              <div class="card-bar-title">Latest Fleet Updates</div>
+              <button class="link-chip focusable" data-row="4" data-goto-tab="ai-updates">All 8 Agents &rarr;</button>
+            </div>
+            <div class="pair-rows" id="overviewFleetRows"></div>
+          </div>
+          <div class="glass-card bottom-pair-card">
+            <div class="card-bar">
+              <div class="card-bar-title">Fight Radar</div>
+              <button class="link-chip focusable" data-row="4" data-goto-tab="sports">Full Fight Card &rarr;</button>
+            </div>
+            <div class="pair-rows" id="overviewFightRows"></div>
           </div>
         </div>
-        <div class="hero-visual">
-          <div class="hero-studio-frame" id="heroFrame">
-            <img src="assets/c44-glass-hero.webp" alt="Channel44 Spotlight" id="heroArtImg" />
-            <div class="hero-matchup-stage" id="heroMatchup" hidden></div>
-            <div class="hero-studio-gloss"></div>
+      </div>
+    </section>
+    <section class="tab-panel" id="panel-apps" role="tabpanel" hidden>
+      <div class="apps-tab-stage">
+        <div class="apps-tab-grid" id="appsFullGrid"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-sports" role="tabpanel" hidden>
+      <div class="two-col-stage">
+        <div class="glass-card full-col-card">
+          <div class="card-bar">
+            <div class="card-bar-title">My Teams &middot; Ravens &middot; 76ers &middot; Ohio State Football</div>
+            <span class="card-bar-meta" id="sportsUpdatedMeta">ESPN LIVE</span>
           </div>
+          <div class="sports-list-grid" id="sportsTeamsGrid"></div>
+        </div>
+        <div class="glass-card full-col-card">
+          <div class="card-bar">
+            <div class="card-bar-title">Upcoming Fights &middot; UFC &middot; BKFC &middot; BKB &middot; LFA &middot; Boxing</div>
+            <span class="card-bar-meta">WATCH DIRECT</span>
+          </div>
+          <div class="sports-list-grid" id="sportsFightsGrid"></div>
         </div>
       </div>
     </section>
 
-    <section class="shelf" data-shelf="apps">
-      <div class="shelf-head">
-        <h2>Apps &amp; Inputs</h2>
+    <section class="tab-panel" id="panel-ai-updates" role="tabpanel" hidden>
+      <div class="ai-updates-stage">
+        <div class="glass-card full-col-card">
+          <div class="card-bar">
+            <div class="card-bar-title">8-Agent Fleet Releases</div>
+            <span class="card-bar-meta">GITHUB &amp; CHANGELOG SYNC</span>
+          </div>
+          <div class="fleet-eight-grid" id="fleetEightGrid"></div>
+        </div>
+        <div class="glass-card full-col-card">
+          <div class="card-bar">
+            <div class="card-bar-title">The Rundown AI</div>
+            <span class="card-bar-meta">LATEST STORIES</span>
+          </div>
+          <div class="rundown-list" id="rundownFullList"></div>
+        </div>
       </div>
-      <div class="shelf-rail apps-rail" id="appsRail"></div>
     </section>
 
-    <section class="shelf" data-shelf="ai">
-      <div class="shelf-head">
-        <h2>The Rundown AI</h2>
+    <section class="tab-panel" id="panel-ai-usage" role="tabpanel" hidden>
+      <div class="usage-tab-stage">
+        <div class="big-four-grid" id="bigFourGrid"></div>
       </div>
-      <div class="shelf-rail media-rail" id="aiRail"></div>
     </section>
 
-    <section class="shelf" data-shelf="teams">
-      <div class="shelf-head">
-        <h2>My Teams</h2>
-      </div>
-      <div class="shelf-rail teams-rail" id="teamsRail"></div>
-    </section>
+    <section class="tab-panel" id="panel-homelab" role="tabpanel" hidden>
+      <div class="homelab-stage">
+        <div class="glass-card lab-panel">
+          <div class="card-bar">
+            <div class="card-bar-title">Tesla Telemetry</div>
+            <span class="card-bar-meta" id="teslaStatusBadge">STANDBY</span>
+          </div>
+          <div class="tesla-hero-box">
+            <img src="assets/logos/tesla.svg" alt="Tesla" class="tesla-hero-logo" />
+            <div class="tesla-metrics">
+              <div class="tesla-big-pct" id="labTeslaPct">--%</div>
+              <div class="tesla-sub" id="labTeslaSub">Connect Home Assistant or TeslaMate JSON endpoint on the right to stream live state of charge, range, and climate.</div>
+            </div>
+          </div>
+        </div>
 
-    <section class="shelf" data-shelf="fights">
-      <div class="shelf-head">
-        <h2>Upcoming Fights</h2>
-      </div>
-      <div class="shelf-rail fights-rail" id="fightsRail"></div>
-    </section>
+        <div class="glass-card lab-panel">
+          <div class="card-bar">
+            <div class="card-bar-title">Dual-City Weather &amp; Clocks</div>
+            <span class="card-bar-meta">OPEN-METEO LIVE</span>
+          </div>
+          <div class="dual-weather-grid">
+            <div class="city-weather-box">
+              <div class="cw-city">CHANDLER, AZ</div>
+              <div class="cw-coords">33.3210, -111.9475 &middot; America/Phoenix</div>
+              <div class="cw-temp" id="labTempChandler">--&deg;F</div>
+              <div class="cw-detail" id="labDetailChandler">Fetching live conditions&hellip;</div>
+              <div class="cw-clock" id="labClockAz">--:--</div>
+            </div>
+            <div class="city-weather-box">
+              <div class="cw-city">AKRON, OH</div>
+              <div class="cw-coords">41.0912, -81.5318 &middot; America/New_York</div>
+              <div class="cw-temp" id="labTempAkron">--&deg;F</div>
+              <div class="cw-detail" id="labDetailAkron">Fetching live conditions&hellip;</div>
+              <div class="cw-clock" id="labClockEt">--:--</div>
+            </div>
+          </div>
+        </div>
 
-    <section class="shelf" data-shelf="homelab">
-      <div class="shelf-head">
-        <h2>23 Home Lab</h2>
+        <div class="glass-card lab-panel">
+          <div class="card-bar">
+            <div class="card-bar-title">23 Home Lab &middot; 86&Prime; LG webOS Stage</div>
+            <span class="card-bar-meta">86UR8000AUA</span>
+          </div>
+          <div class="tv-hardware-box">
+            <div class="hw-row"><span>Primary Screen</span><strong>86&Prime; LG UR8000AUA &middot; Zero-Scroll 100vh V3.5</strong></div>
+            <div class="hw-row"><span>Audio Output</span><strong>LG Sound Bar &middot; HDMI 3 (ARC)</strong></div>
+            <div class="hw-row"><span>Fire TV Stick / Downloader</span><strong>HDMI 1 (com.webos.app.hdmi1)</strong></div>
+            <div class="hw-actions">
+              <button class="action-pill gold focusable" data-row="3" id="btnLabHdmi1">Switch to Fire TV &middot; Downloader (HDMI 1) &rarr;</button>
+              <button class="action-pill focusable" data-row="3" id="btnRefreshNow">Refresh Live Feeds Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card lab-panel">
+          <div class="card-bar">
+            <div class="card-bar-title">Live Data URL Hooks</div>
+            <span class="card-bar-meta">LOCALSTORAGE SYNC</span>
+          </div>
+          <form class="hooks-form" id="hooksForm">
+            <label class="hook-field">
+              <span>Home Assistant / Tesla JSON URL</span>
+              <input id="inputHomeUrl" type="url" placeholder="http://192.168.68.x:8123/local/channel44-home.json" />
+            </label>
+            <label class="hook-field">
+              <span>Model Lab AI Usage JSON URL (Gemini, Claude, Codex, Grokbot %)</span>
+              <input id="inputUsageUrl" type="url" placeholder="http://192.168.68.x:4321/usage.json" />
+            </label>
+            <label class="hook-field">
+              <span>Live Schedule JSON Override URL (defaults to data/schedule.json)</span>
+              <input id="inputScheduleUrl" type="url" placeholder="data/schedule.json" />
+            </label>
+            <div class="hook-actions">
+              <button type="submit" class="action-pill gold focusable" data-row="4">Save &amp; Sync Hooks</button>
+            </div>
+          </form>
+        </div>
       </div>
-      <div class="shelf-rail homelab-rail" id="homelabRail"></div>
     </section>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <div class="modal-overlay" id="settingsModal" hidden>
-    <div class="modal-card glass-panel">
-      <div class="modal-head">
-        <h3>Channel44 Settings</h3>
-        <button class="glass-btn focusable" id="closeSettings">Close</button>
-      </div>
-      <div class="modal-body">
-        <label class="field">
-          <span>BIA Academy URL</span>
-          <input id="inputBiaUrl" type="url" placeholder="https://..." />
-        </label>
-        <label class="field">
-          <span>Home Assistant / Tesla JSON URL (optional)</span>
-          <input id="inputHomeUrl" type="url" placeholder="http://192.168.68.x:8123/local/channel44-home.json" />
-        </label>
-      </div>
-      <div class="modal-foot">
-        <button class="glass-btn primary-gold focusable" id="saveSettings">Save Settings</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="app.js?v=glass21"></script>
+  <script src="app.js?v=35"></script>
 </body>
 </html>
