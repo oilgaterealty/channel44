@@ -3,19 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Channel44 — 23 Home Lab</title>
+  <title>Home Display</title>
   <link rel="icon" href="assets/c44-mark-alpha.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=37" />
+  <link rel="stylesheet" href="styles.css?v=39" />
 </head>
-<body data-version="3.7">
+<body data-version="3.9">
   <div class="wall-bg" aria-hidden="true"></div>
   <div class="app-shell">
     <header class="topbar">
-      <button class="brand focusable" id="brandHome" title="Channel44 Overview">
-        <img src="assets/channel44-wordmark-alpha.webp" alt="Channel44" />
+      <button class="brand focusable" id="brandHome" title="Home Display Overview">
+        <span class="brand-emblem">HD</span>
+        <span class="brand-word"><span class="w-silver">HOME</span><span class="w-gold">DISPLAY</span></span>
       </button>
       <nav class="tab-bar" role="tablist">
         <button class="tab-item active focusable" data-tab="overview">Overview</button>
@@ -26,6 +27,7 @@
         <button class="tab-item focusable" data-tab="homelab">Home Lab</button>
       </nav>
       <div class="status-cluster">
+        <div class="stat-pill" id="lgBridgePill" title="86&Prime; LG webOS Native App Bridge"><span class="tv-dot" id="lgBridgeDot"></span><span id="lgBridgeText">LG TV</span></div>
         <button class="stat-pill clickable focusable" id="topLabBtn" title="Tesla"><img src="assets/logos/tesla.svg" alt="Tesla" /><span id="topTeslaPct">--%</span></button>
         <div class="stat-pill"><span class="tag-gold">CHANDLER</span><span id="azTemp">--&deg;F</span><span class="sep">|</span><span id="azTime">--:--</span></div>
         <div class="stat-pill"><span class="tag-gold">AKRON</span><span id="ohTemp">--&deg;F</span><span class="sep">|</span><span id="ohTime">--:--</span></div>
@@ -105,6 +107,6 @@
     </main>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=37"></script>
+  <script src="app.js?v=39"></script>
 </body>
 </html>

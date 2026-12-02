@@ -227,31 +227,32 @@
     $('schedStatusBadge').textContent = inWin ? 'WORK BLOCK ACTIVE' : 'NEXT UP QUEUED';
 
     var homeRows = [];
-    var realtyBlocks = [];
-    var realtyQueue = [];
+    var realtyRows = [];
 
     if (SCHEDULE && SCHEDULE.homeAndKids && Array.isArray(SCHEDULE.homeAndKids.events)) {
-      var upH = upcomingFromPool(SCHEDULE.homeAndKids.events, az.dow, az.mins, 4);
+      var upH = upcomingFromPool(SCHEDULE.homeAndKids.events, az.dow, az.mins, 5);
       homeRows = upH.map(function (ev, idx) {
-        var tLabel = (ev.offset > 0 ? ev.dayName + ' ' : '') + (ev.displayTime || ev.start || '');
-        return { time: (ev.icon ? ev.icon + ' ' : '') + tLabel.split('\u2013')[0].trim(), title: ev.title, active: ev.isNow || idx === 0 };
+        var tLabel = (ev.offset > 0 ? ev.dayName + ' ' : '') + String(ev.displayTime || ev.start || '').split('\u2013')[0].trim();
+        return { time: (ev.icon ? ev.icon + ' ' : '') + tLabel, title: ev.title, cls: (ev.isNow || idx === 0) ? 'next-active' : '', badgeCls: '' };
       });
     } else if (SCHEDULE && Array.isArray(SCHEDULE.homeUpNext)) {
-      homeRows = SCHEDULE.homeUpNext.slice(0, 4).map(function (it, idx) {
-        return { time: (it.icon ? it.icon + ' ' : '') + (it.time || ''), title: it.title, active: idx === 0 };
+      homeRows = SCHEDULE.homeUpNext.slice(0, 5).map(function (it, idx) {
+        return { time: (it.icon ? it.icon + ' ' : '') + (it.time || ''), title: it.title, cls: idx === 0 ? 'next-active' : '', badgeCls: '' };
       });
     }
 
     if (SCHEDULE && SCHEDULE.oilgateRealty && Array.isArray(SCHEDULE.oilgateRealty.blocks)) {
-      var upB = upcomingFromPool(SCHEDULE.oilgateRealty.blocks, az.dow, az.mins, 2);
-      realtyBlocks = upB.map(function (b, idx) {
+      var upB = upcomingFromPool(SCHEDULE.oilgateRealty.blocks, az.dow, az.mins, 3);
+      for (var i = 0; i < upB.length; i++) {
+        var b = upB[i];
         var slot = (b.offset > 0 ? b.dayName + ' ' : '') + String(b.displayTime || b.start || '').replace(' AM', '').replace(' PM', '');
-        return { slot: slot, title: b.title, active: b.isNow || idx === 0 };
-      });
-      realtyQueue = (SCHEDULE.oilgateRealty.queue || []).slice(0, 2).map(function (q) { return typeof q === 'string' ? q : q.title; });
-    } else if (SCHEDULE && SCHEDULE.oilgateRealty) {
-      realtyBlocks = (SCHEDULE.oilgateRealty.scheduledBlocks || []).slice(0, 2).map(function (b, idx) { return { slot: b.slot, title: b.title, active: idx === 0 }; });
-      realtyQueue = (SCHEDULE.oilgateRealty.generalQueue || []).slice(0, 2);
+        realtyRows.push({ time: slot, title: b.title, cls: (b.isNow || i === 0) ? 'next-active' : '', badgeCls: 'blue' });
+      }
+      var qPool = SCHEDULE.oilgateRealty.queue || [];
+      for (var k = 0; k < qPool.length && realtyRows.length < 5; k++) {
+        var q = qPool[k];
+        realtyRows.push({ time: (q && q.tag) ? q.tag : 'QUEUE', title: typeof q === 'string' ? q : q.title, cls: '', badgeCls: 'queue-tag' });
+      }
     }
 
     $('ovScheduleGrid').innerHTML =
@@ -259,19 +260,15 @@
         '<div class="sc-head"><span class="sc-title">Home &amp; Kids</span><span class="sc-sub">UP NEXT</span></div>' +
         '<div class="sc-list">' +
           homeRows.map(function (r) {
-            return '<div class="sc-row ' + (r.active ? 'next-active' : '') + '"><span class="sc-time">' + esc(r.time) + '</span><span class="sc-text" title="' + esc(r.title) + '">' + esc(r.title) + '</span></div>';
+            return '<div class="sc-row ' + r.cls + '"><span class="sc-time ' + r.badgeCls + '">' + esc(r.time) + '</span><span class="sc-text" title="' + esc(r.title) + '">' + esc(r.title) + '</span></div>';
           }).join('') +
         '</div>' +
       '</div>' +
       '<div class="sched-col">' +
         '<div class="sc-head"><span class="sc-title">Oilgate Realty</span><span class="sc-sub">' + (isTueThu ? '8:15\u20133:50 T/TH' : '8:00\u20134:10 M/W/F') + '</span></div>' +
         '<div class="sc-list">' +
-          realtyBlocks.map(function (b) {
-            return '<div class="sc-row ' + (b.active ? 'next-active' : '') + '"><span class="sc-time blue">' + esc(b.slot) + '</span><span class="sc-text" title="' + esc(b.title) + '">' + esc(b.title) + '</span></div>';
-          }).join('') +
-          (realtyQueue.length ? '<div class="sc-divider">Queue</div>' : '') +
-          realtyQueue.map(function (q) {
-            return '<div class="sc-row"><span class="sc-time blue">NEXT</span><span class="sc-text" title="' + esc(q) + '">' + esc(q) + '</span></div>';
+          realtyRows.map(function (r) {
+            return '<div class="sc-row ' + r.cls + '"><span class="sc-time ' + r.badgeCls + '">' + esc(r.time) + '</span><span class="sc-text" title="' + esc(r.title) + '">' + esc(r.title) + '</span></div>';
           }).join('') +
         '</div>' +
       '</div>';
@@ -366,28 +363,44 @@
     var cd2 = g2 ? countdown(g2.ts, g2.state) : null;
     var cdf = f1 ? countdown(f1.ts, 'pre') : null;
 
-    var quadHtml = '';
-    if (g1) {
-      quadHtml += '<a class="q-tile focusable" data-native-app="' + esc(w1.appId) + '" data-label="' + esc(g1.team) + '" href="' + esc(w1.url) + '">' +
-        '<div class="cc-head"><span class="cc-kicker">' + esc(g1.sport) + '</span><span class="cc-pill ' + (cd1.live ? 'live' : '') + '">' + esc(cd1.text) + '</span></div>' +
-        '<div class="q-main"><div class="q-logos">' + (g1.selfLogo ? '<img src="' + esc(g1.selfLogo) + '" class="t" alt="" />' : '') + '<span style="font-size:10px;font-weight:900;color:var(--gold)">' + (g1.homeAway === 'away' ? '@' : 'VS') + '</span>' + (g1.oppLogo ? '<img src="' + esc(g1.oppLogo) + '" class="t" alt="" />' : '') + '</div>' +
-        '<div style="min-width:0"><div class="q-title">' + esc(g1.badge) + ' ' + esc(g1.title) + '</div><div class="q-sub">' + esc(w1.label) + '</div></div></div></a>';
+    function buildGameQuad(g, w, cd) {
+      if (!g) return '';
+      var selfNick = String(orVal(g.team, '')).split(' ').pop();
+      var oppNick = orVal(g.oppName, g.oppAbbr);
+      return '<a class="q-tile focusable" data-native-app="' + esc(w.appId) + '" data-label="' + esc(g.team) + '" href="' + esc(w.url) + '">' +
+        '<div class="cc-head"><span class="cc-kicker">' + esc(g.sport) + ' &middot; ' + esc(g.team) + '</span><span class="cc-pill ' + (cd.live ? 'live' : '') + '">' + esc(cd.text) + '</span></div>' +
+        '<div class="q-arena">' +
+          '<div class="q-side">' + (g.selfLogo ? '<img src="' + esc(g.selfLogo) + '" alt="' + esc(g.selfAbbr) + '" />' : '') + '<div class="q-team-meta"><span class="q-abbr">' + esc(g.selfAbbr || g.badge) + '</span><span class="q-nick">' + esc(selfNick) + '</span></div></div>' +
+          '<span class="q-vs-badge">' + (g.homeAway === 'away' ? '@' : 'VS') + '</span>' +
+          '<div class="q-side">' + (g.oppLogo ? '<img src="' + esc(g.oppLogo) + '" alt="' + esc(g.oppAbbr) + '" />' : '') + '<div class="q-team-meta"><span class="q-abbr">' + esc(g.oppAbbr) + '</span><span class="q-nick">' + esc(oppNick) + '</span></div></div>' +
+        '</div>' +
+        '<div class="q-foot"><span>' + esc(g.liveScore || formatAz(g.date)) + '</span><span class="q-foot-cta">' + esc(w.label) + ' &rarr;</span></div>' +
+      '</a>';
     }
-    if (g2) {
-      quadHtml += '<a class="q-tile focusable" data-native-app="' + esc(w2.appId) + '" data-label="' + esc(g2.team) + '" href="' + esc(w2.url) + '">' +
-        '<div class="cc-head"><span class="cc-kicker">' + esc(g2.sport) + '</span><span class="cc-pill ' + (cd2.live ? 'live' : '') + '">' + esc(cd2.text) + '</span></div>' +
-        '<div class="q-main"><div class="q-logos">' + (g2.selfLogo ? '<img src="' + esc(g2.selfLogo) + '" class="t" alt="" />' : '') + '<span style="font-size:10px;font-weight:900;color:var(--gold)">' + (g2.homeAway === 'away' ? '@' : 'VS') + '</span>' + (g2.oppLogo ? '<img src="' + esc(g2.oppLogo) + '" class="t" alt="" />' : '') + '</div>' +
-        '<div style="min-width:0"><div class="q-title">' + esc(g2.badge) + ' ' + esc(g2.title) + '</div><div class="q-sub">' + esc(w2.label) + '</div></div></div></a>';
-    }
+
+    var quadHtml = buildGameQuad(g1, w1, cd1) + buildGameQuad(g2, w2, cd2);
+
     if (f1) {
+      var hasPoster = Boolean(f1.image);
       quadHtml += '<a class="q-tile focusable" data-native-app="' + esc(wf.appId) + '" data-label="' + esc(f1.title) + '" href="' + esc(wf.url) + '">' +
-        '<div class="cc-head"><span class="cc-kicker">NEXT FIGHT</span><span class="cc-pill">' + esc(cdf.text) + '</span></div>' +
-        '<div class="q-main"><div class="q-logos">' + promoLogo(f1.promotion, 'p') + '</div>' +
-        '<div style="min-width:0"><div class="q-title">' + esc(f1.title) + '</div><div class="q-sub">' + esc(wf.label) + '</div></div></div></a>';
+        '<div class="cc-head"><span class="cc-kicker">NEXT FIGHT &middot; ' + esc(f1.promotion) + '</span><span class="cc-pill">' + esc(cdf.text) + '</span></div>' +
+        '<div class="q-feature">' +
+          '<div class="q-poster-box ' + (hasPoster ? 'cover' : '') + '">' + (hasPoster ? '<img src="' + esc(f1.image) + '" alt="" />' : promoLogo(f1.promotion, '')) + '</div>' +
+          '<div class="q-feat-copy"><div class="q-feat-title">' + esc(f1.title) + '</div><div class="q-feat-sub">' + esc(f1.network) + '</div></div>' +
+        '</div>' +
+        '<div class="q-foot"><span>' + esc(formatAz(f1.date)) + '</span><span class="q-foot-cta">' + esc(wf.label) + ' &rarr;</span></div>' +
+      '</a>';
     }
+
+    var aiThumb = (ai1 && ai1.image) ? ai1.image : 'assets/c44-mark-alpha.webp';
     quadHtml += '<a class="q-tile focusable" href="' + esc(ai1 ? ai1.url : 'https://www.therundown.ai/') + '">' +
       '<div class="cc-head"><span class="cc-kicker">THE RUNDOWN AI</span><span class="cc-pill">TOP STORY</span></div>' +
-      '<div class="q-main"><div style="min-width:0"><div class="q-title">' + esc(ai1 ? ai1.title : 'Latest AI Briefing') + '</div><div class="q-sub">' + esc(ai1 ? ai1.summary : 'Read today\u2019s top AI story \u2192') + '</div></div></div></a>';
+      '<div class="q-feature">' +
+        '<div class="q-poster-box cover"><img src="' + esc(aiThumb) + '" alt="Rundown AI" /></div>' +
+        '<div class="q-feat-copy"><div class="q-feat-title">' + esc(ai1 ? ai1.title : 'Latest AI Briefing') + '</div><div class="q-feat-sub">' + esc(ai1 ? ai1.summary : 'Read today\u2019s top AI story') + '</div></div>' +
+      '</div>' +
+      '<div class="q-foot"><span>' + esc(ai1 && ai1.publishedAt ? formatAz(ai1.publishedAt) : 'Daily AI Briefing') + '</span><span class="q-foot-cta">Read Story &rarr;</span></div>' +
+    '</a>';
 
     $('ovQuad').innerHTML = quadHtml;
     wireNativeLinks($('ovQuad'));
@@ -400,9 +413,9 @@
         '<div class="fleet-mini-list">' +
           topThreeFleet.map(function (r) {
             return '<a class="fleet-mini-row focusable" href="' + esc(r.url) + '">' +
-              '<div class="fmr-l"><img src="' + esc(fixLogoPath(r.logo)) + '" class="fl-ic" alt="" />' +
-              '<div style="min-width:0"><div class="fmr-title">' + esc(r.name) + ' &middot; <span style="color:var(--gold)">' + esc(r.version) + '</span></div><div class="fmr-desc">' + esc(r.summary) + '</div></div></div>' +
-              '<span class="cc-pill">' + esc(r.date || shortDate(r.publishedAt)) + '</span></a>';
+              '<div class="fmr-l"><div class="fmr-icon-box"><img src="' + esc(fixLogoPath(r.logo)) + '" alt="" /></div>' +
+              '<div style="min-width:0;flex:1"><div class="fmr-title">' + esc(r.name) + ' &middot; <span style="color:var(--gold)">' + esc(r.version) + '</span></div><div class="fmr-desc">' + esc(r.summary) + '</div></div></div>' +
+              '<div class="fmr-right"><span class="cc-pill">' + esc(r.date || shortDate(r.publishedAt)) + '</span><span class="fmr-cta">Notes &rarr;</span></div></a>';
           }).join('') +
         '</div>' +
       '</div>' +
@@ -412,9 +425,9 @@
           nextThreeFights.map(function (ft) {
             var fw = resolveWatch(ft.network, ft.url);
             return '<a class="fleet-mini-row focusable" data-native-app="' + esc(fw.appId) + '" data-label="' + esc(ft.title) + '" href="' + esc(fw.url) + '">' +
-              '<div class="fmr-l">' + promoLogo(ft.promotion, 'p') +
-              '<div style="min-width:0"><div class="fmr-title">' + esc(ft.title) + '</div><div class="fmr-desc">' + esc(fw.label) + ' &middot; ' + esc(formatAz(ft.date)) + '</div></div></div>' +
-              '<span class="cc-pill">' + esc(countdown(ft.ts, 'pre').text) + '</span></a>';
+              '<div class="fmr-l"><div class="fmr-promo-box">' + promoLogo(ft.promotion, '') + '</div>' +
+              '<div style="min-width:0;flex:1"><div class="fmr-title">' + esc(ft.title) + '</div><div class="fmr-desc">' + esc(formatAz(ft.date)) + ' &middot; ' + esc(ft.network) + '</div></div></div>' +
+              '<div class="fmr-right"><span class="cc-pill">' + esc(countdown(ft.ts, 'pre').text) + '</span><span class="fmr-cta">' + esc(fw.label) + ' &rarr;</span></div></a>';
           }).join('') +
         '</div>' +
       '</div>';
@@ -481,9 +494,21 @@
       settings.scheduleUrl = $('inSched').value.trim();
       settings.homeUrl = $('inHome').value.trim();
       localStorage.setItem(STORE_KEY, JSON.stringify(settings));
-      renderApps();
+      function checkLgBridge() {
+    fetchWithTimeout(TV_BRIDGE_BASE + '/health', { method: 'GET' }, 2200)
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.ok) {
+          if ($('lgBridgeDot')) $('lgBridgeDot').classList.add('online');
+          if ($('lgBridgeText')) $('lgBridgeText').textContent = 'LG TV · READY';
+        }
+      }).catch(function () {});
+  }
+  checkLgBridge();
+  setInterval(checkLgBridge, 30000);
+  renderApps();
       loadAllData();
-      toast('Saved Channel44 settings');
+      toast('Saved Home Display settings');
     };
   }
 
@@ -552,6 +577,18 @@
     if (best) best.el.focus();
   });
 
+  function checkLgBridge() {
+    fetchWithTimeout(TV_BRIDGE_BASE + '/health', { method: 'GET' }, 2200)
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.ok) {
+          if ($('lgBridgeDot')) $('lgBridgeDot').classList.add('online');
+          if ($('lgBridgeText')) $('lgBridgeText').textContent = 'LG TV · READY';
+        }
+      }).catch(function () {});
+  }
+  checkLgBridge();
+  setInterval(checkLgBridge, 30000);
   renderApps();
   renderUsage();
   renderHomeLab();

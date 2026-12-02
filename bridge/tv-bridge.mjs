@@ -40,7 +40,7 @@ const normMac = (s) => {
 
 async function findHostByMac(mac) {
   try {
-    const { stdout } = await execFileAsync('arp', ['-a'], { timeout: 2000 });
+    const { stdout } = await execFileAsync('arp', ['-a'], { timeout: 2000, windowsHide: true });
     for (const line of String(stdout || '').split(/\r?\n/)) {
       const m = /^\s*(\d+\.\d+\.\d+\.\d+)\s+([0-9a-f:-]{17})\s+/i.exec(line);
       if (m && normMac(m[2]) === mac) return m[1];
