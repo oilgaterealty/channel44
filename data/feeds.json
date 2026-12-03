@@ -1,7 +1,15 @@
 {
   "version": "3.5",
-  "updatedAt": "2026-12-02T05:03:04.849Z",
+  "updatedAt": "2026-12-03T09:30:44.319Z",
   "aiNews": [
+    {
+      "source": "The Rundown AI",
+      "title": "Amazon, the open-weight AI lab",
+      "summary": "PLUS: Get feedback on difficult emails with AI",
+      "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/a5790d03-49bd-4ba8-ba7c-62b88f073641/Ergo.png",
+      "url": "https://therundownai.beehiiv.com/p/amazon-the-open-weight-ai-lab",
+      "publishedAt": "2026-12-02T10:00:00.000Z"
+    },
     {
       "source": "The Rundown AI",
       "title": "The AI slowdown, round 2",
@@ -57,14 +65,6 @@
       "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/7150271e-1edf-4946-8238-e03fc1dae993/riemann-header-1920x1080.png",
       "url": "https://therundownai.beehiiv.com/p/claude-helps-solve-math-s-biggest-open-problem",
       "publishedAt": "2026-11-23T11:00:00.000Z"
-    },
-    {
-      "source": "The Rundown AI",
-      "title": "Anthropic pulls off the biggest IPO ever",
-      "summary": "PLUS: Use AI to find a job and prepare to get hired",
-      "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/a2bb93b8-0709-4860-894e-87f1516dbbd4/c956b912-2ecb-4b3d-bb0b-5af81f610e0f.png",
-      "url": "https://therundownai.beehiiv.com/p/anthropic-pulls-off-the-biggest-ipo-ever",
-      "publishedAt": "2026-11-20T10:00:00.000Z"
     }
   ],
   "fleet": [
@@ -72,28 +72,28 @@
       "id": "gemini-cli",
       "name": "Gemini CLI",
       "logo": "assets/logos/googlegemini.svg",
-      "version": "v0.71.1",
-      "publishedAt": "2026-11-24T03:50:24Z",
-      "summary": "Ships stable Gemini CLI runtime updates with MCP tool bridge stability fixes, faster streaming output, and session resume polish.",
-      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.71.1"
+      "version": "v0.72.0",
+      "publishedAt": "2026-12-02T05:40:47Z",
+      "summary": "Fixes core: handle nested .gitignore negations under dir/** patterns in. Fixes cli: expand Windows home-relative paths using tilde and backslash in.",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0"
     },
     {
       "id": "claude-code",
       "name": "Claude Code",
       "logo": "assets/logos/claude.svg",
-      "version": "v2.1.334",
-      "publishedAt": "2026-12-01T22:12:28Z",
-      "summary": "Added a search box to /model when the list has more than 25 models, matching names and model IDs; press ↓ for s and number keys (anthropics/claude-code#99239) (anthropics/claude-code#107237).",
-      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334"
+      "version": "v2.1.335",
+      "publishedAt": "2026-12-03T00:17:36Z",
+      "summary": "Added claude mcp add --web to add a remote MCP server as a claude.ai connector from your terminal, on paid plans.",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335"
     },
     {
       "id": "opencode",
       "name": "OpenCode",
       "logo": "assets/logos/opencode.svg",
-      "version": "v2.4.3",
-      "publishedAt": "2026-11-29T19:38:33.000Z",
-      "summary": "Automations in Desktop : Open Automations from the sidebar or Home to view scheduled and event-driven automations across your servers, see which session each one wakes, and pause, resume, or delete them.",
-      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.3"
+      "version": "vscode-v1.0.1",
+      "publishedAt": "2026-12-02T19:56:20.000Z",
+      "summary": "Co-authored-by: Dan Smolsky dannysmo@gmail.com.",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/vscode-v1.0.1"
     },
     {
       "id": "codex-cli",
@@ -117,19 +117,19 @@
       "id": "kiro",
       "name": "Kiro",
       "logo": "assets/logos/kiro.ico",
-      "version": "v1.6.2",
-      "publishedAt": "2026-11-30T00:00:00.000Z",
-      "summary": "Memory Across Devices: This release lets your memories follow you to your other devices, lets you import and export them, and shows how often Kiro uses each one.",
+      "version": "v1.6.32",
+      "publishedAt": "2026-12-02T00:00:00.000Z",
+      "summary": "Workspace Trust Security Fixes and MCP Install Link Hardening: This release strengthens Workspace Trust protections and improves how Kiro handles MCP install links and invalid MCP server URLs.",
       "url": "https://kiro.dev/changelog/"
     },
     {
       "id": "hermes",
       "name": "Hermes",
       "logo": "assets/logos/hermes.png",
-      "version": "v0.23.5",
-      "publishedAt": "2026-11-28T03:20:13Z",
-      "summary": "Patch release. This tag rolls up the ~338 PRs merged since v0.23.4 into a stable release for the GitHub release (CLI and installers), the Microsoft Store app, Docker and Hermes Cloud.",
-      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.5"
+      "version": "v0.23.6",
+      "publishedAt": "2026-12-02T05:35:59Z",
+      "summary": "Patch release. This tag rolls up the ~586 PRs merged since v0.23.5 into a stable release for the GitHub release (CLI and installers), the Microsoft Store app, Docker and Hermes Cloud.",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6"
     },
     {
       "id": "grok-xai",
@@ -142,31 +142,6 @@
     }
   ],
   "teams": [
-    {
-      "team": "Philadelphia 76ers",
-      "sport": "NBA",
-      "badge": "PHI",
-      "color": "#006BB6",
-      "selfAbbr": "PHI",
-      "oppAbbr": "DEN",
-      "oppName": "Nuggets",
-      "homeAway": "home",
-      "selfLogo": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png",
-      "oppLogo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png",
-      "title": "vs Nuggets",
-      "fullTitle": "Denver Nuggets at Philadelphia 76ers",
-      "date": "2026-12-03T00:00Z",
-      "ts": 1796256000000,
-      "state": "pre",
-      "liveScore": null,
-      "network": "NBA TV",
-      "watch": {
-        "appId": "com.webos.app.browser",
-        "appLabel": "NBA Watch",
-        "webUrl": "https://www.nba.com/watch"
-      },
-      "url": "https://www.espn.com/nba/game/_/gameId/401910077/nuggets-76ers"
-    },
     {
       "team": "Philadelphia 76ers",
       "sport": "NBA",
@@ -241,6 +216,31 @@
         "webUrl": "https://www.foxsports.com/live"
       },
       "url": "https://www.espn.com/nfl/game/_/gameId/401873116/buccaneers-ravens"
+    },
+    {
+      "team": "Philadelphia 76ers",
+      "sport": "NBA",
+      "badge": "PHI",
+      "color": "#006BB6",
+      "selfAbbr": "PHI",
+      "oppAbbr": "ORL",
+      "oppName": "Magic",
+      "homeAway": "away",
+      "selfLogo": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png",
+      "oppLogo": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png",
+      "title": "@ Magic",
+      "fullTitle": "Philadelphia 76ers at Orlando Magic",
+      "date": "2026-12-15T00:00Z",
+      "ts": 1797292800000,
+      "state": "pre",
+      "liveScore": null,
+      "network": "NBCSN",
+      "watch": {
+        "appId": "com.webos.app.browser",
+        "appLabel": "Peacock Sports",
+        "webUrl": "https://www.peacocktv.com/sports"
+      },
+      "url": "https://www.espn.com/nba/game/_/gameId/401910106/76ers-magic"
     },
     {
       "team": "Baltimore Ravens",
