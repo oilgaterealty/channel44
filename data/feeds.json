@@ -1,6 +1,6 @@
 {
   "version": "3.5",
-  "updatedAt": "2026-12-05T12:42:52.631Z",
+  "updatedAt": "2026-12-05T22:30:33.034Z",
   "aiNews": [
     {
       "source": "The Rundown AI",
@@ -320,32 +320,6 @@
   ],
   "fights": [
     {
-      "promotion": "UFC",
-      "title": "UFC Fight Night: Adesanya vs Kopylov",
-      "date": "2026-12-05T15:00Z",
-      "ts": 1796482800000,
-      "network": "Paramount+",
-      "watch": {
-        "appId": "com.webos.app.browser",
-        "appLabel": "Paramount+ Live TV",
-        "webUrl": "https://www.paramountplus.com/live-tv/"
-      },
-      "url": "https://www.espn.com/mma/fightcenter/_/id/600062700/league/ufc"
-    },
-    {
-      "promotion": "BKB",
-      "title": "BKB 62 LOS ANGELES Date Saturday -",
-      "date": "2026-12-06T02:00:00.000Z",
-      "ts": 1796522400000,
-      "network": "Bally Sports Live / TrillerTV",
-      "watch": {
-        "appId": "com.webos.app.browser",
-        "appLabel": "TrillerTV",
-        "webUrl": "https://www.trillertv.com/"
-      },
-      "url": "https://bkbbareknuckle.com/schedule/"
-    },
-    {
       "promotion": "BKB",
       "title": "BKB 62 BKB 62: KING OF THE GAME",
       "date": "2026-12-06T02:00:00.000Z",
@@ -400,6 +374,19 @@
     },
     {
       "promotion": "BKB",
+      "title": "BKB 63 FOXWOODS Date Saturday -",
+      "date": "2026-12-20T02:00:00.000Z",
+      "ts": 1797732000000,
+      "network": "Bally Sports Live / TrillerTV",
+      "watch": {
+        "appId": "com.webos.app.browser",
+        "appLabel": "TrillerTV",
+        "webUrl": "https://www.trillertv.com/"
+      },
+      "url": "https://bkbbareknuckle.com/schedule/"
+    },
+    {
+      "promotion": "BKB",
       "title": "BKB 63 BKB 63: FOXWOODS",
       "date": "2026-12-20T02:00:00.000Z",
       "ts": 1797732000000,
@@ -423,6 +410,19 @@
         "webUrl": "https://www.paramountplus.com/live-tv/"
       },
       "url": "https://www.espn.com/mma/fightcenter/_/id/600062421/league/ufc"
+    },
+    {
+      "promotion": "UFC",
+      "title": "UFC Fight Night: Bonfim vs. Brady",
+      "date": "2027-01-23T22:00Z",
+      "ts": 1800741600000,
+      "network": "Paramount+",
+      "watch": {
+        "appId": "com.webos.app.browser",
+        "appLabel": "Paramount+ Live TV",
+        "webUrl": "https://www.paramountplus.com/live-tv/"
+      },
+      "url": "https://www.espn.com/mma/fightcenter/_/id/600062900/league/ufc"
     },
     {
       "promotion": "BKFC",
