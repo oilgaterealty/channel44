@@ -1,6 +1,6 @@
 {
   "version": "3.5",
-  "updatedAt": "2026-12-05T02:07:38.125Z",
+  "updatedAt": "2026-12-05T12:42:52.631Z",
   "aiNews": [
     {
       "source": "The Rundown AI",
@@ -148,31 +148,6 @@
       "badge": "PHI",
       "color": "#006BB6",
       "selfAbbr": "PHI",
-      "oppAbbr": "ATL",
-      "oppName": "Hawks",
-      "homeAway": "away",
-      "selfLogo": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png",
-      "oppLogo": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png",
-      "title": "@ Hawks",
-      "fullTitle": "Philadelphia 76ers at Atlanta Hawks",
-      "date": "2026-12-05T00:00Z",
-      "ts": 1796428800000,
-      "state": "in",
-      "liveScore": "PHI  -  ATL (9:57 - 4th)",
-      "network": "Prime Video",
-      "watch": {
-        "appId": "amazon",
-        "appLabel": "Prime Video",
-        "webUrl": "https://www.amazon.com/gp/video/storefront"
-      },
-      "url": "https://www.espn.com/nba/game?gameId=401909450"
-    },
-    {
-      "team": "Philadelphia 76ers",
-      "sport": "NBA",
-      "badge": "PHI",
-      "color": "#006BB6",
-      "selfAbbr": "PHI",
       "oppAbbr": "ORL",
       "oppName": "Magic",
       "homeAway": "home",
@@ -241,6 +216,31 @@
         "webUrl": "https://www.peacocktv.com/sports"
       },
       "url": "https://www.espn.com/nba/game/_/gameId/401910106/76ers-magic"
+    },
+    {
+      "team": "Philadelphia 76ers",
+      "sport": "NBA",
+      "badge": "PHI",
+      "color": "#006BB6",
+      "selfAbbr": "PHI",
+      "oppAbbr": "DAL",
+      "oppName": "Mavericks",
+      "homeAway": "home",
+      "selfLogo": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png",
+      "oppLogo": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png",
+      "title": "vs Mavericks",
+      "fullTitle": "Dallas Mavericks at Philadelphia 76ers",
+      "date": "2026-12-18T00:00Z",
+      "ts": 1797552000000,
+      "state": "pre",
+      "liveScore": null,
+      "network": "NBA TV / KFAA-TV / MavsTV",
+      "watch": {
+        "appId": "com.webos.app.browser",
+        "appLabel": "NBA Watch",
+        "webUrl": "https://www.nba.com/watch"
+      },
+      "url": "https://www.espn.com/nba/game/_/gameId/401910131/mavericks-76ers"
     },
     {
       "team": "Baltimore Ravens",
@@ -319,19 +319,6 @@
     }
   ],
   "fights": [
-    {
-      "promotion": "BKFC",
-      "title": "BKFC FIGHT NIGHT HERSHEY PAGUE vs RICHMAN",
-      "date": "2026-12-05T01:00:00.000Z",
-      "ts": 1796432400000,
-      "network": "DAZN / BKFC App",
-      "watch": {
-        "appId": "com.webos.app.browser",
-        "appLabel": "DAZN",
-        "webUrl": "https://www.dazn.com/"
-      },
-      "url": "https://www.bkfc.com/events"
-    },
     {
       "promotion": "UFC",
       "title": "UFC Fight Night: Adesanya vs Kopylov",
@@ -442,6 +429,19 @@
       "title": "BKFC FIGHT NIGHT PALM DESERT KURDANOV vs PERALTA",
       "date": "2027-02-06T01:00:00.000Z",
       "ts": 1801875600000,
+      "network": "DAZN / BKFC App",
+      "watch": {
+        "appId": "com.webos.app.browser",
+        "appLabel": "DAZN",
+        "webUrl": "https://www.dazn.com/"
+      },
+      "url": "https://www.bkfc.com/events"
+    },
+    {
+      "promotion": "BKFC",
+      "title": "BKFC 99 SHEFFIELD BONNER vs FRANCO",
+      "date": "2027-02-14T01:00:00.000Z",
+      "ts": 1802566800000,
       "network": "DAZN / BKFC App",
       "watch": {
         "appId": "com.webos.app.browser",
