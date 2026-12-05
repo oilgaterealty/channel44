@@ -1,6 +1,6 @@
 {
   "version": "3.5",
-  "updatedAt": "2026-12-04T16:28:50.609Z",
+  "updatedAt": "2026-12-05T02:07:38.125Z",
   "aiNews": [
     {
       "source": "The Rundown AI",
@@ -81,19 +81,19 @@
       "id": "claude-code",
       "name": "Claude Code",
       "logo": "assets/logos/claude.svg",
-      "version": "v2.1.336",
-      "publishedAt": "2026-12-03T20:16:11Z",
-      "summary": "Added hooks and a status line to the settings that Claude Code applies from an organization managed in Anthropic's Enterprise Admin Console, including hooks already saved in the console.",
-      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336"
+      "version": "v2.1.337",
+      "publishedAt": "2026-12-04T19:25:32Z",
+      "summary": "Added overflowY=\"scroll\" for a mod's pane, unbound chords in ui.key, a spinner for a running Progress, and clickable file paths in a mod's Markdown.",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337"
     },
     {
       "id": "opencode",
       "name": "OpenCode",
       "logo": "assets/logos/opencode.svg",
-      "version": "vscode-v1.0.1",
-      "publishedAt": "2026-12-02T19:56:20.000Z",
-      "summary": "Co-authored-by: Dan Smolsky dannysmo@gmail.com.",
-      "url": "https://github.com/anomalyco/opencode/releases/tag/vscode-v1.0.1"
+      "version": "v2.4.5",
+      "publishedAt": "2026-12-05T00:05:19.000Z",
+      "summary": "MCP Servers Survive Dropped Connections : When an MCP server drops, its tools stay available and reconnect on the next call, and new sessions start with each server's saved tool list instead of waiting.",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.5"
     },
     {
       "id": "codex-cli",
@@ -117,9 +117,9 @@
       "id": "kiro",
       "name": "Kiro",
       "logo": "assets/logos/kiro.ico",
-      "version": "v1.6.32",
-      "publishedAt": "2026-12-02T00:00:00.000Z",
-      "summary": "Workspace Trust Security Fixes and MCP Install Link Hardening: This release strengthens Workspace Trust protections and improves how Kiro handles MCP install links and invalid MCP server URLs.",
+      "version": "v1.6.42",
+      "publishedAt": "2026-12-04T00:00:00.000Z",
+      "summary": "Cloud Session Connection Improvement and MCP Install Hardening: This release limits cloud sessions and cloud configuration to Kiro addresses over HTTPS, and rejects MCP install links that are too large to review.",
       "url": "https://kiro.dev/changelog/"
     },
     {
@@ -157,15 +157,15 @@
       "fullTitle": "Philadelphia 76ers at Atlanta Hawks",
       "date": "2026-12-05T00:00Z",
       "ts": 1796428800000,
-      "state": "pre",
-      "liveScore": null,
+      "state": "in",
+      "liveScore": "PHI  -  ATL (9:57 - 4th)",
       "network": "Prime Video",
       "watch": {
         "appId": "amazon",
         "appLabel": "Prime Video",
         "webUrl": "https://www.amazon.com/gp/video/storefront"
       },
-      "url": "https://www.espn.com/nba/game/_/gameId/401909450/76ers-hawks"
+      "url": "https://www.espn.com/nba/game?gameId=401909450"
     },
     {
       "team": "Philadelphia 76ers",
