@@ -1,6 +1,6 @@
 {
   "version": "3.5",
-  "updatedAt": "2026-12-05T22:30:33.034Z",
+  "updatedAt": "2026-12-06T04:21:49.273Z",
   "aiNews": [
     {
       "source": "The Rundown AI",
@@ -148,6 +148,31 @@
       "badge": "PHI",
       "color": "#006BB6",
       "selfAbbr": "PHI",
+      "oppAbbr": "DET",
+      "oppName": "Pistons",
+      "homeAway": "home",
+      "selfLogo": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png",
+      "oppLogo": "https://a.espncdn.com/i/teamlogos/nba/500/det.png",
+      "title": "vs Pistons",
+      "fullTitle": "Detroit Pistons at Philadelphia 76ers",
+      "date": "2026-12-11T00:00Z",
+      "ts": 1796947200000,
+      "state": "pre",
+      "liveScore": null,
+      "network": "NBA / ESPN",
+      "watch": {
+        "appId": "com.disney.disneyplus-prod",
+        "appLabel": "ESPN Watch",
+        "webUrl": "https://www.espn.com/watch/"
+      },
+      "url": "https://www.espn.com/nba/game/_/gameId/401938680/pistons-76ers"
+    },
+    {
+      "team": "Philadelphia 76ers",
+      "sport": "NBA",
+      "badge": "PHI",
+      "color": "#006BB6",
+      "selfAbbr": "PHI",
       "oppAbbr": "ORL",
       "oppName": "Magic",
       "homeAway": "home",
@@ -216,31 +241,6 @@
         "webUrl": "https://www.peacocktv.com/sports"
       },
       "url": "https://www.espn.com/nba/game/_/gameId/401910106/76ers-magic"
-    },
-    {
-      "team": "Philadelphia 76ers",
-      "sport": "NBA",
-      "badge": "PHI",
-      "color": "#006BB6",
-      "selfAbbr": "PHI",
-      "oppAbbr": "DAL",
-      "oppName": "Mavericks",
-      "homeAway": "home",
-      "selfLogo": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png",
-      "oppLogo": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png",
-      "title": "vs Mavericks",
-      "fullTitle": "Dallas Mavericks at Philadelphia 76ers",
-      "date": "2026-12-18T00:00Z",
-      "ts": 1797552000000,
-      "state": "pre",
-      "liveScore": null,
-      "network": "NBA TV / KFAA-TV / MavsTV",
-      "watch": {
-        "appId": "com.webos.app.browser",
-        "appLabel": "NBA Watch",
-        "webUrl": "https://www.nba.com/watch"
-      },
-      "url": "https://www.espn.com/nba/game/_/gameId/401910131/mavericks-76ers"
     },
     {
       "team": "Baltimore Ravens",
