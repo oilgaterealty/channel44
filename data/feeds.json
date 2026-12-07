@@ -1,7 +1,15 @@
 {
   "version": "3.5",
-  "updatedAt": "2026-12-07T01:30:31.340Z",
+  "updatedAt": "2026-12-07T14:19:22.696Z",
   "aiNews": [
+    {
+      "source": "The Rundown AI",
+      "title": "The NSA's quiet brake on frontier AI",
+      "summary": "PLUS: Find out which Copilot you have at work",
+      "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/a6ff7bfd-dc33-44f9-83a7-4cd14d240070/joint.png",
+      "url": "https://therundownai.beehiiv.com/p/the-nsa-quiet-brake-on-frontier-ai",
+      "publishedAt": "2026-12-07T11:00:00.000Z"
+    },
     {
       "source": "The Rundown AI",
       "title": "AI discoveries trigger Big Tech’s encryption alarm",
@@ -57,14 +65,6 @@
       "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/592e973e-692b-41cb-a463-3ea37b86b4df/AI_Thanksgiving_Feast_in_Autumn_Glow.png",
       "url": "https://therundownai.beehiiv.com/p/your-ai-cheat-sheet-for-thanksgiving-dinner",
       "publishedAt": "2026-11-26T11:00:00.000Z"
-    },
-    {
-      "source": "The Rundown AI",
-      "title": "Three xAI founders want AI to predict the future",
-      "summary": "PLUS: How to put Microsoft Copilot to work",
-      "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/802ee9e2-1a13-4b41-93bc-50377d18a80f/epochal.png",
-      "url": "https://therundownai.beehiiv.com/p/three-xai-founders-want-ai-to-predict-the-future",
-      "publishedAt": "2026-11-25T11:00:00.000Z"
     }
   ],
   "fleet": [
@@ -72,10 +72,10 @@
       "id": "gemini-cli",
       "name": "Gemini CLI",
       "logo": "assets/logos/googlegemini.svg",
-      "version": "v0.72.0",
-      "publishedAt": "2026-12-02T05:40:47Z",
-      "summary": "Fixes core: handle nested .gitignore negations under dir/** patterns in. Fixes cli: expand Windows home-relative paths using tilde and backslash in.",
-      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0"
+      "version": "v0.72.1",
+      "publishedAt": "2026-12-07T09:17:40Z",
+      "summary": "Ships stable Gemini CLI runtime updates with MCP tool bridge stability fixes, faster streaming output, and session resume polish.",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.1"
     },
     {
       "id": "claude-code",
