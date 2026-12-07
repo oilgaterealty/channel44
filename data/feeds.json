@@ -1,6 +1,6 @@
 {
   "version": "3.5",
-  "updatedAt": "2026-12-06T16:38:02.801Z",
+  "updatedAt": "2026-12-07T01:30:31.340Z",
   "aiNews": [
     {
       "source": "The Rundown AI",
@@ -386,6 +386,20 @@
       "url": "https://bkbbareknuckle.com/schedule/"
     },
     {
+      "promotion": "LFA",
+      "title": "LFA 249 - Prior Lake, Minnesota",
+      "date": "2027-01-15T08:00:00.000Z",
+      "ts": 1800000000000,
+      "image": "https://www.lfa.com/wp-content/uploads/2026/12/249-Event-Announcement-IG.jpg",
+      "network": "UFC Fight Pass / VICE TV",
+      "watch": {
+        "appId": "com.webos.app.browser",
+        "appLabel": "UFC Fight Pass",
+        "webUrl": "https://ufcfightpass.com/"
+      },
+      "url": "https://www.lfa.com/event/lfa-249-prior-lake-minnesota/"
+    },
+    {
       "promotion": "UFC",
       "title": "UFC Fight Night: Rodriguez vs. Garcia",
       "date": "2027-01-16T22:00Z",
@@ -467,7 +481,7 @@
     {
       "label": "LFA",
       "ok": true,
-      "count": 1
+      "count": 2
     },
     {
       "label": "Cage Warriors",
