@@ -1,7 +1,15 @@
 {
   "version": "3.5",
-  "updatedAt": "2026-12-08T04:40:37.088Z",
+  "updatedAt": "2026-12-08T19:50:16.487Z",
   "aiNews": [
+    {
+      "source": "The Rundown AI",
+      "title": "Real-time AI avatar has a Shaq-sized moment",
+      "summary": "PLUS: Go from photo to flowchart with AI",
+      "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/b9c37d8b-175f-499f-a479-e9c76beb3534/header-collage-nolabels.png",
+      "url": "https://therundownai.beehiiv.com/p/real-time-ai-avatar-has-a-shaq-sized-moment",
+      "publishedAt": "2026-12-08T11:00:00.000Z"
+    },
     {
       "source": "The Rundown AI",
       "title": "The NSA's quiet brake on frontier AI",
@@ -57,14 +65,6 @@
       "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/03344d0a-5818-4c62-8a9d-3c7654ec3c21/Quantum_Gravity__Portrait__Paper_and_Cosmic_Geometry.png",
       "url": "https://therundownai.beehiiv.com/p/ai-takes-a-swing-at-physics-biggest-puzzle",
       "publishedAt": "2026-11-27T11:00:00.000Z"
-    },
-    {
-      "source": "The Rundown AI",
-      "title": "Your AI cheat sheet for Thanksgiving dinner",
-      "summary": "PLUS: Use Gemini Tasks to hunt for Black Friday prices",
-      "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/592e973e-692b-41cb-a463-3ea37b86b4df/AI_Thanksgiving_Feast_in_Autumn_Glow.png",
-      "url": "https://therundownai.beehiiv.com/p/your-ai-cheat-sheet-for-thanksgiving-dinner",
-      "publishedAt": "2026-11-26T11:00:00.000Z"
     }
   ],
   "fleet": [
@@ -90,10 +90,10 @@
       "id": "opencode",
       "name": "OpenCode",
       "logo": "assets/logos/opencode.svg",
-      "version": "v2.4.5",
-      "publishedAt": "2026-12-05T00:05:19.000Z",
-      "summary": "MCP Servers Survive Dropped Connections : When an MCP server drops, its tools stay available and reconnect on the next call, and new sessions start with each server's saved tool list instead of waiting.",
-      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.5"
+      "version": "v2.4.6",
+      "publishedAt": "2026-12-08T06:21:40.000Z",
+      "summary": "Audio and video file reading : Read supported audio and video files directly with the read tool on Gemini native APIs ( generate-content and interactions ), with dedicated rolling media budgets and.",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.6"
     },
     {
       "id": "codex-cli",
@@ -117,19 +117,19 @@
       "id": "kiro",
       "name": "Kiro",
       "logo": "assets/logos/kiro.ico",
-      "version": "v1.6.42",
-      "publishedAt": "2026-12-04T00:00:00.000Z",
-      "summary": "Cloud Session Connection Improvement and MCP Install Hardening: This release limits cloud sessions and cloud configuration to Kiro addresses over HTTPS, and rejects MCP install links that are too large to review.",
+      "version": "v3.9.0",
+      "publishedAt": "2026-12-07T00:00:00.000Z",
+      "summary": "Background Jobs and Hooks in Agent Plugins: This release runs long shell commands and most subagents as background jobs while you keep working, and lets powers bring their own hooks.",
       "url": "https://kiro.dev/changelog/"
     },
     {
       "id": "hermes",
       "name": "Hermes",
       "logo": "assets/logos/hermes.png",
-      "version": "v0.23.6",
-      "publishedAt": "2026-12-02T05:35:59Z",
-      "summary": "Patch release. This tag rolls up the ~586 PRs merged since v0.23.5 into a stable release for the GitHub release (CLI and installers), the Microsoft Store app, Docker and Hermes Cloud.",
-      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6"
+      "version": "v1.0.0",
+      "publishedAt": "2026-12-08T12:23:18Z",
+      "summary": "Published with waived test: Full CI pipeline / Python tests / e2e (test-harness reds, product path verified: core Gemini e2e expected the provider that moved to the google plugin (removed ); one-off.",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0"
     },
     {
       "id": "grok-xai",
