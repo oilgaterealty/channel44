@@ -1,6 +1,6 @@
 {
   "version": "3.5",
-  "updatedAt": "2026-12-07T14:19:22.696Z",
+  "updatedAt": "2026-12-08T04:40:37.088Z",
   "aiNews": [
     {
       "source": "The Rundown AI",
@@ -81,10 +81,10 @@
       "id": "claude-code",
       "name": "Claude Code",
       "logo": "assets/logos/claude.svg",
-      "version": "v2.1.337",
-      "publishedAt": "2026-12-04T19:25:32Z",
-      "summary": "Added overflowY=\"scroll\" for a mod's pane, unbound chords in ui.key, a spinner for a running Progress, and clickable file paths in a mod's Markdown.",
-      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337"
+      "version": "v2.1.339",
+      "publishedAt": "2026-12-07T21:23:46Z",
+      "summary": "Added Haiku 5.5 to /model on Bedrock, Vertex and Foundry.",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339"
     },
     {
       "id": "opencode",
