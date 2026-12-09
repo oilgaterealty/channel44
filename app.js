@@ -1,7 +1,11 @@
 (function () {
-  var STORE_KEY = 'channel44_v35_hooks';
+  // Home Display V4.0 — family-first overview, People & Inspiration, multi-surface.
+  var STORE_KEY = 'channel44_v35_hooks'; // legacy key kept so saved Home Lab settings survive the rebrand
+  var FAMILY_KEY = 'home_display_family_v4';
+  var APPT_KEY = 'home_display_appts_v4';
   var DEFAULT_BIA_URL = 'https://www.brrrrinvestacademy.com/library';
   var TV_BRIDGE_BASE = 'https://cronus44.tail5dfbca.ts.net/c44-tv';
+  var TZ = 'America/Phoenix';
 
   function loadSettings() {
     try {
@@ -16,10 +20,17 @@
       return { biaUrl: DEFAULT_BIA_URL, scheduleUrl: '', homeUrl: '', usageUrl: '' };
     }
   }
+  function loadList(key) {
+    try { var v = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+  function saveList(key, list) {
+    try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) {}
+  }
+
   var settings = loadSettings();
   var usageState = {};
-  var azWeather = '--\u00b0F';
-  var ohWeather = '--\u00b0F';
+  var azWeather = '--°F';
+  var ohWeather = '--°F';
 
   // Model Lab Ranked Order: Gemini -> Claude -> Codex -> Grokbot
   var BIG4 = [
@@ -39,11 +50,12 @@
     { id: 'bia', name: 'BIA Academy', logo: 'assets/logos/bia.png', inv: false, accent: 'rgba(245,191,79,0.52)', appId: 'com.webos.app.browser', isBia: true, url: DEFAULT_BIA_URL },
     { id: 'lg', name: 'LG Channels', logo: 'assets/logos/lg.svg', inv: false, accent: 'rgba(165,0,52,0.48)', appId: 'com.webos.app.lgchannels', url: 'https://www.lgchannels.com/' },
     { id: 'chrome', name: 'Web Browser', logo: 'assets/logos/chrome.svg', inv: false, accent: 'rgba(140,180,255,0.38)', appId: 'com.webos.app.browser', url: 'https://www.google.com/' },
-    { id: 'downloader', name: 'Downloader \u00b7 Fire TV (HDMI 1)', logo: 'assets/logos/downloader.svg', inv: false, accent: 'rgba(255,115,0,0.55)', appId: 'com.webos.app.hdmi1', inputId: 'HDMI_1', url: '#hdmi1', badge: 'HDMI 1' }
+    { id: 'downloader', name: 'Downloader · Fire TV (HDMI 1)', logo: 'assets/logos/downloader.svg', inv: false, accent: 'rgba(255,115,0,0.55)', appId: 'com.webos.app.hdmi1', inputId: 'HDMI_1', url: '#hdmi1', badge: 'HDMI 1' }
   ];
 
   var FEEDS = { teams: [], fights: [], aiNews: [], fleet: [] };
   var SCHEDULE = null;
+  var PEOPLE = null;
 
   function $(id) { return document.getElementById(id); }
   function qsa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -60,6 +72,7 @@
     if (s.indexOf('http') === 0 || s.indexOf('assets/') === 0) return s;
     return 'assets/logos/' + s;
   }
+  function uid() { return 'id' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 
   var toastTimer = null;
   function toast(msg) {
@@ -83,6 +96,7 @@
     });
   }
 
+  // ---------- LG TV native bridge (unchanged behaviour) ----------
   function launchNativeOrUrl(appId, inputId, webUrl, label, ev) {
     var isNative = (appId && appId !== 'com.webos.app.browser') || Boolean(inputId);
     if (!isNative) return;
@@ -111,9 +125,31 @@
     });
   }
 
+  function checkLgBridge() {
+    fetchWithTimeout(TV_BRIDGE_BASE + '/health', { method: 'GET' }, 2200)
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.ok) {
+          if ($('lgBridgeDot')) $('lgBridgeDot').classList.add('online');
+          if ($('lgBridgeText')) $('lgBridgeText').textContent = 'LG TV · READY';
+        }
+      }).catch(function () {});
+  }
+
+  // ---------- Tabs ----------
+  var TAB_LIST = ['overview', 'apps', 'sports', 'updates', 'usage', 'homelab'];
+  var currentTab = 'overview';
   function switchTab(name) {
+    if (TAB_LIST.indexOf(name) === -1) name = 'overview';
+    currentTab = name;
     qsa('.tab-item').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === name); });
     qsa('.view').forEach(function (v) { v.classList.toggle('active', v.id === 'view-' + name); });
+    TAB_LIST.forEach(function (t) { document.body.classList.toggle('tab-' + t, t === name); });
+  }
+  function wireJumps(root) {
+    qsa('[data-jump]', root).forEach(function (b) {
+      b.onclick = function () { switchTab(b.getAttribute('data-jump')); };
+    });
   }
 
   qsa('.tab-item').forEach(function (b) {
@@ -134,8 +170,436 @@
   }
   $('btnFullscreen').addEventListener('click', toggleFs);
   document.addEventListener('fullscreenchange', function () {
-    $('btnFullscreen').innerHTML = document.fullscreenElement ? '&#x2715; Exit Full' : '&#x26F6; Fullscreen';
+    $('btnFullscreen').innerHTML = document.fullscreenElement ? '&#x2715; <span class="fs-label">Exit Full</span>' : '&#x26F6; <span class="fs-label">Fullscreen</span>';
   });
+
+  // ---------- Time helpers (Arizona) ----------
+  function getAzParts() {
+    var now = new Date();
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(now);
+      var map = {};
+      for (var i = 0; i < parts.length; i++) map[parts[i].type] = parts[i].value;
+      var dowMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      var hh = Number(map.hour === '24' ? 0 : map.hour);
+      var mm = Number(map.minute);
+      return { dow: dowMap[map.weekday] !== undefined ? dowMap[map.weekday] : now.getDay(), mins: hh * 60 + mm };
+    } catch (e) {
+      return { dow: now.getDay(), mins: now.getHours() * 60 + now.getMinutes() };
+    }
+  }
+  function azDateKey(d) {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d || new Date()); }
+    catch (e) { var x = d || new Date(); return x.toISOString().slice(0, 10); }
+  }
+  function parseHm(hm) {
+    var sp = String(orVal(hm, '00:00')).split(':');
+    return (Number(sp[0]) || 0) * 60 + (Number(sp[1]) || 0);
+  }
+  function fmt12(mins) {
+    var h = Math.floor(mins / 60) % 24; var m = mins % 60;
+    var ap = h >= 12 ? 'PM' : 'AM'; var h12 = h % 12 === 0 ? 12 : h % 12;
+    return h12 + ':' + (m < 10 ? '0' : '') + m + ' ' + ap;
+  }
+  function formatAz(iso) {
+    if (!iso) return 'Latest';
+    try {
+      return new Date(iso).toLocaleString('en-US', { timeZone: TZ, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' AZ';
+    } catch (e) { return 'Latest'; }
+  }
+  function shortDate(iso) {
+    if (!iso) return 'Live';
+    try {
+      return new Date(iso).toLocaleDateString('en-US', { timeZone: TZ, month: 'short', day: 'numeric' });
+    } catch (e) { return 'Live'; }
+  }
+  function countdown(ts, state) {
+    if (state === 'in') return { text: 'LIVE NOW', live: true };
+    var diff = ts - Date.now();
+    if (isNaN(diff) || diff <= 0) return { text: 'LIVE NOW', live: true };
+    var hrs = Math.floor(diff / 3600000); var days = Math.floor(hrs / 24);
+    if (days >= 1) return { text: 'IN ' + days + 'D ' + (hrs % 24) + 'H', live: false };
+    var mins = Math.floor((diff % 3600000) / 60000);
+    return { text: hrs > 0 ? ('IN ' + hrs + 'H ' + mins + 'M') : ('IN ' + mins + 'M'), live: false };
+  }
+
+  function upcomingFromPool(events, dow, nowMins, maxCount) {
+    var dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    var out = [];
+    for (var offset = 0; offset <= 3 && out.length < maxCount; offset++) {
+      var td = (dow + offset) % 7;
+      var dayItems = (events || []).filter(function (e) { return Array.isArray(e.days) && e.days.indexOf(td) !== -1; })
+        .map(function (e) { return { id: e.id, title: e.title, cue: e.cue, start: e.start, end: e.end, displayTime: e.displayTime, icon: e.icon, startM: parseHm(e.start), endM: parseHm(e.end), offset: offset, dayName: dayNames[td] }; })
+        .sort(function (a, b) { return a.startM - b.startM; });
+      for (var j = 0; j < dayItems.length && out.length < maxCount; j++) {
+        var it = dayItems[j];
+        if (offset === 0 && it.endM <= nowMins) continue;
+        it.isNow = (offset === 0 && it.startM <= nowMins && nowMins < it.endM);
+        out.push(it);
+      }
+    }
+    return out;
+  }
+  function whenLabel(ev) {
+    if (ev.isNow) return 'Now';
+    var t = fmt12(ev.startM);
+    if (ev.offset === 0) return t;
+    if (ev.offset === 1) return 'Tomorrow ' + t;
+    return ev.dayName + ' ' + t;
+  }
+
+  // ---------- Up Next · Live Schedule ----------
+  function renderSchedule() {
+    var az = getAzParts();
+    var isTueThu = (az.dow === 2 || az.dow === 4);
+    var inWin = (az.dow >= 1 && az.dow <= 5) && (isTueThu ? (az.mins >= 495 && az.mins <= 950) : (az.mins >= 480 && az.mins <= 970));
+    $('schedStatusBadge').textContent = inWin ? 'WORK BLOCK ACTIVE' : 'FAMILY TIME';
+
+    var homeRows = [];
+    var realtyRows = [];
+
+    if (SCHEDULE && SCHEDULE.homeAndKids && Array.isArray(SCHEDULE.homeAndKids.events)) {
+      var upH = upcomingFromPool(SCHEDULE.homeAndKids.events, az.dow, az.mins, 5);
+      homeRows = upH.map(function (ev, idx) {
+        var tLabel = (ev.offset > 0 ? ev.dayName + ' ' : '') + String(ev.displayTime || ev.start || '').split('–')[0].trim();
+        return { time: (ev.icon ? ev.icon + ' ' : '') + tLabel, title: ev.title, cls: (ev.isNow || idx === 0) ? 'next-active' : '', badgeCls: '' };
+      });
+    }
+
+    if (SCHEDULE && SCHEDULE.oilgateRealty && Array.isArray(SCHEDULE.oilgateRealty.blocks)) {
+      var upB = upcomingFromPool(SCHEDULE.oilgateRealty.blocks, az.dow, az.mins, 3);
+      for (var i = 0; i < upB.length; i++) {
+        var b = upB[i];
+        var slot = (b.offset > 0 ? b.dayName + ' ' : '') + String(b.displayTime || b.start || '').replace(' AM', '').replace(' PM', '');
+        realtyRows.push({ time: slot, title: b.title, cls: (b.isNow || i === 0) ? 'next-active' : '', badgeCls: 'blue' });
+      }
+      var qPool = SCHEDULE.oilgateRealty.queue || [];
+      for (var k = 0; k < qPool.length && realtyRows.length < 5; k++) {
+        var q = qPool[k];
+        realtyRows.push({ time: (q && q.tag) ? q.tag : 'QUEUE', title: typeof q === 'string' ? q : q.title, cls: '', badgeCls: 'queue-tag' });
+      }
+    }
+
+    function rows(list) {
+      if (!list.length) return '<div class="sc-row"><span class="sc-text muted">Loading schedule…</span></div>';
+      return list.map(function (r) {
+        return '<div class="sc-row ' + r.cls + '"><span class="sc-time ' + r.badgeCls + '">' + esc(r.time) + '</span><span class="sc-text" title="' + esc(r.title) + '">' + esc(r.title) + '</span></div>';
+      }).join('');
+    }
+
+    $('ovScheduleGrid').innerHTML =
+      '<div class="sched-col">' +
+        '<div class="sc-head"><span class="sc-title">Home &amp; Kids</span><span class="sc-sub">UP NEXT</span></div>' +
+        '<div class="sc-list">' + rows(homeRows) + '</div>' +
+      '</div>' +
+      '<div class="sched-col">' +
+        '<div class="sc-head"><span class="sc-title">Oilgate Realty</span><span class="sc-sub">' + (isTueThu ? '8:15–3:50 T/TH' : '8:00–4:10 M/W/F') + '</span></div>' +
+        '<div class="sc-list">' + rows(realtyRows) + '</div>' +
+      '</div>';
+  }
+
+  // ---------- Family rhythm (current block) ----------
+  function currentRhythmBlock(az) {
+    var fr = SCHEDULE && SCHEDULE.familyRhythm;
+    if (!fr) return null;
+    var weekend = (az.dow === 0 || az.dow === 6);
+    var list = (weekend ? fr.weekend : fr.weekday) || [];
+    for (var i = 0; i < list.length; i++) {
+      var s = parseHm(list[i].start); var e = parseHm(list[i].end);
+      var inside = s <= e ? (az.mins >= s && az.mins < e) : (az.mins >= s || az.mins < e);
+      if (inside) return list[i];
+    }
+    return list[0] || null;
+  }
+
+  // ---------- Appointments & Daily Expectations ----------
+  function allAppointments() {
+    var fileAppts = (SCHEDULE && Array.isArray(SCHEDULE.appointments)) ? SCHEDULE.appointments.map(function (a) { var c = {}; for (var k in a) c[k] = a[k]; c.source = 'file'; return c; }) : [];
+    var local = loadList(APPT_KEY).map(function (a) { a.source = 'local'; return a; });
+    return fileAppts.concat(local).filter(function (a) { return a && a.date && a.title; });
+  }
+  function upcomingAppointments(max) {
+    var today = azDateKey();
+    var nowM = getAzParts().mins;
+    return allAppointments().filter(function (a) {
+      if (a.date > today) return true;
+      if (a.date < today) return false;
+      return !a.time || parseHm(a.time) + 60 > nowM;
+    }).sort(function (a, b) {
+      return (a.date + (a.time || '00:00')) < (b.date + (b.time || '00:00')) ? -1 : 1;
+    }).slice(0, max);
+  }
+  function apptWhen(a) {
+    var today = azDateKey();
+    var tomorrow = azDateKey(new Date(Date.now() + 86400000));
+    var day;
+    if (a.date === today) day = 'Today';
+    else if (a.date === tomorrow) day = 'Tomorrow';
+    else {
+      try {
+        var p = a.date.split('-');
+        day = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      } catch (e) { day = a.date; }
+    }
+    return day + (a.time ? ' · ' + fmt12(parseHm(a.time)) : '');
+  }
+
+  function renderAppointments() {
+    var az = getAzParts();
+    var block = currentRhythmBlock(az);
+    var appts = upcomingAppointments(3);
+    $('apptBlockPill').textContent = block ? block.label.toUpperCase() : 'TODAY';
+
+    var apptHtml = appts.length ? appts.map(function (a) {
+      return '<div class="ap-row"><span class="ap-when">' + esc(apptWhen(a)) + '</span>' +
+        '<span class="ap-title" title="' + esc(a.title) + '">' + esc(a.title) + '</span>' +
+        (a.who ? '<span class="ap-who">' + esc(a.who) + '</span>' : '') + '</div>';
+    }).join('') :
+      '<div class="ap-empty"><span class="ap-empty-ico" aria-hidden="true">📅</span><div><div class="ap-empty-t">No appointments on the calendar</div><div class="ap-empty-s">Add real ones in Home Lab &rarr; Appointments</div></div></div>';
+
+    var exp = (block && Array.isArray(block.expectations)) ? block.expectations.slice(0, 3) : [];
+    var expHtml = exp.length ? exp.map(function (x, i) {
+      return '<li class="ex-item"><span class="ex-num">' + (i + 1) + '</span><span>' + esc(x) + '</span></li>';
+    }).join('') : '<li class="ex-item"><span class="ex-num">•</span><span>Loading today’s expectations…</span></li>';
+
+    $('ovAppointments').innerHTML =
+      '<div class="ap-sec">' +
+        '<div class="sc-head"><span class="sc-title">Appointments</span><button class="cc-link focusable" data-jump="homelab">Add &rarr;</button></div>' +
+        '<div class="ap-list">' + apptHtml + '</div>' +
+      '</div>' +
+      '<div class="ap-sec ex-sec">' +
+        '<div class="sc-head"><span class="sc-title">Daily Expectations</span><span class="sc-sub">' + esc(block ? block.label : 'Today') + '</span></div>' +
+        '<ol class="ex-list">' + expHtml + '</ol>' +
+      '</div>';
+    wireJumps($('ovAppointments'));
+  }
+
+  // ---------- Family Wellness & Expectations ----------
+  function nextHydration(az) {
+    var h = (SCHEDULE && SCHEDULE.familyRhythm && SCHEDULE.familyRhythm.hydration) || { startHour: 7, endHour: 21, everyHours: 2 };
+    for (var hr = h.startHour; hr <= h.endHour; hr += (h.everyHours || 2)) {
+      if (hr * 60 > az.mins) return { label: fmt12(hr * 60), sub: 'Full glass, everyone' };
+    }
+    return { label: 'Done today', sub: 'Last water check was ' + fmt12(h.endHour * 60) };
+  }
+  function nextOf(filterFn, az) {
+    if (!SCHEDULE || !SCHEDULE.homeAndKids) return null;
+    var pool = (SCHEDULE.homeAndKids.events || []).filter(filterFn);
+    var up = upcomingFromPool(pool, az.dow, az.mins, 1);
+    return up[0] || null;
+  }
+  function renderWellness() {
+    var az = getAzParts();
+    var block = currentRhythmBlock(az);
+    var water = nextHydration(az);
+    var fuel = nextOf(function (e) { return /fuel|lunch|breakfast/i.test(e.id + ' ' + e.title); }, az);
+    var move = nextOf(function (e) { return /S&C|MUAY THAI|GAME DAY/i.test(e.cue || '') || /strength|muay|activities/i.test(e.title); }, az);
+    var wind = nextOf(function (e) { return /homelab|wind-down|dinner/i.test(e.id + ' ' + e.title); }, az);
+
+    function tile(cls, ico, kicker, ev, fallback) {
+      var when = ev ? whenLabel(ev) : (fallback ? fallback.label : '—');
+      var sub = ev ? ev.title : (fallback ? fallback.sub : 'Not on today’s schedule');
+      return '<div class="wl-tile ' + cls + (ev && ev.isNow ? ' is-now' : '') + '">' +
+        '<div class="wl-top"><span class="wl-ico" aria-hidden="true">' + ico + '</span><span class="wl-kicker">' + kicker + '</span></div>' +
+        '<div class="wl-when">' + esc(when) + '</div>' +
+        '<div class="wl-sub" title="' + esc(sub) + '">' + esc(sub) + '</div>' +
+      '</div>';
+    }
+
+    $('ovWellness').innerHTML =
+      '<div class="wl-focus">' +
+        '<div class="wl-focus-k">Right now &middot; ' + esc(block ? block.label : 'Today') + '</div>' +
+        '<div class="wl-focus-t">' + esc(block ? block.focus : 'Calm, kind and on time.') + '</div>' +
+      '</div>' +
+      '<div class="wl-grid">' +
+        tile('hydrate', '💧', 'Hydration', null, water) +
+        tile('fuel', '🍎', 'Fuel', fuel) +
+        tile('move', '🥊', 'Movement', move) +
+        tile('wind', '🌙', 'Wind-Down', wind) +
+      '</div>';
+  }
+
+  function tickClocks() {
+    var now = new Date();
+    try {
+      $('azTime').textContent = now.toLocaleTimeString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' });
+      $('ohTime').textContent = now.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) + ' ET';
+    } catch (e) {}
+    renderSchedule();
+    renderAppointments();
+    renderWellness();
+  }
+
+  function loadWeather() {
+    Promise.all([
+      fetch('https://api.open-meteo.com/v1/forecast?latitude=33.3210&longitude=-111.9475&current=temperature_2m&temperature_unit=fahrenheit').then(function (r) { return r.json(); }),
+      fetch('https://api.open-meteo.com/v1/forecast?latitude=41.0912&longitude=-81.5318&current=temperature_2m&temperature_unit=fahrenheit').then(function (r) { return r.json(); })
+    ]).then(function (res) {
+      if (res[0] && res[0].current && isFinite(res[0].current.temperature_2m)) { azWeather = Math.round(res[0].current.temperature_2m) + '°F'; $('azTemp').textContent = azWeather; }
+      if (res[1] && res[1].current && isFinite(res[1].current.temperature_2m)) { ohWeather = Math.round(res[1].current.temperature_2m) + '°F'; $('ohTemp').textContent = ohWeather; }
+      var w = $('labWeather'); if (w) w.textContent = azWeather + ' · ' + ohWeather;
+    }).catch(function () {});
+  }
+
+  // ---------- People & Inspiration slideshow ----------
+  function initialsOf(name) {
+    return String(name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join('') || '?';
+  }
+  function medallion(initials, accent, cls) {
+    var a = accent || '#f5bf4f';
+    var gid = 'md' + Math.random().toString(36).slice(2, 8);
+    var txt = String(initials || '?');
+    var fs = txt.length >= 3 ? 30 : (txt.length === 2 ? 38 : 48);
+    return '<svg class="medallion ' + (cls || '') + '" viewBox="0 0 120 120" aria-hidden="true">' +
+      '<defs><radialGradient id="' + gid + 'b" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="' + a + '" stop-opacity="0.34"/><stop offset="1" stop-color="#0b0907" stop-opacity="0.96"/></radialGradient>' +
+      '<linearGradient id="' + gid + 'r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset="0.5" stop-color="' + a + '"/><stop offset="1" stop-color="#5a3a10"/></linearGradient></defs>' +
+      '<circle cx="60" cy="60" r="56" fill="url(#' + gid + 'b)" stroke="url(#' + gid + 'r)" stroke-width="3"/>' +
+      '<circle cx="60" cy="60" r="47" fill="none" stroke="' + a + '" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="2 4"/>' +
+      '<text x="60" y="60" text-anchor="middle" dominant-baseline="central" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="' + fs + '" fill="#fff6df" letter-spacing="1">' + esc(txt) + '</text>' +
+    '</svg>';
+  }
+
+  var pp = { idx: 0, paused: false, timer: null, slides: [] };
+  function familyMembers() {
+    var fileMembers = (PEOPLE && PEOPLE.family && Array.isArray(PEOPLE.family.members)) ? PEOPLE.family.members.map(function (m) { var c = {}; for (var k in m) c[k] = m[k]; c.source = 'file'; return c; }) : [];
+    var local = loadList(FAMILY_KEY).map(function (m) { m.source = 'local'; return m; });
+    return fileMembers.concat(local).filter(function (m) { return m && m.name; });
+  }
+  function buildSlides() {
+    var base = (PEOPLE && Array.isArray(PEOPLE.slides)) ? PEOPLE.slides.slice() : [];
+    base.push({ id: 'family', isFamily: true, name: (PEOPLE && PEOPLE.family && PEOPLE.family.title) || 'Family Spotlight · Our Family Facts', theme: 'Our Family', accent: '#ffcf7a' });
+    pp.slides = base;
+    if (pp.idx >= base.length) pp.idx = 0;
+  }
+  function slideHtml(s) {
+    if (s.isFamily) {
+      var mem = familyMembers();
+      var inner;
+      if (mem.length) {
+        inner = '<div class="fam-grid fam-n' + Math.min(mem.length, 4) + '">' + mem.slice(0, 4).map(function (m) {
+          var facts = Array.isArray(m.facts) ? m.facts : String(m.facts || '').split('\n');
+          facts = facts.map(function (f) { return String(f).trim(); }).filter(Boolean).slice(0, 2);
+          return '<div class="fam-card">' + medallion(initialsOf(m.name), m.accent || '#ffcf7a', 'sm') +
+            '<div class="fam-copy"><div class="fam-name">' + esc(m.name) + '</div>' + (m.role ? '<div class="fam-role">' + esc(m.role) + '</div>' : '') +
+            facts.map(function (f) { return '<div class="fam-fact">' + esc(f) + '</div>'; }).join('') + '</div></div>';
+        }).join('') + '</div>';
+      } else {
+        inner = '<div class="fam-empty">' + medallion('♥', '#ffcf7a', 'lg') +
+          '<div class="pp-copy"><div class="pp-theme">Our Family</div><div class="pp-name">Family Spotlight</div>' +
+          '<div class="pp-quote">Every family has a story worth telling. This is where ours goes.</div>' +
+          '<ul class="pp-facts"><li>Add each family member’s card in Home Lab → Family Spotlight.</li><li>Share real facts, wins and favorite things. Nothing here is made up.</li><li>Cards save on this screen right away, no code needed.</li></ul></div></div>';
+      }
+      return '<div class="pp-slide family" style="--pp-accent:#ffcf7a">' +
+        (mem.length ? '<div class="pp-fam-head"><span class="pp-theme">Our Family</span><span class="pp-name sm">' + esc(s.name) + '</span></div>' : '') + inner + '</div>';
+    }
+    return '<div class="pp-slide" style="--pp-accent:' + esc(s.accent || '#f5bf4f') + '">' +
+      medallion(s.initials || initialsOf(s.name), s.accent, 'lg') +
+      '<div class="pp-copy">' +
+        '<div class="pp-theme">' + esc(s.theme) + '</div>' +
+        '<div class="pp-name">' + esc(s.name) + '<span class="pp-role">' + esc(s.role) + '</span></div>' +
+        '<blockquote class="pp-quote">“' + esc(s.quote) + '”<cite>' + esc(s.quoteSource) + '</cite></blockquote>' +
+        '<ul class="pp-facts">' + (s.facts || []).slice(0, 3).map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
+      '</div>' +
+    '</div>';
+  }
+  function renderSlide() {
+    if (!pp.slides.length) buildSlides();
+    var s = pp.slides[pp.idx];
+    $('ppStage').innerHTML = slideHtml(s);
+    $('ppDots').innerHTML = pp.slides.map(function (x, i) {
+      return '<span class="pp-dot' + (i === pp.idx ? ' on' : '') + '" title="' + esc(x.name) + '"></span>';
+    }).join('');
+    var bar = $('ppProgress');
+    bar.style.animation = 'none';
+    void bar.offsetWidth;
+    bar.style.animation = pp.paused ? 'none' : ('pp-fill ' + rotateSecs() + 's linear forwards');
+  }
+  function rotateSecs() { return (PEOPLE && Number(PEOPLE.rotateSeconds)) || 18; }
+  function schedule() {
+    clearTimeout(pp.timer);
+    if (!pp.paused) pp.timer = setTimeout(function () { step(1); }, rotateSecs() * 1000);
+  }
+  function step(d) {
+    if (!pp.slides.length) return;
+    pp.idx = (pp.idx + d + pp.slides.length) % pp.slides.length;
+    renderSlide();
+    schedule();
+  }
+  function togglePause() {
+    pp.paused = !pp.paused;
+    $('ppPause').innerHTML = pp.paused ? '&#x25B6;' : '&#x275A;&#x275A;';
+    $('ppPause').setAttribute('aria-label', pp.paused ? 'Play' : 'Pause');
+    $('peopleCard').classList.toggle('paused', pp.paused);
+    renderSlide();
+    schedule();
+    toast(pp.paused ? 'Slideshow paused' : 'Slideshow playing');
+  }
+  $('ppPrev').addEventListener('click', function () { step(-1); });
+  $('ppNext').addEventListener('click', function () { step(1); });
+  $('ppPause').addEventListener('click', togglePause);
+  (function () {
+    var sx = null;
+    var st = $('ppStage');
+    st.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    st.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+    });
+  })();
+
+  // ---------- Usage (AI Usage / AI Updates tabs only) ----------
+  function renderUsage() {
+    $('topUsageMeters').innerHTML = '<span class="usage-label-hd">Usage Left</span>' + BIG4.map(function (u) {
+      var raw = usageState[u.key];
+      var pct = (raw !== undefined && raw !== null && isFinite(Number(raw))) ? Math.max(0, Math.min(100, Math.round(Number(raw)))) : null;
+      return '<button class="ai-meter focusable" data-jump="usage">' +
+        '<img src="' + u.logo + '" alt="' + esc(u.name) + '" />' +
+        '<span>' + esc(u.name) + '</span>' +
+        '<span class="meter-bar"><span class="meter-fill" style="width:' + (pct !== null ? pct : 0) + '%"></span></span>' +
+        '<span class="meter-val">' + (pct !== null ? pct + '%' : '--%') + '</span>' +
+      '</button>';
+    }).join('');
+
+    $('usageGrid').innerHTML = BIG4.map(function (u) {
+      var raw = usageState[u.key];
+      var pct = (raw !== undefined && raw !== null && isFinite(Number(raw))) ? Math.max(0, Math.min(100, Math.round(Number(raw)))) : null;
+      return '<div class="u-card">' +
+        '<div class="cc-head"><div class="u-brand"><img src="' + u.logo + '" alt="" /><span class="cc-kicker">' + esc(u.name) + '</span></div><span class="cc-pill">' + (pct !== null ? 'LIVE' : 'HOOK READY') + '</span></div>' +
+        '<div class="u-big">' + (pct !== null ? pct + '%' : '--%') + '</div>' +
+        '<div class="u-track"><div class="u-fill" style="width:' + (pct !== null ? pct : 0) + '%"></div></div>' +
+        '<div class="ri-sub">' + esc(u.note) + '</div>' +
+      '</div>';
+    }).join('');
+    wireJumps($('topUsageMeters'));
+  }
+
+  function wireNativeLinks(root) {
+    qsa('[data-native-app], [data-native-input]', root).forEach(function (el) {
+      el.addEventListener('click', function (ev) {
+        launchNativeOrUrl(el.getAttribute('data-native-app'), el.getAttribute('data-native-input'), el.getAttribute('href'), el.getAttribute('data-label') || 'App', ev);
+      });
+    });
+  }
+
+  function renderApps() {
+    var appHref = function (a) { return a.isBia ? (settings.biaUrl || DEFAULT_BIA_URL) : a.url; };
+    $('ovDock').innerHTML = APPS.map(function (a) {
+      return '<a class="dock-tile focusable" data-app="' + esc(a.id) + '" data-native-app="' + esc(a.appId || '') + '" data-native-input="' + esc(a.inputId || '') + '" data-label="' + esc(a.name) + '" href="' + esc(appHref(a)) + '" title="' + esc(a.name) + '" style="--accent:' + a.accent + '">' +
+        '<img src="' + a.logo + '" alt="' + esc(a.name) + '" class="' + (a.inv ? 'inv' : '') + '" />' +
+      '</a>';
+    }).join('');
+
+    $('appsFullGrid').innerHTML = APPS.map(function (a) {
+      return '<a class="app-big focusable" data-native-app="' + esc(a.appId || '') + '" data-native-input="' + esc(a.inputId || '') + '" data-label="' + esc(a.name) + '" href="' + esc(appHref(a)) + '" title="' + esc(a.name) + '" style="--accent:' + a.accent + '">' +
+        '<img src="' + a.logo + '" alt="' + esc(a.name) + '" class="' + (a.inv ? 'inv' : '') + '" />' +
+        (a.badge ? '<span class="app-corner">' + esc(a.badge) + '</span>' : '') +
+      '</a>';
+    }).join('');
+
+    wireNativeLinks($('ovDock'));
+    wireNativeLinks($('appsFullGrid'));
+  }
 
   function resolveWatch(net, fallbackUrl) {
     var n = String(orVal(net, '')).toLowerCase();
@@ -162,293 +626,29 @@
     return '<span style="font-weight:900;color:#ffd97d">' + esc(p) + '</span>';
   }
 
-  function formatAz(iso) {
-    if (!iso) return 'Latest';
-    try {
-      return new Date(iso).toLocaleString('en-US', { timeZone: 'America/Phoenix', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' AZ';
-    } catch (e) { return 'Latest'; }
-  }
-  function shortDate(iso) {
-    if (!iso) return 'Live';
-    try {
-      return new Date(iso).toLocaleDateString('en-US', { timeZone: 'America/Phoenix', month: 'short', day: 'numeric' });
-    } catch (e) { return 'Live'; }
-  }
-  function countdown(ts, state) {
-    if (state === 'in') return { text: 'LIVE NOW', live: true };
-    var diff = ts - Date.now();
-    if (isNaN(diff) || diff <= 0) return { text: 'LIVE NOW', live: true };
-    var hrs = Math.floor(diff / 3600000); var days = Math.floor(hrs / 24);
-    if (days >= 1) return { text: 'IN ' + days + 'D ' + (hrs % 24) + 'H', live: false };
-    var mins = Math.floor((diff % 3600000) / 60000);
-    return { text: hrs > 0 ? ('IN ' + hrs + 'H ' + mins + 'M') : ('IN ' + mins + 'M'), live: false };
-  }
-
-  function getAzParts() {
-    var now = new Date();
-    try {
-      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Phoenix', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(now);
-      var map = {};
-      for (var i = 0; i < parts.length; i++) map[parts[i].type] = parts[i].value;
-      var dowMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
-      var hh = Number(map.hour === '24' ? 0 : map.hour);
-      var mm = Number(map.minute);
-      return { dow: dowMap[map.weekday] !== undefined ? dowMap[map.weekday] : now.getDay(), mins: hh * 60 + mm };
-    } catch (e) {
-      return { dow: now.getDay(), mins: now.getHours() * 60 + now.getMinutes() };
-    }
-  }
-  function parseHm(hm) {
-    var sp = String(orVal(hm, '00:00')).split(':');
-    return (Number(sp[0]) || 0) * 60 + (Number(sp[1]) || 0);
-  }
-  function upcomingFromPool(events, dow, nowMins, maxCount) {
-    var dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-    var out = [];
-    for (var offset = 0; offset <= 3 && out.length < maxCount; offset++) {
-      var td = (dow + offset) % 7;
-      var dayItems = (events || []).filter(function (e) { return Array.isArray(e.days) && e.days.indexOf(td) !== -1; })
-        .map(function (e) { return { title: e.title, start: e.start, end: e.end, displayTime: e.displayTime, icon: e.icon, startM: parseHm(e.start), endM: parseHm(e.end), offset: offset, dayName: dayNames[td] }; })
-        .sort(function (a, b) { return a.startM - b.startM; });
-      for (var j = 0; j < dayItems.length && out.length < maxCount; j++) {
-        var it = dayItems[j];
-        if (offset === 0 && it.endM <= nowMins) continue;
-        it.isNow = (offset === 0 && it.startM <= nowMins && nowMins < it.endM);
-        out.push(it);
-      }
-    }
-    return out;
-  }
-
-  function renderSchedule() {
-    var az = getAzParts();
-    var isTueThu = (az.dow === 2 || az.dow === 4);
-    var inWin = (az.dow >= 1 && az.dow <= 5) && (isTueThu ? (az.mins >= 495 && az.mins <= 950) : (az.mins >= 480 && az.mins <= 970));
-    $('schedStatusBadge').textContent = inWin ? 'WORK BLOCK ACTIVE' : 'NEXT UP QUEUED';
-
-    var homeRows = [];
-    var realtyRows = [];
-
-    if (SCHEDULE && SCHEDULE.homeAndKids && Array.isArray(SCHEDULE.homeAndKids.events)) {
-      var upH = upcomingFromPool(SCHEDULE.homeAndKids.events, az.dow, az.mins, 5);
-      homeRows = upH.map(function (ev, idx) {
-        var tLabel = (ev.offset > 0 ? ev.dayName + ' ' : '') + String(ev.displayTime || ev.start || '').split('\u2013')[0].trim();
-        return { time: (ev.icon ? ev.icon + ' ' : '') + tLabel, title: ev.title, cls: (ev.isNow || idx === 0) ? 'next-active' : '', badgeCls: '' };
-      });
-    } else if (SCHEDULE && Array.isArray(SCHEDULE.homeUpNext)) {
-      homeRows = SCHEDULE.homeUpNext.slice(0, 5).map(function (it, idx) {
-        return { time: (it.icon ? it.icon + ' ' : '') + (it.time || ''), title: it.title, cls: idx === 0 ? 'next-active' : '', badgeCls: '' };
-      });
-    }
-
-    if (SCHEDULE && SCHEDULE.oilgateRealty && Array.isArray(SCHEDULE.oilgateRealty.blocks)) {
-      var upB = upcomingFromPool(SCHEDULE.oilgateRealty.blocks, az.dow, az.mins, 3);
-      for (var i = 0; i < upB.length; i++) {
-        var b = upB[i];
-        var slot = (b.offset > 0 ? b.dayName + ' ' : '') + String(b.displayTime || b.start || '').replace(' AM', '').replace(' PM', '');
-        realtyRows.push({ time: slot, title: b.title, cls: (b.isNow || i === 0) ? 'next-active' : '', badgeCls: 'blue' });
-      }
-      var qPool = SCHEDULE.oilgateRealty.queue || [];
-      for (var k = 0; k < qPool.length && realtyRows.length < 5; k++) {
-        var q = qPool[k];
-        realtyRows.push({ time: (q && q.tag) ? q.tag : 'QUEUE', title: typeof q === 'string' ? q : q.title, cls: '', badgeCls: 'queue-tag' });
-      }
-    }
-
-    $('ovScheduleGrid').innerHTML =
-      '<div class="sched-col">' +
-        '<div class="sc-head"><span class="sc-title">Home &amp; Kids</span><span class="sc-sub">UP NEXT</span></div>' +
-        '<div class="sc-list">' +
-          homeRows.map(function (r) {
-            return '<div class="sc-row ' + r.cls + '"><span class="sc-time ' + r.badgeCls + '">' + esc(r.time) + '</span><span class="sc-text" title="' + esc(r.title) + '">' + esc(r.title) + '</span></div>';
-          }).join('') +
-        '</div>' +
-      '</div>' +
-      '<div class="sched-col">' +
-        '<div class="sc-head"><span class="sc-title">Oilgate Realty</span><span class="sc-sub">' + (isTueThu ? '8:15\u20133:50 T/TH' : '8:00\u20134:10 M/W/F') + '</span></div>' +
-        '<div class="sc-list">' +
-          realtyRows.map(function (r) {
-            return '<div class="sc-row ' + r.cls + '"><span class="sc-time ' + r.badgeCls + '">' + esc(r.time) + '</span><span class="sc-text" title="' + esc(r.title) + '">' + esc(r.title) + '</span></div>';
-          }).join('') +
-        '</div>' +
-      '</div>';
-  }
-
-  function tickClocks() {
-    var now = new Date();
-    try {
-      $('azTime').textContent = now.toLocaleTimeString('en-US', { timeZone: 'America/Phoenix', hour: 'numeric', minute: '2-digit' });
-      $('ohTime').textContent = now.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) + ' ET';
-    } catch (e) {}
-    renderSchedule();
-  }
-
-  function loadWeather() {
-    Promise.all([
-      fetch('https://api.open-meteo.com/v1/forecast?latitude=33.3210&longitude=-111.9475&current=temperature_2m&temperature_unit=fahrenheit').then(function (r) { return r.json(); }),
-      fetch('https://api.open-meteo.com/v1/forecast?latitude=41.0912&longitude=-81.5318&current=temperature_2m&temperature_unit=fahrenheit').then(function (r) { return r.json(); })
-    ]).then(function (res) {
-      if (res[0] && res[0].current && isFinite(res[0].current.temperature_2m)) { azWeather = Math.round(res[0].current.temperature_2m) + '\u00b0F'; $('azTemp').textContent = azWeather; }
-      if (res[1] && res[1].current && isFinite(res[1].current.temperature_2m)) { ohWeather = Math.round(res[1].current.temperature_2m) + '\u00b0F'; $('ohTemp').textContent = ohWeather; }
-      renderHomeLab();
-    }).catch(function () {});
-  }
-
-  function renderUsage() {
-    $('topUsageMeters').innerHTML = '<span class="usage-label-hd">Usage Left</span>' + BIG4.map(function (u) {
-      var raw = usageState[u.key];
-      var pct = (raw !== undefined && raw !== null && isFinite(Number(raw))) ? Math.max(0, Math.min(100, Math.round(Number(raw)))) : null;
-      return '<button class="ai-meter focusable" data-jump="usage">' +
-        '<img src="' + u.logo + '" alt="' + esc(u.name) + '" />' +
-        '<span>' + esc(u.name) + '</span>' +
-        '<span class="meter-bar"><span class="meter-fill" style="width:' + (pct !== null ? pct : 0) + '%"></span></span>' +
-        '<span class="meter-val">' + (pct !== null ? pct + '%' : '--%') + '</span>' +
-      '</button>';
-    }).join('');
-
-    $('usageGrid').innerHTML = BIG4.map(function (u) {
-      var raw = usageState[u.key];
-      var pct = (raw !== undefined && raw !== null && isFinite(Number(raw))) ? Math.max(0, Math.min(100, Math.round(Number(raw)))) : null;
-      return '<div class="u-card">' +
-        '<div class="cc-head"><div class="u-brand"><img src="' + u.logo + '" alt="" /><span class="cc-kicker">' + esc(u.name) + '</span></div><span class="cc-pill">' + (pct !== null ? 'LIVE' : 'HOOK READY') + '</span></div>' +
-        '<div class="u-big">' + (pct !== null ? pct + '%' : '--%') + '</div>' +
-        '<div class="u-track"><div class="u-fill" style="width:' + (pct !== null ? pct : 0) + '%"></div></div>' +
-        '<div class="ri-sub">' + esc(u.note) + '</div>' +
-      '</div>';
-    }).join('');
-
-    qsa('[data-jump="usage"]', $('topUsageMeters')).forEach(function (b) {
-      b.addEventListener('click', function () { switchTab('usage'); });
-    });
-  }
-
-  function wireNativeLinks(root) {
-    qsa('[data-native-app], [data-native-input]', root).forEach(function (el) {
-      el.addEventListener('click', function (ev) {
-        launchNativeOrUrl(el.getAttribute('data-native-app'), el.getAttribute('data-native-input'), el.getAttribute('href'), el.getAttribute('data-label') || 'App', ev);
-      });
-    });
-  }
-
-  function renderApps() {
-    var appHref = function (a) { return a.isBia ? (settings.biaUrl || DEFAULT_BIA_URL) : a.url; };
-    $('ovDock').innerHTML = APPS.map(function (a) {
-      return '<a class="dock-tile focusable" data-native-app="' + esc(a.appId || '') + '" data-native-input="' + esc(a.inputId || '') + '" data-label="' + esc(a.name) + '" href="' + esc(appHref(a)) + '" title="' + esc(a.name) + '" style="--accent:' + a.accent + '">' +
-        '<img src="' + a.logo + '" alt="' + esc(a.name) + '" class="' + (a.inv ? 'inv' : '') + '" />' +
-      '</a>';
-    }).join('');
-
-    $('appsFullGrid').innerHTML = APPS.map(function (a) {
-      return '<a class="app-big focusable" data-native-app="' + esc(a.appId || '') + '" data-native-input="' + esc(a.inputId || '') + '" data-label="' + esc(a.name) + '" href="' + esc(appHref(a)) + '" title="' + esc(a.name) + '" style="--accent:' + a.accent + '">' +
-        '<img src="' + a.logo + '" alt="' + esc(a.name) + '" class="' + (a.inv ? 'inv' : '') + '" />' +
-        (a.badge ? '<span class="app-corner">' + esc(a.badge) + '</span>' : '') +
-      '</a>';
-    }).join('');
-
-    wireNativeLinks($('ovDock'));
-    wireNativeLinks($('appsFullGrid'));
-  }
-
+  // Sports + AI fleet live only on their own tabs now (family-first Overview).
   function renderDataViews() {
     var teams = (FEEDS.teams || []).filter(function (t) { return t.sport !== 'NCAAB'; });
     var fights = FEEDS.fights || [];
     var aiNews = FEEDS.aiNews || [];
     var fleet = FEEDS.fleet || [];
 
-    var g1 = teams[0]; var g2 = teams[1]; var f1 = fights[0]; var ai1 = aiNews[0];
-    var w1 = g1 ? resolveWatch(g1.network, g1.url) : null;
-    var w2 = g2 ? resolveWatch(g2.network, g2.url) : null;
-    var wf = f1 ? resolveWatch(f1.network, f1.url) : null;
-    var cd1 = g1 ? countdown(g1.ts, g1.state) : null;
-    var cd2 = g2 ? countdown(g2.ts, g2.state) : null;
-    var cdf = f1 ? countdown(f1.ts, 'pre') : null;
-
-    function buildGameQuad(g, w, cd) {
-      if (!g) return '';
-      var selfNick = String(orVal(g.team, '')).split(' ').pop();
-      var oppNick = orVal(g.oppName, g.oppAbbr);
-      return '<a class="q-tile focusable" data-native-app="' + esc(w.appId) + '" data-label="' + esc(g.team) + '" href="' + esc(w.url) + '">' +
-        '<div class="cc-head"><span class="cc-kicker">' + esc(g.sport) + ' &middot; ' + esc(g.team) + '</span><span class="cc-pill ' + (cd.live ? 'live' : '') + '">' + esc(cd.text) + '</span></div>' +
-        '<div class="q-arena">' +
-          '<div class="q-side">' + (g.selfLogo ? '<img src="' + esc(g.selfLogo) + '" alt="' + esc(g.selfAbbr) + '" />' : '') + '<div class="q-team-meta"><span class="q-abbr">' + esc(g.selfAbbr || g.badge) + '</span><span class="q-nick">' + esc(selfNick) + '</span></div></div>' +
-          '<span class="q-vs-badge">' + (g.homeAway === 'away' ? '@' : 'VS') + '</span>' +
-          '<div class="q-side">' + (g.oppLogo ? '<img src="' + esc(g.oppLogo) + '" alt="' + esc(g.oppAbbr) + '" />' : '') + '<div class="q-team-meta"><span class="q-abbr">' + esc(g.oppAbbr) + '</span><span class="q-nick">' + esc(oppNick) + '</span></div></div>' +
-        '</div>' +
-        '<div class="q-foot"><span>' + esc(g.liveScore || formatAz(g.date)) + '</span><span class="q-foot-cta">' + esc(w.label) + ' &rarr;</span></div>' +
-      '</a>';
-    }
-
-    var quadHtml = buildGameQuad(g1, w1, cd1) + buildGameQuad(g2, w2, cd2);
-
-    if (f1) {
-      var hasPoster = Boolean(f1.image);
-      quadHtml += '<a class="q-tile focusable" data-native-app="' + esc(wf.appId) + '" data-label="' + esc(f1.title) + '" href="' + esc(wf.url) + '">' +
-        '<div class="cc-head"><span class="cc-kicker">NEXT FIGHT &middot; ' + esc(f1.promotion) + '</span><span class="cc-pill">' + esc(cdf.text) + '</span></div>' +
-        '<div class="q-feature">' +
-          '<div class="q-poster-box ' + (hasPoster ? 'cover' : '') + '">' + (hasPoster ? '<img src="' + esc(f1.image) + '" alt="" />' : promoLogo(f1.promotion, '')) + '</div>' +
-          '<div class="q-feat-copy"><div class="q-feat-title">' + esc(f1.title) + '</div><div class="q-feat-sub">' + esc(f1.network) + '</div></div>' +
-        '</div>' +
-        '<div class="q-foot"><span>' + esc(formatAz(f1.date)) + '</span><span class="q-foot-cta">' + esc(wf.label) + ' &rarr;</span></div>' +
-      '</a>';
-    }
-
-    var aiThumb = (ai1 && ai1.image) ? ai1.image : 'assets/c44-mark-alpha.webp';
-    quadHtml += '<a class="q-tile focusable" href="' + esc(ai1 ? ai1.url : 'https://www.therundown.ai/') + '">' +
-      '<div class="cc-head"><span class="cc-kicker">THE RUNDOWN AI</span><span class="cc-pill">TOP STORY</span></div>' +
-      '<div class="q-feature">' +
-        '<div class="q-poster-box cover"><img src="' + esc(aiThumb) + '" alt="Rundown AI" /></div>' +
-        '<div class="q-feat-copy"><div class="q-feat-title">' + esc(ai1 ? ai1.title : 'Latest AI Briefing') + '</div><div class="q-feat-sub">' + esc(ai1 ? ai1.summary : 'Read today\u2019s top AI story') + '</div></div>' +
-      '</div>' +
-      '<div class="q-foot"><span>' + esc(ai1 && ai1.publishedAt ? formatAz(ai1.publishedAt) : 'Daily AI Briefing') + '</span><span class="q-foot-cta">Read Story &rarr;</span></div>' +
-    '</a>';
-
-    $('ovQuad').innerHTML = quadHtml;
-    wireNativeLinks($('ovQuad'));
-
-    var topThreeFleet = fleet.slice(0, 3);
-    var nextThreeFights = fights.slice(0, 3);
-    $('ovBottom').innerHTML =
-      '<div class="calm-card">' +
-        '<div class="cc-head"><span class="cc-kicker">Latest Fleet Updates</span><button class="cc-link focusable" data-jump="updates">All 8 Agents &amp; Rundown &rarr;</button></div>' +
-        '<div class="fleet-mini-list">' +
-          topThreeFleet.map(function (r) {
-            return '<a class="fleet-mini-row focusable" href="' + esc(r.url) + '">' +
-              '<div class="fmr-l"><div class="fmr-icon-box"><img src="' + esc(fixLogoPath(r.logo)) + '" alt="" /></div>' +
-              '<div style="min-width:0;flex:1"><div class="fmr-title">' + esc(r.name) + ' &middot; <span style="color:var(--gold)">' + esc(r.version) + '</span></div><div class="fmr-desc">' + esc(r.summary) + '</div></div></div>' +
-              '<div class="fmr-right"><span class="cc-pill">' + esc(r.date || shortDate(r.publishedAt)) + '</span><span class="fmr-cta">Notes &rarr;</span></div></a>';
-          }).join('') +
-        '</div>' +
-      '</div>' +
-      '<div class="calm-card">' +
-        '<div class="cc-head"><span class="cc-kicker">Fight Radar</span><button class="cc-link focusable" data-jump="sports">All Sports &amp; Fights &rarr;</button></div>' +
-        '<div class="fleet-mini-list">' +
-          nextThreeFights.map(function (ft) {
-            var fw = resolveWatch(ft.network, ft.url);
-            return '<a class="fleet-mini-row focusable" data-native-app="' + esc(fw.appId) + '" data-label="' + esc(ft.title) + '" href="' + esc(fw.url) + '">' +
-              '<div class="fmr-l"><div class="fmr-promo-box">' + promoLogo(ft.promotion, '') + '</div>' +
-              '<div style="min-width:0;flex:1"><div class="fmr-title">' + esc(ft.title) + '</div><div class="fmr-desc">' + esc(formatAz(ft.date)) + ' &middot; ' + esc(ft.network) + '</div></div></div>' +
-              '<div class="fmr-right"><span class="cc-pill">' + esc(countdown(ft.ts, 'pre').text) + '</span><span class="fmr-cta">' + esc(fw.label) + ' &rarr;</span></div></a>';
-          }).join('') +
-        '</div>' +
-      '</div>';
-    wireNativeLinks($('ovBottom'));
-
     $('sportsTeams').innerHTML = teams.map(function (t) {
       var w = resolveWatch(t.network, t.url); var cd = countdown(t.ts, t.state);
       return '<a class="row-item focusable" data-native-app="' + esc(w.appId) + '" data-label="' + esc(t.team) + '" href="' + esc(w.url) + '">' +
         '<div class="ri-l"><div class="ri-logos">' + (t.selfLogo ? '<img src="' + esc(t.selfLogo) + '" class="t" alt="" />' : '') + '<span style="font-size:10px;font-weight:900;color:var(--gold)">' + (t.homeAway === 'away' ? '@' : 'VS') + '</span>' + (t.oppLogo ? '<img src="' + esc(t.oppLogo) + '" class="t" alt="" />' : '') + '</div>' +
-        '<div class="ri-text"><div class="ri-title">' + esc(t.team) + ' ' + esc(t.title) + '</div><div class="ri-sub">' + esc(t.sport) + ' &middot; ' + esc(formatAz(t.date)) + '</div></div></div>' +
+        '<div class="ri-text"><div class="ri-title">' + esc(t.team) + ' ' + esc(t.title) + '</div><div class="ri-sub">' + esc(t.sport) + ' &middot; ' + esc(t.liveScore || formatAz(t.date)) + '</div></div></div>' +
         '<div class="ri-r"><span class="cc-pill ' + (cd.live ? 'live' : '') + '">' + esc(cd.text) + '</span><div class="ri-sub">' + esc(w.label) + ' &rarr;</div></div></a>';
-    }).join('');
+    }).join('') || '<div class="row-item"><span class="ri-sub">No games on the feed right now.</span></div>';
     wireNativeLinks($('sportsTeams'));
 
     $('sportsFights').innerHTML = fights.map(function (ft) {
       var w = resolveWatch(ft.network, ft.url);
       return '<a class="row-item focusable" data-native-app="' + esc(w.appId) + '" data-label="' + esc(ft.title) + '" href="' + esc(w.url) + '">' +
         '<div class="ri-l"><div class="ri-logos">' + promoLogo(ft.promotion, 'p') + '</div>' +
-        '<div class="ri-text"><div class="ri-title">' + esc(ft.title) + '</div><div class="ri-sub">' + esc(formatAz(ft.date)) + '</div></div></div>' +
+        '<div class="ri-text"><div class="ri-title">' + esc(ft.title) + '</div><div class="ri-sub">' + esc(formatAz(ft.date)) + ' &middot; ' + esc(ft.network) + '</div></div></div>' +
         '<div class="ri-r"><span class="cc-pill">' + esc(countdown(ft.ts, 'pre').text) + '</span><div class="ri-sub">' + esc(w.label) + ' &rarr;</div></div></a>';
-    }).join('');
+    }).join('') || '<div class="row-item"><span class="ri-sub">No fights on the feed right now.</span></div>';
     wireNativeLinks($('sportsFights'));
 
     $('aiFleetList').innerHTML = fleet.map(function (r) {
@@ -460,15 +660,12 @@
 
     $('aiRundownList').innerHTML = aiNews.slice(0, 7).map(function (n) {
       return '<a class="row-item focusable" href="' + esc(n.url) + '">' +
-        '<div class="ri-l">' + (n.image ? '<img src="' + esc(n.image) + '" class="ri-thumb" alt="" />' : '') +
+        '<div class="ri-l">' + (n.image ? '<img src="' + esc(n.image) + '" class="ri-thumb" alt="" onerror="this.remove()" />' : '') +
         '<div class="ri-text"><div class="ri-title">' + esc(n.title) + '</div><div class="ri-sub">' + esc(n.summary) + '</div></div></div></a>';
     }).join('');
-
-    qsa('[data-jump]').forEach(function (b) {
-      b.onclick = function () { switchTab(b.getAttribute('data-jump')); };
-    });
   }
 
+  // ---------- Home Lab ----------
   function renderHomeLab() {
     $('labGrid').innerHTML =
       '<div class="u-card">' +
@@ -478,14 +675,14 @@
       '</div>' +
       '<div class="u-card">' +
         '<div class="cc-head"><span class="cc-kicker">CHANDLER &amp; AKRON</span><span class="cc-pill">LIVE</span></div>' +
-        '<div class="u-big">' + esc(azWeather) + ' &middot; ' + esc(ohWeather) + '</div>' +
-        '<div class="ri-sub">Live outdoor weather for 6151 W. Shannon St &amp; 205 Oakdale Ave &middot; Native LG TV Bridge wired at /c44-tv</div>' +
+        '<div class="u-big" id="labWeather">' + esc(azWeather) + ' &middot; ' + esc(ohWeather) + '</div>' +
+        '<div class="ri-sub">Live outdoor weather for 6151 W. Shannon St &amp; 205 Oakdale Ave &middot; Native LG TV bridge wired</div>' +
       '</div>' +
       '<div class="u-card">' +
         '<div class="cc-head"><span class="cc-kicker">LIVE CONNECTIONS</span></div>' +
-        '<label class="field-sm">BIA Academy URL<input id="inBia" value="' + esc(settings.biaUrl) + '" /></label>' +
-        '<label class="field-sm">Schedule JSON URL (Kids + Oilgate Realty)<input id="inSched" value="' + esc(settings.scheduleUrl) + '" placeholder="data/schedule.json" /></label>' +
-        '<label class="field-sm">Home Assistant / Usage JSON URL<input id="inHome" value="' + esc(settings.homeUrl) + '" placeholder="http://192.168.68.x:8123/local/channel44.json" /></label>' +
+        '<label class="field-sm">BIA Academy URL<input class="focusable" id="inBia" value="' + esc(settings.biaUrl) + '" /></label>' +
+        '<label class="field-sm">Schedule JSON URL (Kids + Oilgate Realty)<input class="focusable" id="inSched" value="' + esc(settings.scheduleUrl) + '" placeholder="data/schedule.json" /></label>' +
+        '<label class="field-sm">Home Assistant / Usage JSON URL<input class="focusable" id="inHome" value="' + esc(settings.homeUrl) + '" placeholder="http://192.168.68.x:8123/local/home-display.json" /></label>' +
         '<button class="btn-gold focusable" id="saveLab">Save</button>' +
       '</div>';
 
@@ -494,35 +691,123 @@
       settings.scheduleUrl = $('inSched').value.trim();
       settings.homeUrl = $('inHome').value.trim();
       localStorage.setItem(STORE_KEY, JSON.stringify(settings));
-      function checkLgBridge() {
-    fetchWithTimeout(TV_BRIDGE_BASE + '/health', { method: 'GET' }, 2200)
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        if (j && j.ok) {
-          if ($('lgBridgeDot')) $('lgBridgeDot').classList.add('online');
-          if ($('lgBridgeText')) $('lgBridgeText').textContent = 'LG TV · READY';
-        }
-      }).catch(function () {});
-  }
-  checkLgBridge();
-  setInterval(checkLgBridge, 30000);
-  renderApps();
+      renderApps();
       loadAllData();
       toast('Saved Home Display settings');
     };
+    renderFamilyDrawer();
+    renderApptDrawer();
   }
 
+  var familyEditId = null;
+  function renderFamilyDrawer() {
+    var members = familyMembers();
+    var editing = familyEditId ? loadList(FAMILY_KEY).filter(function (m) { return m.id === familyEditId; })[0] : null;
+    $('familyDrawer').innerHTML =
+      '<div class="cc-head"><span class="cc-kicker">Family Spotlight &middot; Our Family Facts</span><span class="cc-pill">' + members.length + ' CARD' + (members.length === 1 ? '' : 'S') + '</span></div>' +
+      '<div class="ri-sub">Real family members and facts only. Saved on this screen and shown in the People &amp; Inspiration slideshow.</div>' +
+      '<div class="drawer-list">' + (members.length ? members.map(function (m) {
+        return '<div class="drawer-row">' + medallion(initialsOf(m.name), '#ffcf7a', 'xs') +
+          '<div class="dr-copy"><div class="dr-t">' + esc(m.name) + (m.role ? ' <span class="dr-s">&middot; ' + esc(m.role) + '</span>' : '') + '</div></div>' +
+          (m.source === 'local' ? '<button class="cc-link focusable" data-fam-edit="' + esc(m.id) + '">Edit</button><button class="cc-link danger focusable" data-fam-del="' + esc(m.id) + '">Remove</button>' : '<span class="dr-s">from data file</span>') +
+        '</div>';
+      }).join('') : '<div class="ri-sub">No family cards yet.</div>') + '</div>' +
+      '<label class="field-sm">Name<input class="focusable" id="famName" maxlength="40" value="' + esc(editing ? editing.name : '') + '" /></label>' +
+      '<label class="field-sm">Role (optional, e.g. Dad, Big Sister)<input class="focusable" id="famRole" maxlength="40" value="' + esc(editing ? editing.role || '' : '') + '" /></label>' +
+      '<label class="field-sm">Facts (one per line, up to 3)<textarea class="focusable" id="famFacts" rows="3" maxlength="400">' + esc(editing ? (editing.facts || []).join('\n') : '') + '</textarea></label>' +
+      '<div class="btn-row"><button class="btn-gold focusable" id="famSave">' + (editing ? 'Save Changes' : 'Add Family Card') + '</button>' +
+      (editing ? '<button class="btn-ghost focusable" id="famCancel">Cancel</button>' : '') + '</div>';
+
+    $('famSave').onclick = function () {
+      var name = $('famName').value.trim();
+      if (!name) { toast('Add a name first'); return; }
+      var facts = $('famFacts').value.split('\n').map(function (f) { return f.trim(); }).filter(Boolean).slice(0, 3);
+      var list = loadList(FAMILY_KEY);
+      if (familyEditId) {
+        list = list.map(function (m) { return m.id === familyEditId ? { id: m.id, name: name, role: $('famRole').value.trim(), facts: facts } : m; });
+      } else {
+        list.push({ id: uid(), name: name, role: $('famRole').value.trim(), facts: facts });
+      }
+      saveList(FAMILY_KEY, list);
+      familyEditId = null;
+      renderFamilyDrawer();
+      buildSlides(); renderSlide();
+      toast('Family card saved');
+    };
+    if ($('famCancel')) $('famCancel').onclick = function () { familyEditId = null; renderFamilyDrawer(); };
+    qsa('[data-fam-edit]', $('familyDrawer')).forEach(function (b) {
+      b.onclick = function () { familyEditId = b.getAttribute('data-fam-edit'); renderFamilyDrawer(); };
+    });
+    qsa('[data-fam-del]', $('familyDrawer')).forEach(function (b) {
+      b.onclick = function () {
+        var id = b.getAttribute('data-fam-del');
+        saveList(FAMILY_KEY, loadList(FAMILY_KEY).filter(function (m) { return m.id !== id; }));
+        if (familyEditId === id) familyEditId = null;
+        renderFamilyDrawer(); buildSlides(); renderSlide();
+        toast('Family card removed');
+      };
+    });
+  }
+
+  function renderApptDrawer() {
+    var appts = allAppointments().sort(function (a, b) { return (a.date + (a.time || '')) < (b.date + (b.time || '')) ? -1 : 1; });
+    $('apptDrawer').innerHTML =
+      '<div class="cc-head"><span class="cc-kicker">Appointments</span><span class="cc-pill">' + appts.length + ' ON FILE</span></div>' +
+      '<div class="ri-sub">Real appointments and reminders. Shown on Overview under Upcoming Appointments.</div>' +
+      '<div class="drawer-list">' + (appts.length ? appts.map(function (a) {
+        return '<div class="drawer-row"><div class="dr-copy"><div class="dr-t">' + esc(a.title) + (a.who ? ' <span class="dr-s">&middot; ' + esc(a.who) + '</span>' : '') + '</div><div class="dr-s">' + esc(apptWhen(a)) + '</div></div>' +
+          (a.source === 'local' ? '<button class="cc-link danger focusable" data-appt-del="' + esc(a.id) + '">Remove</button>' : '<span class="dr-s">from data file</span>') + '</div>';
+      }).join('') : '<div class="ri-sub">No appointments yet.</div>') + '</div>' +
+      '<div class="field-row"><label class="field-sm">Date<input class="focusable" type="date" id="apDate" value="' + esc(azDateKey()) + '" /></label>' +
+      '<label class="field-sm">Time<input class="focusable" type="time" id="apTime" /></label></div>' +
+      '<label class="field-sm">What<input class="focusable" id="apTitle" maxlength="70" placeholder="e.g. Dentist, parent-teacher conference" /></label>' +
+      '<label class="field-sm">Who (optional)<input class="focusable" id="apWho" maxlength="30" /></label>' +
+      '<button class="btn-gold focusable" id="apSave">Add Appointment</button>';
+
+    $('apSave').onclick = function () {
+      var date = $('apDate').value; var title = $('apTitle').value.trim();
+      if (!date || !title) { toast('Add a date and what it is'); return; }
+      var list = loadList(APPT_KEY);
+      list.push({ id: uid(), date: date, time: $('apTime').value || '', title: title, who: $('apWho').value.trim() });
+      saveList(APPT_KEY, list);
+      renderApptDrawer(); renderAppointments();
+      toast('Appointment added');
+    };
+    qsa('[data-appt-del]', $('apptDrawer')).forEach(function (b) {
+      b.onclick = function () {
+        var id = b.getAttribute('data-appt-del');
+        saveList(APPT_KEY, loadList(APPT_KEY).filter(function (a) { return a.id !== id; }));
+        renderApptDrawer(); renderAppointments();
+        toast('Appointment removed');
+      };
+    });
+  }
+
+  // ---------- Data loading ----------
   function loadAllData() {
     fetch('data/feeds.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
       FEEDS = d || FEEDS;
       renderDataViews();
     }).catch(function () {});
 
-    var sUrl = (settings.scheduleUrl || 'data/schedule.json') + '?t=' + Date.now();
-    fetch(sUrl).then(function (r) { return r.json(); }).then(function (s) {
+    var sUrl = settings.scheduleUrl || 'data/schedule.json';
+    fetch(sUrl + (sUrl.indexOf('?') === -1 ? '?' : '&') + 't=' + Date.now()).then(function (r) { return r.json(); }).then(function (s) {
       SCHEDULE = s;
       renderSchedule();
+      renderAppointments();
+      renderWellness();
+      renderApptDrawer();
     }).catch(function () {});
+
+    fetch('data/people.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (p) {
+      var first = !PEOPLE;
+      PEOPLE = p;
+      buildSlides();
+      if (first) { renderSlide(); schedule(); }
+      renderFamilyDrawer();
+    }).catch(function () {
+      if (!$('ppStage').innerHTML) { buildSlides(); renderSlide(); schedule(); }
+    });
 
     if (settings.usageUrl) {
       fetch(settings.usageUrl).then(function (r) { return r.json(); }).then(function (u) {
@@ -542,13 +827,20 @@
     }
   }
 
-  // TV Remote 2D D-Pad + Fullscreen 'F' + Number Tab Shortcuts
+  // ---------- TV remote: D-pad, Fullscreen 'F', number tabs, slideshow keys ----------
   document.addEventListener('keydown', function (e) {
     var tag = (document.activeElement && document.activeElement.tagName) ? document.activeElement.tagName.toUpperCase() : '';
     var inInput = (tag === 'INPUT' || tag === 'TEXTAREA');
     if (!inInput && (e.key === 'f' || e.key === 'F')) { e.preventDefault(); toggleFs(); return; }
-    var tabList = ['overview', 'apps', 'sports', 'updates', 'usage', 'homelab'];
-    if (!inInput && /^[1-6]$/.test(e.key)) { switchTab(tabList[Number(e.key) - 1]); return; }
+    if (!inInput && /^[1-6]$/.test(e.key)) { switchTab(TAB_LIST[Number(e.key) - 1]); return; }
+
+    // Slideshow: Channel Up/Down (PageUp/PageDown on LG), < > keys, Play/Pause, P
+    if (!inInput && currentTab === 'overview') {
+      var k = e.key; var kc = e.keyCode;
+      if (k === 'PageUp' || k === 'ChannelUp' || k === '.' || k === '>' || k === 'MediaTrackNext' || kc === 33 || kc === 427) { e.preventDefault(); step(1); return; }
+      if (k === 'PageDown' || k === 'ChannelDown' || k === ',' || k === '<' || k === 'MediaTrackPrevious' || kc === 34 || kc === 428) { e.preventDefault(); step(-1); return; }
+      if (k === 'p' || k === 'P' || k === 'MediaPlayPause' || kc === 415 || kc === 19) { e.preventDefault(); togglePause(); return; }
+    }
     if (inInput || ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(e.key) === -1) return;
 
     var vis = qsa('.focusable').filter(function (el) { return el.offsetParent !== null; });
@@ -574,24 +866,17 @@
       var sc = pri + ort;
       if (!best || sc < best.sc) best = { el: el, sc: sc };
     }
-    if (best) best.el.focus();
+    if (best) { best.el.focus(); if (best.el.scrollIntoView) best.el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
   });
 
-  function checkLgBridge() {
-    fetchWithTimeout(TV_BRIDGE_BASE + '/health', { method: 'GET' }, 2200)
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        if (j && j.ok) {
-          if ($('lgBridgeDot')) $('lgBridgeDot').classList.add('online');
-          if ($('lgBridgeText')) $('lgBridgeText').textContent = 'LG TV · READY';
-        }
-      }).catch(function () {});
-  }
+  // ---------- Boot ----------
+  switchTab('overview');
   checkLgBridge();
   setInterval(checkLgBridge, 30000);
   renderApps();
   renderUsage();
   renderHomeLab();
+  buildSlides();
   tickClocks();
   setInterval(tickClocks, 15000);
   loadWeather();

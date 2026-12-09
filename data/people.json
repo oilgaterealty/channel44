@@ -1,0 +1,72 @@
+{
+  "version": "4.0",
+  "rotateSeconds": 18,
+  "slides": [
+    {
+      "id": "mlk",
+      "name": "Martin Luther King Jr.",
+      "initials": "MLK",
+      "role": "Civil Rights Leader · 1929–1968",
+      "theme": "Leadership & Courage",
+      "accent": "#f5bf4f",
+      "quote": "Darkness cannot drive out darkness; only light can do that. Hate cannot drive out hate; only love can do that.",
+      "quoteSource": "Strength to Love, 1963",
+      "facts": [
+        "Led the civil rights movement with nonviolent protest, starting with the 1955–56 Montgomery Bus Boycott.",
+        "Gave his \"I Have a Dream\" speech at the 1963 March on Washington in front of about 250,000 people.",
+        "Won the 1964 Nobel Peace Prize at age 35, one of the youngest winners ever."
+      ]
+    },
+    {
+      "id": "obama",
+      "name": "Barack Obama",
+      "initials": "BO",
+      "role": "44th President of the United States",
+      "theme": "Service & Possibility",
+      "accent": "#7fb2ff",
+      "quote": "Change will not come if we wait for some other person or some other time. We are the ones we've been waiting for.",
+      "quoteSource": "Speech in Chicago, February 5, 2008",
+      "facts": [
+        "Served as the 44th U.S. President from 2009 to 2017.",
+        "Worked as a community organizer in Chicago and taught constitutional law at the University of Chicago.",
+        "His 2008 election made him the first African American President of the United States."
+      ]
+    },
+    {
+      "id": "lebron",
+      "name": "LeBron James",
+      "initials": "LJ",
+      "role": "NBA Champion · Akron, Ohio",
+      "theme": "Discipline & Akron Roots",
+      "accent": "#ffb347",
+      "quote": "Strive for greatness.",
+      "quoteSource": "LeBron James · personal motto",
+      "facts": [
+        "Born and raised in Akron, Ohio, and starred at St. Vincent–St. Mary High School. Home roots!",
+        "4x NBA Champion, and in 2023 became the NBA's all-time leading scorer.",
+        "Opened the I PROMISE School in Akron in 2018 to help kids who need extra support."
+      ]
+    },
+    {
+      "id": "drake",
+      "name": "Drake",
+      "initials": "D",
+      "role": "Artist & Storyteller · Toronto",
+      "theme": "Creativity & Longevity",
+      "accent": "#c9a7ff",
+      "quote": "Started from the bottom, now we're here.",
+      "quoteSource": "\"Started from the Bottom\", 2013",
+      "facts": [
+        "Grew up in Toronto and started as an actor on Degrassi: The Next Generation before music.",
+        "Holds the record for the most Billboard Hot 100 chart entries of any artist.",
+        "Known for blending singing and rap, which helped shape hip-hop and R&B for more than a decade."
+      ]
+    }
+  ],
+  "family": {
+    "title": "Family Spotlight · Our Family Facts",
+    "theme": "Our Family",
+    "note": "Real family cards only. Add or edit them in Home Lab → Family Spotlight; nothing here is made up.",
+    "members": []
+  }
+}

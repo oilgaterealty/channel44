@@ -1,5 +1,5 @@
 {
-  "version": "3.5",
+  "version": "4.0",
   "timezone": "America/Phoenix",
   "homeAndKids": {
     "label": "Home & Kids · UP NEXT",
@@ -272,6 +272,27 @@
         "title": "Akron Vacation Rentals — Turnovers, dynamic pricing & guest check-ins",
         "tag": "STR OPS"
       }
+    ]
+  },
+  "appointments": [],
+  "appointmentsNote": "Add real appointments only, e.g. { \"date\": \"2026-12-15\", \"time\": \"15:30\", \"title\": \"Dentist\", \"who\": \"Kids\" }. Home Lab can also add them on this device.",
+  "familyRhythm": {
+    "note": "Starter house expectations for each time block. Edit freely; these are house norms, not facts about anyone.",
+    "hydration": { "startHour": 7, "endHour": 21, "everyHours": 2, "label": "Water check" },
+    "weekday": [
+      { "id": "wake", "label": "Wake-Up & Morning Routine", "start": "06:30", "end": "08:15", "focus": "Calm start: dressed, fed and out the door on time.", "expectations": ["Beds made and rooms reset", "Breakfast plus a full glass of water", "Backpacks, shoes and lunches by the door"] },
+      { "id": "work", "label": "School & Work Block", "start": "08:15", "end": "15:50", "focus": "Quiet house. Oilgate Realty is in session.", "expectations": ["Indoor voices during work blocks", "Refill water at every fuel break", "Chores done before screens"] },
+      { "id": "after", "label": "After School", "start": "15:50", "end": "17:30", "focus": "Snack, homework, then play.", "expectations": ["Snack and water first", "Homework and reading before screens", "Training gear packed by 5:15"] },
+      { "id": "train", "label": "Training Block", "start": "17:30", "end": "20:15", "focus": "Train hard, hydrate, respect your coaches.", "expectations": ["Water bottle full before you leave", "Listen first, then go all in", "Shower and gear put away after"] },
+      { "id": "evening", "label": "Family Dinner & Wind-Down", "start": "20:15", "end": "21:30", "focus": "Dinner together, then slow it down.", "expectations": ["Phones away at the table", "Share one win from today", "Clothes and bags ready for tomorrow"] },
+      { "id": "rest", "label": "Rest & Recover", "start": "21:30", "end": "06:30", "focus": "Lights down. Sleep is training too.", "expectations": ["Screens off", "Teeth brushed, lights out", "Rest up for tomorrow"] }
+    ],
+    "weekend": [
+      { "id": "wk-morning", "label": "Weekend Morning", "start": "07:00", "end": "11:30", "focus": "Family breakfast and Home Lab projects together.", "expectations": ["Help make breakfast", "Room reset before projects", "Water before coffee and juice"] },
+      { "id": "wk-mid", "label": "Weekend Midday", "start": "11:30", "end": "15:00", "focus": "Lunch, chores, outside time.", "expectations": ["Lunch and fuel together", "One chore each, done well", "Get outside and move"] },
+      { "id": "wk-games", "label": "Game Day & Activities", "start": "15:00", "end": "18:30", "focus": "Play, cheer and recover.", "expectations": ["Good sportsmanship", "Hydrate between games", "Stretch and recover"] },
+      { "id": "wk-evening", "label": "Weekend Evening", "start": "18:30", "end": "21:30", "focus": "Family dinner, then get ready for the week.", "expectations": ["Dinner together", "Plan the week ahead", "Bags packed for Monday"] },
+      { "id": "wk-rest", "label": "Rest & Recover", "start": "21:30", "end": "07:00", "focus": "Lights down. Sleep is training too.", "expectations": ["Screens off", "Teeth brushed, lights out", "Rest up for tomorrow"] }
     ]
   }
 }

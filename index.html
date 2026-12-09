@@ -2,20 +2,33 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0907" />
   <title>Home Display</title>
-  <link rel="icon" href="assets/c44-mark-alpha.webp" />
+  <link rel="icon" type="image/svg+xml" href="assets/home-display-mark.svg?v=400" />
+  <link rel="apple-touch-icon" href="assets/home-display-mark.svg?v=400" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=391" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=400" />
 </head>
-<body data-version="3.9.1">
+<body data-version="4.0.0" class="tab-overview">
   <div class="wall-bg" aria-hidden="true"></div>
   <div class="app-shell">
     <header class="topbar">
-      <button class="brand focusable" id="brandHome" title="Home Display Overview">
-        <img src="assets/channel44-wordmark-alpha.webp" alt="Home Display" />
+      <button class="brand focusable" id="brandHome" title="Home Display Overview" aria-label="Home Display, back to Overview">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="hdGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffe08a" /><stop offset="0.55" stop-color="#f5bf4f" /><stop offset="1" stop-color="#c97a12" />
+            </linearGradient>
+          </defs>
+          <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" fill="rgba(255,224,138,0.06)" stroke="url(#hdGold)" stroke-opacity="0.6" stroke-width="1.5" />
+          <path d="M15 31.5 32 17l17 14.5" fill="none" stroke="url(#hdGold)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="20.5" y="30" width="23" height="17" rx="3.5" fill="none" stroke="url(#hdGold)" stroke-width="3.6" />
+          <path d="M27 52h10" stroke="url(#hdGold)" stroke-width="3.4" stroke-linecap="round" />
+        </svg>
+        <span class="brand-word"><span class="bw-home">HOME</span><span class="bw-display">DISPLAY</span></span>
       </button>
       <nav class="tab-bar" role="tablist">
         <button class="tab-item active focusable" data-tab="overview">Overview</button>
@@ -27,10 +40,10 @@
       </nav>
       <div class="status-cluster">
         <div class="stat-pill" id="lgBridgePill" title="86&Prime; LG webOS Native App Bridge"><span class="tv-dot" id="lgBridgeDot"></span><span id="lgBridgeText">LG TV</span></div>
-        <button class="stat-pill clickable focusable" id="topLabBtn" title="Tesla"><img src="assets/logos/tesla.svg" alt="Tesla" /><span id="topTeslaPct">--%</span></button>
+        <button class="stat-pill clickable focusable pill-tesla" id="topLabBtn" title="Tesla"><img src="assets/logos/tesla.svg" alt="Tesla" /><span id="topTeslaPct">--%</span></button>
         <div class="stat-pill"><span class="tag-gold">CHANDLER</span><span id="azTemp">--&deg;F</span><span class="sep">|</span><span id="azTime">--:--</span></div>
         <div class="stat-pill"><span class="tag-gold">AKRON</span><span id="ohTemp">--&deg;F</span><span class="sep">|</span><span id="ohTime">--:--</span></div>
-        <button class="stat-pill clickable focusable" id="btnFullscreen" title="Fullscreen (F)">&#x26F6; Fullscreen</button>
+        <button class="stat-pill clickable focusable" id="btnFullscreen" title="Fullscreen (F)">&#x26F6; <span class="fs-label">Fullscreen</span></button>
       </div>
     </header>
 
@@ -44,33 +57,49 @@
     <main class="stage" id="osStage">
       <section class="view active" id="view-overview">
         <div class="ov-band-top">
-          <div class="calm-card">
+          <div class="calm-card sched-card">
             <div class="cc-head">
               <span class="cc-kicker">Up Next &middot; Live Schedule</span>
-              <div style="display:flex;align-items:center;gap:10px">
-                <span class="cc-pill" id="schedStatusBadge">CALENDAR + TONY SYNC</span>
+              <div class="cc-head-r">
+                <span class="cc-pill" id="schedStatusBadge">CALENDAR SYNC</span>
                 <button class="cc-link focusable" data-jump="homelab">Configure &rarr;</button>
               </div>
             </div>
             <div class="sched-grid" id="ovScheduleGrid"></div>
           </div>
-          <div class="quad-grid" id="ovQuad"></div>
+          <div class="calm-card appt-card">
+            <div class="cc-head">
+              <span class="cc-kicker">Upcoming Appointments &amp; Daily Expectations</span>
+              <span class="cc-pill" id="apptBlockPill">TODAY</span>
+            </div>
+            <div class="appt-body" id="ovAppointments"></div>
+          </div>
         </div>
 
-        <div class="ov-dock" id="ovDock">
-          <a class="dock-tile focusable" data-app="netflix" href="https://www.netflix.com/" title="Netflix" style="--accent:rgba(229,9,20,0.48)"><img src="assets/logos/netflix-wordmark.svg" alt="Netflix" /></a>
-          <a class="dock-tile focusable" data-app="disney" href="https://www.disneyplus.com/" title="Disney+" style="--accent:rgba(28,116,255,0.48)"><img src="assets/logos/disneyplus.svg" alt="Disney+" class="inv" /></a>
-          <a class="dock-tile focusable" data-app="max" href="https://www.max.com/" title="HBO Max" style="--accent:rgba(130,80,255,0.48)"><img src="assets/logos/max.svg" alt="HBO Max" class="inv" /></a>
-          <a class="dock-tile focusable" data-app="prime" href="https://www.amazon.com/gp/video/storefront" title="Prime Video" style="--accent:rgba(0,168,225,0.48)"><img src="assets/logos/primevideo.svg" alt="Prime Video" class="inv" /></a>
-          <a class="dock-tile focusable" data-app="youtube" href="https://www.youtube.com/tv" title="YouTube" style="--accent:rgba(255,0,0,0.45)"><img src="assets/logos/youtube.svg" alt="YouTube" /></a>
-          <a class="dock-tile focusable" data-app="spotify" href="https://open.spotify.com/" title="Spotify" style="--accent:rgba(30,215,96,0.45)"><img src="assets/logos/spotify.svg" alt="Spotify" /></a>
-          <a class="dock-tile focusable" data-app="bia" href="https://www.brrrrinvestacademy.com/library" title="BIA Academy" style="--accent:rgba(245,191,79,0.52)"><img src="assets/logos/bia.png" alt="BIA Academy" /></a>
-          <a class="dock-tile focusable" data-app="lg" href="https://www.lgchannels.com/" title="LG Channels" style="--accent:rgba(165,0,52,0.48)"><img src="assets/logos/lg.svg" alt="LG Channels" /></a>
-          <a class="dock-tile focusable" data-app="chrome" href="https://www.google.com/" title="Web Browser" style="--accent:rgba(140,180,255,0.38)"><img src="assets/logos/chrome.svg" alt="Web Browser" /></a>
-          <a class="dock-tile focusable" data-app="downloader" href="#hdmi1" title="Downloader · Fire TV (HDMI 1)" style="--accent:rgba(255,115,0,0.55)"><img src="assets/logos/downloader.svg" alt="Downloader" /></a>
-        </div>
+        <div class="ov-dock" id="ovDock"></div>
 
-        <div class="ov-band-bottom" id="ovBottom"></div>
+        <div class="ov-band-bottom">
+          <div class="calm-card people-card" id="peopleCard" aria-roledescription="carousel" aria-label="People &amp; Inspiration">
+            <div class="cc-head">
+              <span class="cc-kicker">People &amp; Inspiration</span>
+              <div class="cc-head-r">
+                <span class="pp-dots" id="ppDots"></span>
+                <button class="pp-btn focusable" id="ppPrev" title="Previous (Channel Down)" aria-label="Previous">&#x2039;</button>
+                <button class="pp-btn focusable" id="ppPause" title="Pause / Play" aria-label="Pause">&#x275A;&#x275A;</button>
+                <button class="pp-btn focusable" id="ppNext" title="Next (Channel Up)" aria-label="Next">&#x203A;</button>
+              </div>
+            </div>
+            <div class="pp-stage" id="ppStage" aria-live="polite"></div>
+            <div class="pp-progress"><span id="ppProgress"></span></div>
+          </div>
+          <div class="calm-card well-card">
+            <div class="cc-head">
+              <span class="cc-kicker">Family Wellness &amp; Expectations</span>
+              <span class="cc-pill well-pill" id="wellPill">OILGATE WELLNESS</span>
+            </div>
+            <div class="well-body" id="ovWellness"></div>
+          </div>
+        </div>
       </section>
 
       <section class="view" id="view-apps">
@@ -82,14 +111,14 @@
         <div class="tab-hd"><h1>Sports</h1></div>
         <div class="split-2">
           <div class="col-box"><h2>My Teams &middot; Ravens &middot; 76ers &middot; Ohio State Football</h2><div class="col-scroll" id="sportsTeams"></div></div>
-          <div class="col-box"><h2>Upcoming Fights &middot; UFC &middot; BKFC &middot; BKB &middot; LFA</h2><div class="col-scroll" id="sportsFights"></div></div>
+          <div class="col-box"><h2>Fight Radar &middot; UFC &middot; BKFC &middot; BKB &middot; LFA</h2><div class="col-scroll" id="sportsFights"></div></div>
         </div>
       </section>
 
       <section class="view" id="view-updates">
         <div class="tab-hd"><h1>AI Updates &middot; Full Fleet</h1></div>
         <div class="split-2">
-          <div class="col-box"><h2>My Fleet &middot; Gemini &middot; Claude &middot; OpenCode &middot; Codex &middot; Freebuff &middot; Kiro &middot; Hermes &middot; Grok</h2><div class="col-scroll" id="aiFleetList"></div></div>
+          <div class="col-box"><h2>Latest AI Fleet Updates &middot; Gemini &middot; Claude &middot; OpenCode &middot; Codex &middot; Freebuff &middot; Kiro &middot; Hermes &middot; Grok</h2><div class="col-scroll" id="aiFleetList"></div></div>
           <div class="col-box"><h2>The Rundown AI</h2><div class="col-scroll" id="aiRundownList"></div></div>
         </div>
       </section>
@@ -100,12 +129,21 @@
       </section>
 
       <section class="view" id="view-homelab">
-        <div class="tab-hd"><h1>23 Home Lab</h1></div>
-        <div class="lab-grid" id="labGrid"></div>
+        <div class="tab-hd">
+          <h1>23 Home Lab</h1>
+          <a class="btn-gold focusable" id="labDecisionsLink" href="https://home.oilgateai.com/#/homelab/decisions" target="_blank" rel="noopener">Home Lab Decisions &rarr;</a>
+        </div>
+        <div class="lab-scroll">
+          <div class="lab-grid" id="labGrid"></div>
+          <div class="lab-grid lab-grid-2">
+            <div class="u-card" id="familyDrawer"></div>
+            <div class="u-card" id="apptDrawer"></div>
+          </div>
+        </div>
       </section>
     </main>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=391"></script>
+  <script src="app.js?v=400"></script>
 </body>
 </html>
