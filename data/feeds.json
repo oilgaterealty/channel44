@@ -1,6 +1,6 @@
 {
   "version": "3.5",
-  "updatedAt": "2026-12-08T19:50:16.487Z",
+  "updatedAt": "2026-12-09T04:22:55.629Z",
   "aiNews": [
     {
       "source": "The Rundown AI",
@@ -72,37 +72,37 @@
       "id": "gemini-cli",
       "name": "Gemini CLI",
       "logo": "assets/logos/googlegemini.svg",
-      "version": "v0.72.1",
-      "publishedAt": "2026-12-07T09:17:40Z",
-      "summary": "Ships stable Gemini CLI runtime updates with MCP tool bridge stability fixes, faster streaming output, and session resume polish.",
-      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.1"
+      "version": "v0.73.0",
+      "publishedAt": "2026-12-08T22:45:44Z",
+      "summary": "Fixes core: quote IDE CLI command path on Windows for cmd.exe in. Fixes core: normalize hook command names with leading environment variable assignments in.",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0"
     },
     {
       "id": "claude-code",
       "name": "Claude Code",
       "logo": "assets/logos/claude.svg",
-      "version": "v2.1.339",
-      "publishedAt": "2026-12-07T21:23:46Z",
-      "summary": "Added Haiku 5.5 to /model on Bedrock, Vertex and Foundry.",
-      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339"
+      "version": "v2.1.340",
+      "publishedAt": "2026-12-08T22:05:51Z",
+      "summary": "Added lockedEffortLevel to managed settings, so admins can lock the effort level for their organization.",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340"
     },
     {
       "id": "opencode",
       "name": "OpenCode",
       "logo": "assets/logos/opencode.svg",
-      "version": "v2.4.6",
-      "publishedAt": "2026-12-08T06:21:40.000Z",
+      "version": "v2.5.0",
+      "publishedAt": "2026-12-09T04:04:33.000Z",
       "summary": "Audio and video file reading : Read supported audio and video files directly with the read tool on Gemini native APIs ( generate-content and interactions ), with dedicated rolling media budgets and.",
-      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.6"
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.0"
     },
     {
       "id": "codex-cli",
       "name": "Codex CLI",
       "logo": "assets/logos/openai.svg",
-      "version": "v0.174.0",
-      "publishedAt": "2026-12-04T02:05:06Z",
-      "summary": "Start a Cloud chat with codex --cloud, or reopen one with codex resume --cloud. Use --env to choose an environment for a new chat. The terminal also remembers the environment you select for each project.",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0"
+      "version": "v0.175.0",
+      "publishedAt": "2026-12-09T01:53:45Z",
+      "summary": "Run Cloud tasks from scripts with codex exec --cloud, resume existing Cloud threads, and stream results as JSON.",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0"
     },
     {
       "id": "codebuff",
@@ -117,9 +117,9 @@
       "id": "kiro",
       "name": "Kiro",
       "logo": "assets/logos/kiro.ico",
-      "version": "v3.9.0",
-      "publishedAt": "2026-12-07T00:00:00.000Z",
-      "summary": "Background Jobs and Hooks in Agent Plugins: This release runs long shell commands and most subagents as background jobs while you keep working, and lets powers bring their own hooks.",
+      "version": "v3.10.0",
+      "publishedAt": "2026-12-08T00:00:00.000Z",
+      "summary": "Live Terminal Cards and Mouse Control in Fullscreen: This release runs ! commands in a live terminal card in fullscreen and lets you hand the mouse back to your terminal.",
       "url": "https://kiro.dev/changelog/"
     },
     {
