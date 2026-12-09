@@ -1,7 +1,15 @@
 {
   "version": "3.5",
-  "updatedAt": "2026-12-09T04:22:55.629Z",
+  "updatedAt": "2026-12-09T22:48:43.222Z",
   "aiNews": [
+    {
+      "source": "The Rundown AI",
+      "title": "Google’s new Banana brings editing to the forefront",
+      "summary": "PLUS: Get organized for tax time with AI",
+      "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/20815db8-92b8-472a-b02d-ecae78cea083/Screenshot_2026-12-08_at_2.30.13_PM.png",
+      "url": "https://therundownai.beehiiv.com/p/google-new-banana-brings-editing-to-the-forefront",
+      "publishedAt": "2026-12-09T11:00:00.000Z"
+    },
     {
       "source": "The Rundown AI",
       "title": "Real-time AI avatar has a Shaq-sized moment",
@@ -57,14 +65,6 @@
       "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/ce82f1ee-aeeb-45ec-ba2a-d7ca8c99230e/Cryptography_Breach__Cracked_Digital_Lock.png",
       "url": "https://therundownai.beehiiv.com/p/encryption-may-be-ai-next-math-target",
       "publishedAt": "2026-11-30T11:00:00.000Z"
-    },
-    {
-      "source": "The Rundown AI",
-      "title": "AI takes a swing at physics' biggest puzzle",
-      "summary": "PLUS: Give jobs to Nod, the personal agent from n8n",
-      "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/03344d0a-5818-4c62-8a9d-3c7654ec3c21/Quantum_Gravity__Portrait__Paper_and_Cosmic_Geometry.png",
-      "url": "https://therundownai.beehiiv.com/p/ai-takes-a-swing-at-physics-biggest-puzzle",
-      "publishedAt": "2026-11-27T11:00:00.000Z"
     }
   ],
   "fleet": [
@@ -81,19 +81,19 @@
       "id": "claude-code",
       "name": "Claude Code",
       "logo": "assets/logos/claude.svg",
-      "version": "v2.1.340",
-      "publishedAt": "2026-12-08T22:05:51Z",
-      "summary": "Added lockedEffortLevel to managed settings, so admins can lock the effort level for their organization.",
-      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340"
+      "version": "v2.1.341",
+      "publishedAt": "2026-12-09T20:25:55Z",
+      "summary": "Added customHeadersHelper, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token.",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341"
     },
     {
       "id": "opencode",
       "name": "OpenCode",
       "logo": "assets/logos/opencode.svg",
-      "version": "v2.5.0",
-      "publishedAt": "2026-12-09T04:04:33.000Z",
-      "summary": "Audio and video file reading : Read supported audio and video files directly with the read tool on Gemini native APIs ( generate-content and interactions ), with dedicated rolling media budgets and.",
-      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.0"
+      "version": "v2.5.1",
+      "publishedAt": "2026-12-09T20:39:51.000Z",
+      "summary": "Faster desktop tab strip : The titlebar tab strip no longer does work per tab for every other tab, so windows with many open tabs stay responsive.",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.1"
     },
     {
       "id": "codex-cli",
@@ -117,9 +117,9 @@
       "id": "kiro",
       "name": "Kiro",
       "logo": "assets/logos/kiro.ico",
-      "version": "v3.10.0",
-      "publishedAt": "2026-12-08T00:00:00.000Z",
-      "summary": "Live Terminal Cards and Mouse Control in Fullscreen: This release runs ! commands in a live terminal card in fullscreen and lets you hand the mouse back to your terminal.",
+      "version": "v1.7.2",
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "summary": "Organize Chat Sessions and Open Dev Containers from Remote Environments: This release lets you reorder chat session tabs, rename sessions from the Sessions view, and open dev containers from the Remote Environments ",
       "url": "https://kiro.dev/changelog/"
     },
     {
