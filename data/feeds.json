@@ -1,7 +1,15 @@
 {
   "version": "3.5",
-  "updatedAt": "2026-12-09T22:48:43.222Z",
+  "updatedAt": "2026-12-10T11:37:41.183Z",
   "aiNews": [
+    {
+      "source": "The Rundown AI",
+      "title": "OpenAI tries to settle the AI water debate",
+      "summary": "PLUS: Talk to AI instead of typing",
+      "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/44d0f276-86b2-4af5-b406-12934de18844/wateroai.png",
+      "url": "https://therundownai.beehiiv.com/p/openai-tries-to-settle-the-ai-water-debate",
+      "publishedAt": "2026-12-10T11:00:00.000Z"
+    },
     {
       "source": "The Rundown AI",
       "title": "Google’s new Banana brings editing to the forefront",
@@ -57,14 +65,6 @@
       "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/33e99b67-3528-435e-a5e3-abbf8ddb939a/header-b2-lavender-mesh.png",
       "url": "https://therundownai.beehiiv.com/p/the-ai-slowdown-round-2",
       "publishedAt": "2026-12-01T11:00:00.000Z"
-    },
-    {
-      "source": "The Rundown AI",
-      "title": "Encryption may be AI's next math target",
-      "summary": "PLUS: Let Claude check and fix your code before it ships",
-      "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/ce82f1ee-aeeb-45ec-ba2a-d7ca8c99230e/Cryptography_Breach__Cracked_Digital_Lock.png",
-      "url": "https://therundownai.beehiiv.com/p/encryption-may-be-ai-next-math-target",
-      "publishedAt": "2026-11-30T11:00:00.000Z"
     }
   ],
   "fleet": [
