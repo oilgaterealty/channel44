@@ -1,7 +1,15 @@
 {
   "version": "3.5",
-  "updatedAt": "2026-12-11T04:49:46.877Z",
+  "updatedAt": "2026-12-12T00:53:16.308Z",
   "aiNews": [
+    {
+      "source": "The Rundown AI",
+      "title": "Anthropic's Dario Amodei is TIME's Person of the Year",
+      "summary": "PLUS: Research a topic and turn it into a deck with AI",
+      "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/66db9d79-e383-496d-8ece-ddfa58cc87c2/timedario.png",
+      "url": "https://therundownai.beehiiv.com/p/anthropic-s-dario-amodei-is-time-s-person-of-the-year",
+      "publishedAt": "2026-12-11T11:00:00.000Z"
+    },
     {
       "source": "The Rundown AI",
       "title": "OpenAI tries to settle the AI water debate",
@@ -57,14 +65,6 @@
       "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/a5790d03-49bd-4ba8-ba7c-62b88f073641/Ergo.png",
       "url": "https://therundownai.beehiiv.com/p/amazon-the-open-weight-ai-lab",
       "publishedAt": "2026-12-02T10:00:00.000Z"
-    },
-    {
-      "source": "The Rundown AI",
-      "title": "The AI slowdown, round 2",
-      "summary": "PLUS: Talk to your AI with ChatGPT’s updated voices",
-      "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/33e99b67-3528-435e-a5e3-abbf8ddb939a/header-b2-lavender-mesh.png",
-      "url": "https://therundownai.beehiiv.com/p/the-ai-slowdown-round-2",
-      "publishedAt": "2026-12-01T11:00:00.000Z"
     }
   ],
   "fleet": [
@@ -81,28 +81,28 @@
       "id": "claude-code",
       "name": "Claude Code",
       "logo": "assets/logos/claude.svg",
-      "version": "v2.1.345",
-      "publishedAt": "2026-12-10T22:04:55Z",
-      "summary": "Added a way to resume workflows that failed or that you stopped: press p in /workflows. Agents that had finished don't run again.",
-      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345"
+      "version": "v2.1.346",
+      "publishedAt": "2026-12-11T19:54:56Z",
+      "summary": "Added sandbox.allowNewRepositories for macOS: with it on, sandboxed commands can clone or create git repositories inside your project.",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346"
     },
     {
       "id": "opencode",
       "name": "OpenCode",
       "logo": "assets/logos/opencode.svg",
-      "version": "v2.5.1",
-      "publishedAt": "2026-12-09T20:39:51.000Z",
-      "summary": "Faster desktop tab strip : The titlebar tab strip no longer does work per tab for every other tab, so windows with many open tabs stay responsive.",
-      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.1"
+      "version": "process-daemon-v0.6.1",
+      "publishedAt": "2026-12-11T22:48:24.000Z",
+      "summary": "Opencode-pty 0.6.1 (protocol 9) from packages/process-daemon, published to npm as @opencode/pty@0.6.1.",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/process-daemon-v0.6.1"
     },
     {
       "id": "codex-cli",
       "name": "Codex CLI",
       "logo": "assets/logos/openai.svg",
-      "version": "v0.177.0",
-      "publishedAt": "2026-12-11T00:32:06Z",
-      "summary": "Search installed ChatGPT plugins with /plugins in Cloud and mention them using autocomplete. (#66558, #66567, #66589).",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0"
+      "version": "v0.177.3",
+      "publishedAt": "2026-12-11T23:26:08Z",
+      "summary": "GPT-6.3 Astra is now the default model in the bundled catalog and is available on Amazon Bedrock and Google Vertex AI.",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.3"
     },
     {
       "id": "codebuff",
@@ -117,19 +117,19 @@
       "id": "kiro",
       "name": "Kiro",
       "logo": "assets/logos/kiro.ico",
-      "version": "v3.10.2",
-      "publishedAt": "2026-12-10T00:00:00.000Z",
-      "summary": "Steering Size Warnings and Quicker Typed Text: This release marks oversized steering files in /context show and shows typed text sooner at the end of the prompt.",
+      "version": "v1.7.25",
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "summary": "Give Feedback from Kiro and Review Memories Before Importing: This release adds a Give Feedback form and a review step for memory imports.",
       "url": "https://kiro.dev/changelog/"
     },
     {
       "id": "hermes",
       "name": "Hermes",
       "logo": "assets/logos/hermes.png",
-      "version": "v1.0.1",
-      "publishedAt": "2026-12-11T00:41:13Z",
-      "summary": "Patch release. This tag rolls up the ~311 PRs merged since v1.0.0 into a stable release for the GitHub release (CLI and installers), the Microsoft Store app, Docker and Hermes Cloud.",
-      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.1"
+      "version": "v1.0.2",
+      "publishedAt": "2026-12-11T08:05:57Z",
+      "summary": "Patch release. v1.0.2 ships the desktop builds v1.0.1 left out: the macOS app (.dmg / .zip), the Windows installers (x64, arm64 and the universal bundle), the Linux AppImages (x64 and arm64), plus the.",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.2"
     },
     {
       "id": "grok-xai",
